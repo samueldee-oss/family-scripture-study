@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#6ec6f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mika the Dove">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<title>Mika the Dove — Nov 30–Dec 6, 2026</title>
+<meta name="color-scheme" content="light dark">
+<style id="dmStyle">
+  #dmToggle{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;background:#fff;color:#3b2f4a;padding:6px 12px;border-radius:999px;font:800 13px "Nunito","Trebuchet MS",system-ui,sans-serif;box-shadow:0 2px 0 #c5e4f9;cursor:pointer;user-select:none}
+  #dmToggle input{width:18px;height:18px;margin:0;accent-color:#7c9cff;cursor:pointer}
+  body:has(#game.on) #dmToggle{display:none}
+  html.dark{color-scheme:dark;--ink:#ece6f5;--card:#2a2438;--sh:#15111d}
+  html.dark,html.dark body{background:#1b1726}
+  html.dark #dmToggle{background:#2a2438;color:#ece6f5;box-shadow:0 2px 0 #15111d}
+  html.dark .panel,html.dark .modes,html.dark .back,html.dark .ghost,html.dark .jl,html.dark .wk,html.dark .trailbtn,html.dark #hint{background:#2a2438;color:#ece6f5}
+  html.dark .trailbtn{box-shadow:0 2px 0 #15111d}
+  html.dark .part{border-color:#3e3552}
+  html.dark .part.done,html.dark .vtarget.full{background:#1f3328;border-color:#3f8a5f}
+  html.dark .scripture{background:#241f31;border-left-color:#a8884f;color:#f1ecf8}
+  html.dark .vs.easy,html.dark .legend b{color:#a9a4ff}
+  html.dark .vs sup{color:#e0b46a}
+  html.dark .words{background:#232a40;color:#dfe5ff}
+  html.dark .gl,html.dark .redo button,html.dark .chip{background:#2f3757;color:#c8d2ff;box-shadow:0 2px 0 #1a1f33}
+  html.dark .redo .rp,html.dark .tag.l{background:#4a2c22;color:#ffc2a8;box-shadow:0 2px 0 #2b1912}
+  html.dark .tag.b{background:#2b335a;color:#c3ceff}
+  html.dark .opt{background:#2f2840;border-color:#4a3f60;color:#ece6f5}
+  html.dark .opt.no,html.dark .chip.no{background:#55282a;border-color:#c0645a}
+  html.dark .opt.yes{background:#1f3d2c;border-color:#4caf7a}
+  html.dark .look{color:#ffab8a}
+  html.dark .step{color:#d8b07e}
+  html.dark .lesson{background:linear-gradient(90deg,#4a3f1e,#4a2d24);color:#fff3dc}
+  html.dark .vtarget{border-color:#6b5a45}
+  html.dark .play:disabled{background:#4a4150;box-shadow:0 5px 0 #2e2833;color:#a99fb3}
+  html.dark .wk.now::after,html.dark .day.today::after{color:#3b2f4a}
+  html.dark a{color:inherit}
+</style>
+<script>
+(function(){
+  var K='scripture-trail-dark', on=false;
+  try{ on=localStorage.getItem(K)==='1'; }catch(e){}
+  if(on) document.documentElement.classList.add('dark');
+  function setDark(v){ document.documentElement.classList.toggle('dark',v);
+    try{ localStorage.setItem(K,v?'1':'0'); }catch(e){}
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=v?'#1b1726':'#6ec6f5'; }
+  document.addEventListener('DOMContentLoaded',function(){
+    var l=document.createElement('label'); l.id='dmToggle';
+    l.innerHTML='<input type="checkbox" id="dmBox"> 🌙 Dark mode';
+    document.body.appendChild(l);
+    var b=l.querySelector('input'); b.checked=on; setDark(on);
+    b.addEventListener('change',function(){ setDark(b.checked); });
+  });
+})();
+</script>
+<style>
+  :root{--ink:#3b2f4a;--card:#fff;--accent:#ff8a65;--accent2:#0096c7;--gold:#ffc94d;--ok:#4caf7a;--r:22px;--sh:#b8e4f9}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e8f4fd}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .screen{display:none;min-height:100%;padding:18px 16px 32px;max-width:720px;margin:0 auto}
+  .screen.on{display:block}
+  .trailbtn{display:inline-block;background:#fff;padding:7px 14px;border-radius:999px;font-weight:800;text-decoration:none;color:#3b2f4a;box-shadow:0 2px 0 var(--sh);font-size:14px}
+  h1{font-size:30px;margin:6px 0 2px}
+  h2{font-size:24px;margin:4px 0 8px}
+  .hero{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .pip{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+  .modes{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;width:max-content;box-shadow:0 2px 0 var(--sh);margin:6px 0 16px}
+  .modes button{padding:8px 16px;border-radius:999px;background:transparent;font-weight:700}
+  .modes button.sel{background:var(--accent2);color:#fff}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .day{background:var(--card);border-radius:var(--r);padding:14px;text-align:left;box-shadow:0 4px 0 var(--sh);position:relative}
+  .day{cursor:pointer}.day:active{transform:translateY(3px)}
+  .day.today.done::after{bottom:auto;top:34px}
+  .redo{display:flex;gap:6px;margin-top:10px}
+  .redo button{flex:1;padding:7px 4px;border-radius:10px;font-weight:800;font-size:13px;background:#eef1ff;color:#3d4fb8;box-shadow:0 2px 0 #c9d3ff}
+  .redo .rp{background:#ffe7dc;color:#b04a24;box-shadow:0 2px 0 #ffc6ad}
+  .day.locked{opacity:.5}
+  .day .dn{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+  .day .ic{font-size:36px;margin:4px 0}
+  .day .t{font-weight:800;font-size:16px;line-height:1.2}
+  .day .ref{font-size:12.5px;opacity:.7;margin-top:4px}
+  .day .badges{position:absolute;top:10px;right:12px;font-size:16px}
+  .day.today{outline:4px solid var(--gold)}
+  .day.today::after{content:"Today";position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:800;background:var(--gold);padding:2px 8px;border-radius:99px}
+  .back{background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 2px 0 var(--sh)}
+  .panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 4px 0 var(--sh);margin-top:14px}
+  .panel h3{margin:0 0 8px;font-size:18px}
+  .panel.lock{opacity:.55}
+  .step{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#a0784d}
+  .part{border:2px solid #f3e6d6;border-radius:16px;padding:12px;margin-top:10px}
+  .part.done{border-color:#bfe6cf;background:#f3fbf6}
+  .part.wait{opacity:.45}
+  .part .pr{font-weight:800;font-size:17px}
+  .scripture{margin-top:10px;background:#fffdf7;border-left:5px solid #e7c98f;border-radius:10px;padding:6px 14px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+  .vs{margin:8px 0}.vs.easy{color:#3f37c9;font-weight:700}.legend{font-size:13.5px;margin-top:6px}.legend b{color:#3f37c9}.vs sup{font-family:inherit;font-weight:700;color:#b07a2a;font-size:12px}
+  .words{margin-top:8px;font-size:14px;background:#f2f6ff;border-radius:10px;padding:8px 10px;line-height:1.45}
+  .gl{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#eef1ff;color:#3d4fb8;text-decoration:none;font-weight:700;font-size:14px}
+  .btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:var(--accent2);color:#fff;font-weight:800;box-shadow:0 3px 0 #005f8a}
+  .q{margin-top:10px;font-weight:800;font-size:16.5px}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{background:#fff7ee;border:2px solid #f0dcc6;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700}
+  .opt.no{background:#ffe5e0;border-color:#ff9f8a;animation:shake .4s}
+  .opt.yes{background:#dcf5e6;border-color:var(--ok)}
+  .opt:disabled{opacity:.6}
+  .look{font-size:14px;color:#b04a24;font-weight:700;margin-top:6px}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lesson{font-size:20px;font-weight:900;background:linear-gradient(90deg,#c4f0ff,#d2f0ff);padding:12px 14px;border-radius:14px}
+  .vtarget{min-height:56px;border:2px dashed #d9c3a6;border-radius:14px;padding:10px;margin-top:10px;font-family:Georgia,serif;font-size:18px;line-height:1.5}
+  .vtarget.full{border:2px solid var(--ok);background:#f3fbf6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:#eef1ff;border-radius:12px;padding:8px 12px;font-family:Georgia,serif;font-size:16px;box-shadow:0 2px 0 #c9d3ff;cursor:pointer}
+  .chip.used{visibility:hidden}
+  .chip.no{background:#ffe5e0;animation:shake .4s;cursor:default}
+  .ask p{margin:6px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px}
+  .tag.l{background:#ffe2d6;color:#b04a24}.tag.b{background:#dfe6ff;color:#3346a8}
+  .play{display:block;width:100%;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--accent);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 #d9663f}
+  .play:disabled{background:#d6c8bb;box-shadow:0 5px 0 #bfae9e}
+  .journal{display:grid;gap:8px}
+  .jl{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 var(--sh);font-weight:700;font-size:15px}
+  .jl.no{opacity:.45}
+  .foot{font-size:12.5px;opacity:.6;margin-top:18px;text-align:center}
+  .tiny{background:none;text-decoration:underline;font-size:12.5px;opacity:.6}
+  /* game */
+  #game{padding:0;max-width:none;height:100vh;height:100dvh;position:relative;overflow:hidden;touch-action:none;user-select:none}
+  #bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:5}
+  #bar .pill,#quit{background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;font-weight:800;font-size:16px}
+  #prog{flex:1;height:14px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;position:relative}
+  #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  #prog b{position:absolute;left:50%;top:-3px;font-size:14px;transform:translateX(-50%)}
+  #area{position:absolute;inset:0}
+  .it{position:absolute;font-size:46px;line-height:1;transform:translate(-50%,-50%);padding:8px;pointer-events:none}
+  .boom,.plus{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:boom .7s ease-out forwards}
+  .boom{font-size:46px}.plus{font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+  @keyframes boom{to{transform:translate(-50%,-140%) scale(1.4);opacity:0}}
+  #hint{pointer-events:none;position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#fff;padding:10px 16px;border-radius:18px;font-weight:800;font-size:17px;text-align:center;max-width:88%;z-index:4;transition:opacity .6s}
+  #basket{position:absolute;bottom:18px;font-size:60px;transform:translateX(-50%);pointer-events:none;z-index:3;display:none}
+  #village{position:absolute;bottom:0;left:0;right:0;height:96px;display:none;z-index:2;background:linear-gradient(#5ec4ff,#0077b6);border-top:8px solid #005f8a;font-size:38px;text-align:center;padding-top:10px;letter-spacing:6px}
+  #village.hit{animation:shake .4s}
+  #wallpip{position:absolute;bottom:84px;left:12px;font-size:52px;z-index:3;display:none}
+  #river{position:absolute;left:0;right:0;top:30%;height:50%;background:linear-gradient(#7fd3ff,#3fa7e8);display:none;opacity:.85}
+  #check{position:absolute;inset:0;background:rgba(40,30,60,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  #check .panel{max-width:460px;width:100%}
+  .center{text-align:center}
+  .stars{font-size:54px;margin:8px 0}
+  .bigpip{font-size:96px;animation:bob 1.6s ease-in-out infinite}
+  .home q{display:block;font-size:20px;font-weight:800;margin:8px 0;quotes:none}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .row button{flex:1;padding:14px;border-radius:var(--r);font-weight:800;font-size:17px}
+  .ghost{background:#fff;box-shadow:0 4px 0 var(--sh)}
+  /* falling items */
+  .falling-item{position:absolute;font-size:2rem;cursor:pointer;z-index:3;user-select:none}
+  /* incremental */
+  .incr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px}
+  .word-counter{font-size:3rem;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .word-label{font-size:.8rem;color:rgba(255,255,255,.9);font-weight:700;text-align:center}
+  .progress-bar-wrap{width:100%;height:16px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+  .progress-bar-fill{height:100%;background:var(--gold);transition:width .2s;border-radius:99px}
+  .tap-btn{font-size:3.5rem;padding:16px;background:rgba(255,255,255,.95);border-radius:50%;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+  .tap-btn:active{transform:scale(.92)}
+  .upgrades-col{display:flex;flex-direction:column;gap:8px;width:100%}
+  .upg-btn{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.85rem;color:#fff;display:flex;justify-content:space-between;cursor:not-allowed;opacity:.6}
+  .upg-btn.unlocked{background:rgba(255,255,255,.85);color:#3b2f4a;border-color:#fff;cursor:pointer;opacity:1}
+  /* lane battle */
+  .lb-field{position:absolute;inset:0;display:flex;flex-direction:column}
+  .lb-lane{flex:1;position:relative;overflow:hidden;border-bottom:2px solid rgba(255,255,255,.2)}
+  .lb-line{position:absolute;top:0;bottom:0;width:5px;background:#ffd60a;z-index:3;transition:left .15s}
+  .lb-unit{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;z-index:2;user-select:none;pointer-events:none}
+  .lb-deploy-row{position:absolute;bottom:0;left:0;right:0;display:flex;gap:6px;padding:6px 8px;z-index:5;background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+  .lb-deploy-btn{flex:1;padding:8px 4px;border-radius:12px;font-size:1.2rem;font-weight:800;background:rgba(255,255,255,.88);color:#3b2f4a;border:0;cursor:pointer}
+  .lb-deploy-btn:active{transform:scale(.93)}
+  .lb-cd{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:#fff;pointer-events:none}
+  /* explore map */
+  .map-wrap{position:absolute;inset:0;display:flex;flex-direction:column}
+  .map-row{display:flex;flex:1;gap:4px;padding:4px}
+  .map-cell{flex:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.4rem;cursor:pointer;position:relative;transition:transform .15s}
+  .map-cell:active{transform:scale(.92)}
+  .map-cell.visited{opacity:.5}
+  .map-cell-label{font-size:.6rem;font-weight:800;color:#fff;opacity:.8;margin-top:2px}
+  .clue-pile{position:absolute;top:4px;right:4px;font-size:.9rem}
+  /* word-rule puzzle */
+  .puzzle-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:60px 10px 10px}
+  .rule-row{display:flex;gap:8px;align-items:center;justify-content:center}
+  .rule-block{min-width:70px;padding:10px 8px;border-radius:12px;font-weight:900;font-size:1rem;text-align:center;cursor:pointer;user-select:none;transition:transform .12s}
+  .rule-block:active{transform:scale(.92)}
+  .rule-block.noun{background:#fff4c2;border:3px solid #e6b800;color:#5a4200}
+  .rule-block.verb{background:#c2f0ff;border:3px solid #0096c7;color:#003f5a}
+  .rule-block.adj{background:#f4c2ff;border:3px solid #9b00cc;color:#3d0057}
+  .rule-block.fixed{cursor:default;opacity:.8}
+  .rule-block.selected{outline:3px solid #ff8a65;outline-offset:2px}
+  .puzzle-goal{font-size:.85rem;font-weight:800;color:#fff;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 12px;text-align:center}
+  .puzzle-world{width:100%;height:70px;border-radius:14px;overflow:hidden;position:relative;margin-top:4px}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen on">
+  <a class="trailbtn" href="../../">🏞️ All weeks</a>
+  <div class="hero">
+    <div class="pip">🕊️</div>
+    <div><h1>Mika the Dove</h1>
+      <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
+  </div>
+  <div class="modes" id="modes">
+    <button data-m="little">🐣 Little Kids</button>
+    <button data-m="big">🦅 Big Kids</button>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="panel">
+    <h3>📓 Mika's Journal</h3>
+    <p style="margin:0 0 10px;opacity:.75;font-size:14px">Collect each day's lesson by reading and building the key verse.</p>
+    <div class="journal" id="journal"></div>
+  </div>
+  <p class="foot">Come, Follow Me · Nov 30–Dec 6 · Micah; Nahum; Habakkuk; Zephaniah<br>
+    <button class="tiny" id="unlockAll">Parent: unlock all days</button> · <button class="tiny" id="reset">Reset progress</button></p>
+  <div id="confirmBox" class="panel" style="display:none"></div>
+</section>
+
+<section id="day" class="screen">
+  <button class="back" onclick="show('home')">← All days</button>
+  <h2 id="dTitle" style="margin-top:14px"></h2>
+  <p id="dSum" style="line-height:1.5;margin:4px 0 0"></p>
+
+  <div class="panel" id="readPanel">
+    <div class="step">Step 1</div>
+    <h3>📖 Read together</h3>
+    <div style="font-size:14px;opacity:.75">About half a chapter, in a few parts. Read each part out loud (take turns!), then answer Mika's question to unlock the next part.</div>
+    <div id="parts"></div>
+  </div>
+
+  <div class="panel" id="lessonPanel">
+    <div class="step">Step 2</div>
+    <h3>💡 Today's lesson</h3>
+    <div id="lessonBody"></div>
+  </div>
+
+  <div class="panel" id="playPanel">
+    <div class="step">Step 3</div>
+    <h3>🎮 Play the level</h3>
+    <div style="font-size:14px;opacity:.75">There's a question checkpoint halfway through, so remember what you learned!</div>
+    <button class="play" id="playBtn">▶ Play Level</button>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div id="area"></div>
+  <div id="river"></div>
+  <div id="village">🕊️ 🌿 🕊️ 🌿 🕊️</div>
+  <div id="wallpip"></div>
+  <div id="basket"></div>
+  <div id="bar">
+    <button id="quit">✕</button>
+    <div id="prog"><i></i><b>❓</b></div>
+    <span class="pill" id="score">0/0</span>
+    <span class="pill" id="extra"></span>
+  </div>
+  <div id="hint"></div>
+  <div id="check"><div class="panel">
+    <div class="step">Mika's checkpoint</div>
+    <h3>🕊️ Mika asks…</h3>
+    <div class="q" id="cQ"></div><div class="opts" id="cO"></div><div class="look" id="cL"></div>
+  </div></div>
+</section>
+
+<section id="win" class="screen center">
+  <div class="bigpip" id="wIcon">🕊️</div>
+  <h2 id="wTitle"></h2>
+  <div class="stars" id="wStars"></div>
+  <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
+  <div class="panel" style="text-align:left"><div class="step">Today's lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
+  <div class="panel home"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="row">
+    <button class="ghost" id="again">↻ Play again</button>
+    <button class="play" style="margin:0" onclick="show('home')">All days</button>
+  </div>
+</section>
+
+<script>
+/* GL helper — builds Gospel Library URL */
+const GL = c => {
+  const [bk,...rest] = c.split(' ');
+  const n = rest.join(' ');
+  const slugs = { Micah:'micah', Nahum:'nahum', Habakkuk:'hab', Zephaniah:'zeph' };
+  const slug = slugs[bk] || bk.toLowerCase();
+  return `https://www.churchofjesuschrist.org/study/scriptures/ot/${slug}/${n}?lang=eng`;
+};
+
+/* KJV (public domain). TEXT['Book chapter'][verse] */
+const TEXT = {
+ 'Micah 5':{
+  1:'Now gather thyself in troops, O daughter of troops: he hath laid siege against us: they shall smite the judge of Israel with a rod upon the cheek.',
+  2:'But thou, Beth-lehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.',
+  3:'Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel.',
+  4:'And he shall stand and feed in the strength of the LORD, in the majesty of the name of the LORD his God; and they shall abide: for now shall he be great unto the ends of the earth.'},
+ 'Micah 6':{
+  1:'Hear ye now what the LORD saith; Arise, contend thou before the mountains, and let the hills hear thy voice.',
+  2:'Hear ye, O mountains, the LORD\'s controversy, and ye strong foundations of the earth: for the LORD hath a controversy with his people, and he will plead with Israel.',
+  3:'O my people, what have I done unto thee? and wherein have I wearied thee? testify against me.',
+  4:'For I brought thee up out of the land of Egypt, and redeemed thee out of the house of servants; and I sent before thee Moses, Aaron, and Miriam.',
+  5:'O my people, remember now what Balak king of Moab consulted, and what Balaam the son of Beor answered him from Shittim unto Gilgal; that ye may know the righteousness of the LORD.',
+  6:'Wherewith shall I come before the LORD, and bow myself before the high God? shall I come before him with burnt offerings, with calves of a year old?',
+  7:'Will the LORD be pleased with thousands of rams, or with ten thousands of rivers of oil? shall I give my firstborn for my transgression, the fruit of my body for the sin of my soul?',
+  8:'He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?'},
+ 'Micah 7':{
+  1:'Woe is me! for I am as when they have gathered the summer fruits, as the grapegleanings of the vintage: there is no cluster to eat: my soul desired the firstripe fruit.',
+  2:'The good man is perished out of the earth: and there is none upright among men: they all lie in wait for blood; they hunt every man his brother with a net.',
+  3:'That they may do evil with both hands earnestly, the prince asketh, and the judge asketh for a reward; and the great man, he uttereth his mischievous desire: so they wrap it up.',
+  4:'The best of them is as a brier: the most upright is sharper than a thorn hedge: the day of thy watchmen and thy visitation cometh; now shall be their perplexity.',
+  5:'Trust ye not in a friend, put ye not confidence in a guide: keep the doors of thy mouth from her that lieth in thy bosom.',
+  6:'For the son dishonoureth the father, the daughter riseth up against her mother, the daughter in law against her mother in law; a man\'s enemies are the men of his own house.',
+  7:'Therefore I will look unto the LORD; I will wait for the God of my salvation: my God will hear me.',
+  8:'Rejoice not against me, O mine enemy: when I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me.',
+  9:'I will bear the indignation of the LORD, because I have sinned against him, until he plead my cause, and execute judgment for me: he will bring me forth to the light, and I shall behold his righteousness.',
+  14:'Feed thy people with thy rod, the flock of thine heritage, which dwell solitarily in the wood, in the midst of Carmel: let them feed in Bashan and Gilead, as in the days of old.',
+  15:'According to the days of thy coming out of the land of Egypt will I shew unto him marvellous things.',
+  16:'The nations shall see and be confounded at all their might: they shall lay their hand upon their mouth, their ears shall be deaf.',
+  17:'They shall lick the dust like a serpent, they shall move out of their holes like worms of the earth: they shall be afraid of the LORD our God, and shall fear because of thee.',
+  18:'Who is a God like unto thee, that pardoneth iniquity, and passeth by the transgression of the remnant of his heritage? he retaineth not his anger for ever, because he delighteth in mercy.',
+  19:'He will turn again, he will have compassion upon us; he will subdue our iniquities; and thou wilt cast all their sins into the depths of the sea.',
+  20:'Thou wilt perform the truth to Jacob, and the mercy to Abraham, which thou hast sworn unto our fathers from the days of old.'},
+ 'Nahum 1':{
+  1:'The burden of Nineveh. The book of the vision of Nahum the Elkoshite.',
+  2:'God is jealous, and the LORD revengeth; the LORD revengeth, and is furious; the LORD will take vengeance on his adversaries, and he reserveth wrath for his enemies. is a jealous God, and a revenger, etc',
+  3:'The LORD is slow to anger, and great in power, and will not at all acquit the wicked: the LORD hath his way in the whirlwind and in the storm, and the clouds are the dust of his feet.',
+  4:'He rebuketh the sea, and maketh it dry, and drieth up all the rivers: Bashan languisheth, and Carmel, and the flower of Lebanon languisheth.',
+  5:'The mountains quake at him, and the hills melt, and the earth is burned at his presence, yea, the world, and all that dwell therein.',
+  6:'Who can stand before his indignation? and who can abide in the fierceness of his anger? his fury is poured out like fire, and the rocks are thrown down by him.',
+  7:'The LORD is good, a strong hold in the day of trouble; and he knoweth them that trust in him.',
+  8:'But with an overrunning flood he will make an utter end of the place thereof, and darkness shall pursue his enemies.',
+  9:'What do ye imagine against the LORD? he will make an utter end: affliction shall not rise up the second time.',
+  10:'For while they be folden together as thorns, and while they are drunken as drunkards, they shall be devoured as stubble fully dry.',
+  11:'There is one come out of thee, that imagineth evil against the LORD, a wicked counsellor.',
+  12:'Thus saith the LORD; Though they be quiet, and likewise many, yet thus shall they be cut down, when he shall pass through. Though I have afflicted thee, I will afflict thee no more.',
+  13:'For now will I break his yoke from off thee, and will burst thy bonds in sunder.',
+  14:'And the LORD hath given a commandment concerning thee, that no more of thy name be sown: out of the house of thy gods will I cut off the graven image and the molten image: I will make thy grave; for thou art vile.',
+  15:'Behold upon the mountains the feet of him that bringeth good tidings, that publisheth peace! O Judah, keep thy solemn feasts, perform thy vows: for the wicked shall no more pass through thee; he is utterly cut off.'},
+ 'Habakkuk 1':{
+  1:'The burden which Habakkuk the prophet did see.',
+  2:'O LORD, how long shall I cry, and thou wilt not hear! even cry out unto thee of violence, and thou wilt not save!',
+  3:'Why dost thou shew me iniquity, and cause me to behold grievance? for spoiling and violence are before me: and there are that raise up strife and contention.',
+  4:'Therefore the law is slacked, and judgment doth never go forth: for the wicked doth compass about the righteous; therefore wrong judgment proceedeth.'},
+ 'Habakkuk 2':{
+  1:'I will stand upon my watch, and set me upon the tower, and will watch to see what he will say unto me, and what I shall answer when I am reproved.',
+  2:'And the LORD answered me, and said, Write the vision, and make it plain upon tables, that he may run that readeth it.',
+  3:'For the vision is yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry.',
+  4:'Behold, his soul which is lifted up is not upright in him: but the just shall live by his faith.'},
+ 'Habakkuk 3':{
+  14:'Thou didst strike through with his staves the head of his villages: they came out as a whirlwind to scatter me: their rejoicing was as to devour the poor secretly.',
+  15:'Thou didst walk through the sea with thine horses, through the heap of great waters.',
+  16:'When I heard, my belly trembled; my lips quivered at the voice: rottenness entered into my bones, and I trembled in myself, that I might rest in the day of trouble: when he cometh up unto the people, he will invade them with his troops.',
+  17:'Although the fig tree shall not blossom, neither shall fruit be in the vines; the labour of the olive shall fail, and the fields shall yield no meat; the flock shall be cut off from the fold, and there shall be no herd in the stalls:',
+  18:'Yet I will rejoice in the LORD, I will joy in the God of my salvation.',
+  19:'The LORD God is my strength, and he will make my feet like hinds\' feet, and he will make me to walk upon mine high places. To the chief singer on my stringed instruments.'},
+ 'Zephaniah 2':{
+  1:'Gather yourselves together, yea, gather together, O nation not desired;',
+  2:'Before the decree bring forth, before the day pass as the chaff, before the fierce anger of the LORD come upon you, before the day of the LORD\'s anger come upon you.',
+  3:'Seek ye the LORD, all ye meek of the earth, which have wrought his judgment; seek righteousness, seek meekness: it may be ye shall be hid in the day of the LORD\'s anger.'},
+ 'Zephaniah 3':{
+  1:'Woe to her that is filthy and polluted, to the oppressing city!',
+  2:'She obeyed not the voice; she received not correction; she trusted not in the LORD; she drew not near to her God.',
+  3:'Her princes within her are roaring lions; her judges are evening wolves; they gnaw not the bones till the morrow.',
+  4:'Her prophets are light and treacherous persons: her priests have polluted the sanctuary, they have done violence to the law.',
+  5:'The just LORD is in the midst thereof; he will not do iniquity: every morning doth he bring his judgment to light, he faileth not; but the unjust knoweth no shame.',
+  6:'I have cut off the nations: their towers are desolate; I made their streets waste, that none passeth by: their cities are destroyed, so that there is no man, that there is none inhabitant.',
+  7:'I said, Surely thou wilt fear me, thou wilt receive instruction; so their dwelling should not be cut off, howsoever I punished them: but they rose early, and corrupted all their doings.',
+  8:'Therefore wait ye upon me, saith the LORD, until the day that I rise up to the prey: for my determination is to gather the nations, that I may assemble the kingdoms, to pour upon them mine indignation, even all my fierce anger: for all the earth shall be devoured with the fire of my jealousy.',
+  9:'For then will I turn to the people a pure language, that they may all call upon the name of the LORD, to serve him with one consent.',
+  10:'From beyond the rivers of Ethiopia my suppliants, even the daughter of my dispersed, shall bring mine offering.',
+  11:'In that day shalt thou not be ashamed for all thy doings, wherein thou hast transgressed against me: for then I will take away out of the midst of thee them that rejoice in thy pride, and thou shalt no more be haughty because of my holy mountain.',
+  12:'I will also leave in the midst of thee an afflicted and poor people, and they shall trust in the name of the LORD.',
+  13:'The remnant of Israel shall not do iniquity, nor speak lies; neither shall a deceitful tongue be found in their mouth: for they shall feed and lie down, and none shall make them afraid.',
+  14:'Sing, O daughter of Zion; shout, O Israel; be glad and rejoice with all the heart, O daughter of Jerusalem.',
+  15:'The LORD hath taken away thy judgments, he hath cast out thine enemy: the king of Israel, even the LORD, is in the midst of thee: thou shalt not see evil any more.',
+  16:'In that day it shall be said to Jerusalem, Fear thou not: and to Zion, Let not thine hands be slack.',
+  17:'The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.',
+  18:'I will gather them that are sorrowful for the solemn assembly, who are of thee, to whom the reproach of it was a burden.',
+  19:'Behold, at that time I will undo all that afflict thee: and I will save her that halteth, and gather her that was driven out; and I will get them praise and fame in every land where they have been put to shame.',
+  20:'At that time will I bring you again, even in the time that I gather you: for I will make you a name and a praise among all people of the earth, when I turn back your captivity before your eyes, saith the LORD.'}
+};
+
+/* Easy verses (short, sight-word heavy) shown in bold indigo */
+const EASY = new Set(['Micah 6:8','Micah 7:7','Micah 7:8','Nahum 1:7','Habakkuk 2:4','Habakkuk 3:18','Zephaniah 2:3','Zephaniah 3:17']);
+
+/* ─────────────── LEVELS (Monday-first) ─────────────── */
+/* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
+const LEVELS = [
+ /* 0 — Monday Nov 30 */
+ { dn:'Monday', icon:'⚖️', title:'Do Justly, Love Mercy', ref:'Micah 5–6', ch:['Micah 5','Micah 6'],
+   sum:'Micah was a prophet who cared about ordinary people. He told Israel what God really wants from us: not big offerings, but justice, mercy, and walking humbly with God.',
+   parts:[
+    { ch:'Micah 5', a:2, b:4,
+      wh:[{w:'Beth-lehem Ephratah',d:'Bethlehem — a small village in Judah'},{w:'ruler',d:'a leader chosen by God'},{w:'majesty',d:'great glory and honor'}],
+      q:'Even though Bethlehem was small, what would come forth from it?', o:['A ruler whose goings forth have been from everlasting','A great army to defeat the enemies','A river of gold and silver','A new temple for the LORD'], look:'Look again at verse 2.'},
+    { ch:'Micah 6', a:1, b:5,
+      wh:[{w:'controversy',d:'a disagreement or case brought before a judge'},{w:'redeemed',d:'saved and set free'},{w:'righteousness',d:'doing what is right and fair'}],
+      q:'What does the LORD remind Israel He already did for them?', o:['Brought them out of Egypt and sent Moses, Aaron, and Miriam','Gave them gold and a great palace','Promised they would never be hungry','Let them win every battle they ever fought'], look:'Look again at verse 4.'},
+    { ch:'Micah 6', a:6, b:8,
+      wh:[{w:'burnt offerings',d:'animals burned on an altar as a gift to God'},{w:'transgression',d:'sin or wrongdoing'},{w:'humbly',d:'without pride, in a simple and gentle way'}],
+      q:'What does the LORD require of us?', o:['To do justly, love mercy, and walk humbly with thy God','To bring thousands of rams and rivers of oil','To build a bigger temple','To never make a mistake'], look:'Look again at verse 8.'}],
+   lesson:'God wants me to be fair, kind, and humble — not just go through the motions.', keyRef:'Micah 6:8',
+   key:['but to do justly,','and to love mercy,','and to walk humbly','with thy God?'],
+   askL:'God says He wants us to "walk humbly." What does it mean to be humble? Can you show me a humble face?',
+   askB:'"Do justly, love mercy, walk humbly" — which one do you find hardest? Why?',
+   mid:{ q:'What three things does God ask us to do in Micah 6:8?', o:['Do justly, love mercy, walk humbly','Pray, fast, and read','Sing, offer, and worship','Study, work, and play'], look:'Look again at Micah 6:8.' },
+   motion:'lane', alt:['⚖️'], goal:14,
+   bg:'linear-gradient(#2d6a4f,#52b788 60%,#95d5b2)',
+   hint:'Let judgment run like water! Tap ⚖️ in a lane to hold the line.',
+   win:'"He hath shewed thee, O man, what is good." Do justly, love mercy, walk humbly! ⚖️',
+   home:'What is one thing our family can do this week to do justly, love mercy, or walk humbly?' },
+
+ /* 1 — Tuesday Dec 1 */
+ { dn:'Tuesday', icon:'🌅', title:'When I Fall, I Shall Arise', ref:'Micah 7:1–9, 14–20', ch:['Micah 7'],
+   sum:'Micah looks around and feels discouraged — no one seems honest or good. But instead of giving up, he turns to the LORD. When we fall, God lifts us back up.',
+   parts:[
+    { ch:'Micah 7', a:1, b:4,
+      wh:[{w:'grapegleanings',d:'leftover grapes after harvest — not much at all'},{w:'upright',d:'honest and doing what is right'},{w:'brier',d:'a thorny branch — something painful and sharp'}],
+      q:'When Micah looked for good people, what did he find?', o:['None upright — the good man had perished','Many righteous people ready to help','A crowd of honest judges','Friends who always told the truth'], look:'Look again at verse 2.' },
+    { ch:'Micah 7', a:5, b:9,
+      wh:[{w:'indignation',d:'God\'s serious displeasure with sin'},{w:'plead my cause',d:'argue my side and show that I am right'},{w:'salvation',d:'being saved and rescued'}],
+      q:'When Micah sits in darkness, what does he say the LORD will be?', o:['A light unto me','A cloud to hide him','An enemy against him','Silent and far away'], look:'Look again at verse 8.' },
+    { ch:'Micah 7', a:14, b:20,
+      wh:[{w:'compassion',d:'caring deeply about someone who is suffering'},{w:'subdue',d:'bring under control, defeat'},{w:'iniquities',d:'sins, wrongdoing'}],
+      q:'Who is a God like the LORD?', o:['No one — He pardoneth iniquity and delighteth in mercy','The gods of the nations are equal to Him','Moses and Aaron are like Him','No one knows'], look:'Look again at verse 18.' }],
+   lesson:'Even when things look dark, I can trust God — He will lift me back up.', keyRef:'Micah 7:8',
+   key:['when I fall, I shall arise;','when I sit in darkness,','the LORD shall be a light unto me.'],
+   askL:'Micah said "when I fall, I shall arise." Have you ever fallen down and gotten back up? How did it feel?',
+   askB:'Micah was surrounded by dishonest people, but he trusted God anyway. How can we trust God when things feel hopeless?',
+   mid:{ q:'What does Micah say he will do instead of giving up?', o:['Look unto the LORD and wait for the God of my salvation','Run away from his problems','Ask his friends for help','Pretend everything is fine'], look:'Look again at Micah 7:7.' },
+   motion:'rise', alt:['🌅','🕊️','⭐'], turn:'💡', goal:16,
+   bg:'linear-gradient(#1a3c6a,#4a7bbf 60%,#90c0e8)',
+   hint:'Catch rising lights of hope! Tap 🌅 🕊️ ⭐ as they rise to the sky.',
+   win:'"When I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me." 🌅',
+   home:'Tell about a time our family helped each other get back up after something hard. How was God a light then?' },
+
+ /* 2 — Wednesday Dec 2 */
+ { dn:'Wednesday', icon:'🏰', title:'A Stronghold in Trouble', ref:'Nahum 1:1–15', ch:['Nahum 1'],
+   sum:'Nahum\'s message is about God\'s power and goodness. God is mighty — mountains melt before Him! But He is also a safe place for those who trust Him in hard times.',
+   parts:[
+    { ch:'Nahum 1', a:1, b:3,
+      wh:[{w:'burden',d:'a heavy message, something serious to carry'},{w:'revengeth',d:'punishes wrongdoing'},{w:'acquit',d:'let someone off without punishment'}],
+      q:'What does Nahum say about God\'s anger and His power?', o:['The LORD is slow to anger but great in power','The LORD is always angry and never forgives','The LORD does not care about the wicked','The LORD sends only gentle rain'], look:'Look again at verse 3.' },
+    { ch:'Nahum 1', a:4, b:7,
+      wh:[{w:'languisheth',d:'grows weak and withered'},{w:'indignation',d:'strong righteous anger'},{w:'stronghold',d:'a place of protection, like a fort'}],
+      q:'What is the LORD to those who trust in Him?', o:['A stronghold in the day of trouble','A distant and uncaring ruler','A fire that burns everyone','A heavy burden to carry'], look:'Look again at verse 7.' },
+    { ch:'Nahum 1', a:8, b:15,
+      wh:[{w:'utter end',d:'completely finished, nothing left'},{w:'yoke',d:'a wooden bar placed on animals to control them — here it means being ruled by an enemy'},{w:'good tidings',d:'wonderful news'}],
+      q:'What good news does the messenger bring on the mountains?', o:['Peace! The wicked shall no more pass through','War has just begun','The harvest has failed','No one has heard a word'], look:'Look again at verse 15.' }],
+   lesson:'God is my stronghold — He knows those who trust Him and keeps them safe.', keyRef:'Nahum 1:7',
+   key:['The LORD is good,','a strong hold in the day of trouble;','and he knoweth them that trust in him.'],
+   askL:'What is a stronghold? (A big safe castle!) Who is our stronghold when things get scary?',
+   askB:'God\'s power makes mountains melt — but He uses that same power to protect those who trust Him. What does that mean for us?',
+   mid:{ q:'Who does the LORD know and protect?', o:['Them that trust in him','Only the most important rulers','People who have never made mistakes','Those with the biggest armies'], look:'Look again at Nahum 1:7.' },
+   motion:'exploremap', goal:12,
+   bg:'linear-gradient(#4a2d6a,#7b52b8 60%,#c5aae8)',
+   hint:'Explore the map! Find the stronghold 🏰 — tap each place to search for shelter.',
+   win:'"The LORD is good, a strong hold in the day of trouble; and he knoweth them that trust in him." 🏰',
+   home:'Name one thing that feels scary right now. How can we trust God as our stronghold in that?' },
+
+ /* 3 — Thursday Dec 3 ⭐ Word-rule puzzle: systems thinking */
+ { dn:'Thursday', icon:'🔭', title:'The Just Shall Live by Faith', ref:'Habakkuk 1:1–4; 2:1–4', ch:['Habakkuk 1','Habakkuk 2'],
+   sum:'Habakkuk was confused — he prayed and prayed but couldn\'t understand why wickedness kept winning. God answered: wait on the watchtower. The proud will fall; the just shall live by faith. This is a cause-and-effect rule that changes everything.',
+   parts:[
+    { ch:'Habakkuk 1', a:1, b:4,
+      wh:[{w:'burden',d:'a heavy, serious message'},{w:'grievance',d:'something that causes pain and suffering'},{w:'slacked',d:'weakened, not being enforced'}],
+      q:'What was Habakkuk asking God about?', o:['Why wickedness and violence seemed to be winning','Whether he should become a soldier','When the harvest would come','Where to build a new city'], look:'Look again at verses 2–3.' },
+    { ch:'Habakkuk 2', a:1, b:4,
+      wh:[{w:'watch',d:'a tower where a guard keeps a lookout'},{w:'reproved',d:'corrected or challenged'},{w:'appointed time',d:'the right moment God has planned'}],
+      q:'What did Habakkuk do while he waited for God\'s answer?', o:['Stood upon his watch and waited to see what God would say','Gave up and went home','Asked his friends what they thought','Stopped praying'], look:'Look again at verse 1.' }],
+   lesson:'Pride leads to a fall. Faith leads to life. The choice changes everything.', keyRef:'Habakkuk 2:4',
+   key:['his soul which is lifted up','is not upright in him:','but the just shall live','by his faith.'],
+   askL:'What does "proud" mean? What does "faith" mean? Which one does God say leads to life?',
+   askB:'Habakkuk 2:4 is a feedback loop: pride → fall; faith → life. How have you seen this rule work in real life?',
+   mid:{ q:'What does Habakkuk 2:4 teach about proud people vs. faithful people?', o:['The proud soul is not upright; the just shall live by faith','The proud always win in the end','Faithful people have easy lives with no trouble','Both lead to the same place'], look:'Look again at Habakkuk 2:4.' },
+   motion:'wordrule', goal:3,
+   bg:'linear-gradient(#1a3c6a,#2d6a9f 50%,#7ec8e3)',
+   hint:'Push the rule blocks to make the right rule! PROUD IS FALL. FAITH IS LIFE.',
+   win:'"The just shall live by his faith." Change the rule — change the world! 🔭',
+   home:'Our family\'s rule today: when we choose faith over pride, what happens? Share one example.' },
+
+ /* 4 — Friday Dec 4 */
+ { dn:'Friday', icon:'🎵', title:'Yet I Will Rejoice', ref:'Habakkuk 3:14–19', ch:['Habakkuk 3'],
+   sum:'Even when the fig tree has no blossoms, the vines have no fruit, and the stalls are empty — Habakkuk says "yet I will rejoice in the LORD." True joy doesn\'t come from things going well. It comes from God.',
+   parts:[
+    { ch:'Habakkuk 3', a:14, b:16,
+      wh:[{w:'staves',d:'long walking sticks used as weapons'},{w:'whirlwind',d:'a powerful spinning wind'},{w:'trembled',d:'shook with fear or awe'}],
+      q:'When Habakkuk heard God\'s power, what happened to him?', o:['His belly trembled and his lips quivered','He laughed and clapped his hands','He fell asleep','He ran away from the city'], look:'Look again at verse 16.' },
+    { ch:'Habakkuk 3', a:17, b:19,
+      wh:[{w:'fig tree',d:'a tree that grows sweet fruit — when it has no figs, there is nothing to eat'},{w:'hinds\' feet',d:'a deer\'s feet — light and sure-footed on rocky ground'},{w:'salvation',d:'being saved and rescued by God'}],
+      q:'Even though everything went wrong, what did Habakkuk choose to do?', o:['Rejoice in the LORD and joy in the God of his salvation','Wait for a better harvest next year','Complain that it was all God\'s fault','Move to another city'], look:'Look again at verse 18.' }],
+   lesson:'I can rejoice in the LORD even when nothing is going the way I want.', keyRef:'Habakkuk 3:18',
+   key:['Yet I will rejoice in the LORD,','I will joy','in the God of my salvation.'],
+   askL:'"Yet I will rejoice" — the fig tree is empty but Habakkuk still sings! What can you be happy about even when things aren\'t perfect?',
+   askB:'Habakkuk chose joy on purpose. How is that different from just waiting to feel happy when things get better?',
+   mid:{ q:'What is Habakkuk\'s secret for finding joy even when everything fails?', o:['He rejoices in the LORD, not in his stuff','He eats the last bit of food and feels better','He pretends everything is fine','He trades with the neighbors'], look:'Look again at Habakkuk 3:17–18.' },
+   motion:'incremental', tapItem:'🎵', goal:40,
+   bg:'linear-gradient(#5e3a8a,#9b6ccf 60%,#d4b4f7)',
+   upgrades:[
+    {name:'🕊️ Songs of Praise', cost:10, rate:2},
+    {name:'🙌 Joy Overflowing', cost:20, rate:4},
+    {name:'🌟 God My Strength', cost:35, rate:7}],
+   hint:'Sing songs of praise even when things are hard! Tap 🎵 and unlock more joy.',
+   win:'"Yet I will rejoice in the LORD, I will joy in the God of my salvation." 🎵',
+   home:'Name one hard thing going on right now. Can we find something to be thankful for anyway?' },
+
+ /* 5 — Saturday Dec 5 */
+ { dn:'Saturday', icon:'🌿', title:'Seek the LORD, All Ye Meek', ref:'Zephaniah 2:1–3; 3:1–13', ch:['Zephaniah 2','Zephaniah 3'],
+   sum:'Zephaniah warns a city that has stopped listening to God — it became proud, disobedient, and unjust. But he also gives a beautiful invitation to the meek: seek the LORD before the trouble comes.',
+   parts:[
+    { ch:'Zephaniah 2', a:1, b:3,
+      wh:[{w:'meek',d:'gentle, humble, not proud'},{w:'decree',d:'an official ruling or judgment'},{w:'chaff',d:'the light, throwaway part of grain blown away by the wind'}],
+      q:'Who does Zephaniah invite to seek the LORD?', o:['All ye meek of the earth','Only the priests and rulers','Those who already won the battle','People who don\'t need help'], look:'Look again at verse 3.' },
+    { ch:'Zephaniah 3', a:1, b:7,
+      wh:[{w:'polluted',d:'made dirty by sin'},{w:'correction',d:'being helped to change wrong ways'},{w:'unjust',d:'unfair, not doing what is right'}],
+      q:'What was wrong with the city Zephaniah described?', o:['She obeyed not the voice and trusted not in the LORD','She prayed too much','She was too kind to strangers','She gave too much to the poor'], look:'Look again at verse 2.' },
+    { ch:'Zephaniah 3', a:8, b:13,
+      wh:[{w:'indignation',d:'strong righteous anger'},{w:'remnant',d:'a small group left behind after judgment'},{w:'deceitful',d:'dishonest, trying to trick others'}],
+      q:'What will the remnant of Israel be like?', o:['They shall do no iniquity, speak no lies, and feed in peace','They shall be proud and powerful','They shall fight all their enemies','They shall have great riches'], look:'Look again at verse 13.' }],
+   lesson:'Seek the LORD humbly now — He protects those who look to Him.', keyRef:'Zephaniah 2:3',
+   key:['Seek ye the LORD,','all ye meek of the earth,','seek righteousness,','seek meekness:'],
+   askL:'What does "meek" mean? Name someone meek that you know. How are they like a dove?',
+   askB:'The city ignored God\'s warnings and kept going the wrong way. What helps us not make the same mistake?',
+   mid:{ q:'What three things does Zephaniah say to seek?', o:['The LORD, righteousness, and meekness','Gold, silver, and strength','Friends, food, and rest','A new city, a new king, and a new temple'], look:'Look again at Zephaniah 2:3.' },
+   motion:'wander', alt:['🌿','🕊️','☀️'], turn:'💚', bad:'💨', goal:16,
+   bg:'linear-gradient(#2d6a4f,#52b788 60%,#95d5b2)',
+   hint:'Seek good things as they fall from above! Tap 🌿 🕊️ ☀️ — avoid 💨 the wind of pride.',
+   win:'"Seek ye the LORD, all ye meek of the earth." Mika found the good way! 🌿',
+   home:'What does it look like to seek the LORD this week — not just on Sunday but every day?' },
+
+ /* 6 — Sunday Dec 6 */
+ { dn:'Sunday', icon:'🎉', title:'The LORD Rejoices Over You', ref:'Zephaniah 3:14–20', ch:['Zephaniah 3'],
+   sum:'The book ends with one of the most beautiful promises in scripture: the LORD Himself will rejoice over you with singing! He will gather the lost, heal the hurting, and give praise to those who were ashamed.',
+   parts:[
+    { ch:'Zephaniah 3', a:14, b:17,
+      wh:[{w:'daughter of Zion',d:'a loving name for Jerusalem and God\'s people'},{w:'slack',d:'weak and drooping, letting go'},{w:'rejoice over thee with joy',d:'be so happy about you that He sings for joy'}],
+      q:'What will the LORD do when His people are gathered back?', o:['Rejoice over thee with joy and joy over thee with singing','Forget about their sins forever without saying anything','Leave them to celebrate on their own','Bring another prophet to give warnings'], look:'Look again at verse 17.' },
+    { ch:'Zephaniah 3', a:18, b:20,
+      wh:[{w:'sorrowful',d:'very sad'},{w:'halteth',d:'limps, struggles to walk'},{w:'captivity',d:'being held prisoner or stuck in a hard place'}],
+      q:'What will God do for those who were hurt and driven out?', o:['Save her that halteth, gather her that was driven out, and give them praise and fame','Leave them where they are because they made mistakes','Wait until they are perfect before helping','Send them back to where they came from'], look:'Look again at verse 19.' }],
+   lesson:'God rejoices over me with singing — I am loved and never forgotten.', keyRef:'Zephaniah 3:17',
+   key:['he will save,','he will rejoice over thee with joy;','he will rest in his love,','he will joy over thee with singing.'],
+   askL:'God sings because He loves you! If God sang a song about you, what do you think it would say?',
+   askB:'Even people who felt ashamed and forgotten — God says He will bring them back and give them praise. What does that say about God\'s love?',
+   mid:{ q:'How does the LORD feel about His gathered people?', o:['He rejoices over them with joy and singing','He is still a little disappointed in them','He forgets about them quickly','He asks them to prove themselves first'], look:'Look again at Zephaniah 3:17.' },
+   motion:'fall', alt:['🎉','⭐','🕊️'], turn:'🎶', goal:16,
+   bg:'linear-gradient(#5a2d82,#9b59b6 50%,#f1c40f)',
+   hint:'Catch the songs of joy! 🎉 ⭐ 🕊️ fall from heaven — tap them before they pass!',
+   win:'"The LORD thy God in the midst of thee is mighty; he will joy over thee with singing." 🎉',
+   home:'God rejoices over our family! Can we sing or dance together for one minute to celebrate?' }
+];
+
+/* ═══════════ STATE ═══════════ */
+let mode = 'little', P = {};
+try{ P=JSON.parse(localStorage.getItem('mika-2026-11-30')||'{}'); mode=localStorage.getItem('pipMode')||'little'; }catch(e){}
+function save(){ try{ localStorage.setItem('mika-2026-11-30',JSON.stringify(P)); localStorage.setItem('pipMode',mode); }catch(e){} }
+function dp(i){ return P[i]=P[i]||{read:0,verse:false}; }
+function unlocked(i){ return P.all || i===0 || (P[i-1]&&P[i-1].verse); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); if(id==='home') renderHome(); window.scrollTo(0,0); }
+
+/* ═══════════ TODAY INDEX (Monday-first) ═══════════ */
+function todayIdx(){ return (new Date().getDay()+6)%7; }
+
+/* ═══════════ HOME ═══════════ */
+function renderHome(){
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
+  const tod=todayIdx();
+  const grid=document.getElementById('days'); grid.innerHTML='';
+  LEVELS.forEach((L,i)=>{
+    const d=dp(i), lock=!unlocked(i);
+    const done=d.verse, readDone=d.read>=L.parts.length;
+    const b=document.createElement('div');
+    b.className='day'+(lock?' locked':'')+(i===tod?' today':'')+(done?' done':'');
+    const badges=(done?'✅':'')+(readDone&&!done?'📖':'');
+    b.innerHTML=`<div class="badges">${badges}</div>
+      <div class="dn">${L.dn}</div><div class="ic">${L.icon}</div>
+      <div class="t">${L.title}</div><div class="ref">${L.ref}</div>`;
+    if(!lock) b.onclick=()=>openDay(i);
+    grid.appendChild(b);
+  });
+  const jDiv=document.getElementById('journal'); jDiv.innerHTML=LEVELS.map((L,i)=>{
+    const d=dp(i);
+    return `<div class="jl${d.verse?'':' no'}">${d.verse?'✅ ':'🔒 '}<b>${L.dn}:</b> ${L.lesson}</div>`;
+  }).join('');
+  document.getElementById('unlockAll').onclick=()=>confirmAction('unlockAll');
+  document.getElementById('reset').onclick=()=>confirmAction('reset');
+}
+
+function confirmAction(type){
+  const box=document.getElementById('confirmBox');
+  if(type==='unlockAll'){
+    box.style.display=''; box.innerHTML=`<p><b>Unlock all days?</b> This lets everyone explore ahead.</p>
+      <div class="row" style="margin-top:10px"><button class="ghost" onclick="document.getElementById('confirmBox').style.display='none'">Cancel</button>
+      <button class="play" style="margin:0;padding:12px" onclick="P.all=true;save();renderHome();document.getElementById('confirmBox').style.display='none'">Unlock all</button></div>`;
+  } else {
+    box.style.display=''; box.innerHTML=`<p><b>Reset all progress?</b> This cannot be undone.</p>
+      <div class="row" style="margin-top:10px"><button class="ghost" onclick="document.getElementById('confirmBox').style.display='none'">Cancel</button>
+      <button class="play" style="margin:0;padding:12px;background:#e63946" onclick="P={};save();renderHome();document.getElementById('confirmBox').style.display='none'">Reset</button></div>`;
+  }
+  box.scrollIntoView({behavior:'smooth'});
+}
+
+/* ═══════════ MODES TOGGLE ═══════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.modes button').forEach(b=>{
+    b.onclick=()=>{ mode=b.dataset.m; save(); renderHome(); };
+  });
+  renderHome();
+});
+
+/* ═══════════ DAY SCREEN ═══════════ */
+let cur=0;
+function openDay(i){
+  cur=i; const L=LEVELS[i], d=dp(i);
+  document.getElementById('dTitle').textContent=`${L.icon} ${L.title}`;
+  document.getElementById('dSum').textContent=L.sum;
+  renderParts(); renderLesson();
+  const pb=document.getElementById('playBtn');
+  pb.disabled=!d.verse; pb.onclick=()=>startGame(i);
+  show('day');
+}
+
+/* ═══════════ READ PANEL ═══════════ */
+function renderParts(){
+  const L=LEVELS[cur], d=dp(cur);
+  const container=document.getElementById('parts'); container.innerHTML='';
+  L.parts.forEach((pt,k)=>{
+    const done=k<d.read, wait=k>d.read;
+    const div=document.createElement('div');
+    div.className='part'+(done?' done':'')+(wait?' wait':'');
+    const a=pt.a, b=pt.b||pt.a;
+    const label=`${pt.ch} ${a}${b!==a?'–'+b:''}`;
+    let verseHtml='';
+    const chText=TEXT[pt.ch]||{};
+    for(let v=a;v<=b;v++){
+      if(chText[v]){
+        const easy=EASY.has(`${pt.ch}:${v}`);
+        verseHtml+=`<div class="vs${easy?' easy':''}"><sup>${v}</sup> ${chText[v]}</div>`;
+      }
+    }
+    // word help — only words that appear in this part
+    let whHtml='';
+    if(pt.wh&&pt.wh.length){
+      whHtml=`<div class="words">📚 ${pt.wh.map(e=>`<b>${e.w}</b> = ${e.d}`).join(' · ')}</div>`;
+    }
+    div.innerHTML=`<div class="pr">${label}</div>
+      <div class="scripture">${verseHtml||`<em>(See ${label})</em>`}</div>
+      ${whHtml}
+      <a class="gl" href="${GL(pt.ch)}" target="_blank">📖 Read in Gospel Library</a>`;
+    if(!done&&!wait) askQ(div,pt,()=>{ d.read=k+1; save(); renderParts(); if(d.read>=L.parts.length) renderLesson(); });
+    container.appendChild(div);
+  });
+}
+
+function askQ(box,pt,onRight){
+  const qDiv=document.createElement('div'); qDiv.className='ask';
+  const opts=shuffle(pt.o||[]);
+  qDiv.innerHTML=`<p class="q">🕊️ ${pt.q}</p>
+    <div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>
+    <div class="look" style="display:none">👀 ${pt.look||''}</div>`;
+  box.appendChild(qDiv);
+  const btns=qDiv.querySelectorAll('.opt');
+  btns.forEach(btn=>{
+    btn.onclick=()=>{
+      if(btn.classList.contains('yes')||btn.classList.contains('no')) return;
+      const correct=btn.textContent===pt.o[0];
+      btn.classList.add(correct?'yes':'no');
+      if(!correct){ qDiv.querySelector('.look').style.display=''; return; }
+      btns.forEach(b=>b.disabled=true);
+      setTimeout(onRight,500);
+    };
+  });
+}
+
+/* ═══════════ LESSON PANEL ═══════════ */
+function renderLesson(){
+  const L=LEVELS[cur], d=dp(cur);
+  const allRead=d.read>=L.parts.length;
+  const lp=document.getElementById('lessonPanel');
+  lp.classList.toggle('lock',!allRead);
+  const lb=document.getElementById('lessonBody');
+  if(!allRead){ lb.innerHTML='<p style="opacity:.6">Finish all reading parts to unlock.</p>'; return; }
+  const keyArr=L.key||[];
+  lb.innerHTML=`<div class="lesson">${L.lesson}</div>
+    <p style="font-weight:800;margin:14px 0 4px">Build the key verse (${L.keyRef}):</p>
+    <div class="vtarget" id="vtgt"></div>
+    <div class="chips" id="kchips"></div>
+    <p style="font-size:14px;opacity:.7;margin-top:6px">Tap the chips in the right order!</p>
+    <p class="q" style="margin-top:14px">${mode==='little'?'🌊':'🦅'} ${mode==='little'?L.askL:L.askB}</p>`;
+  // ── key verse chip builder (immediate rejection on wrong tap) ──
+  const chips=document.getElementById('kchips');
+  const tgt=document.getElementById('vtgt');
+  const shuffled=shuffle(keyArr);
+  let placed=[]; // correct chips placed so far
+  shuffled.forEach(w=>{
+    const c=document.createElement('button');
+    c.className='chip'; c.textContent=w; c.dataset.word=w;
+    chips.appendChild(c);
+  });
+  function getChipFor(w){ return [...chips.querySelectorAll('.chip')].find(c=>!c.classList.contains('used')&&c.dataset.word===w); }
+  chips.addEventListener('click', e=>{
+    const c=e.target.closest('.chip');
+    if(!c||c.classList.contains('used')||c.classList.contains('no')) return;
+    const nextExpected=keyArr[placed.length];
+    if(c.dataset.word===nextExpected){
+      // correct
+      c.classList.add('used');
+      placed.push(c.dataset.word);
+      tgt.textContent=placed.join(' ');
+      if(placed.length===keyArr.length){
+        tgt.classList.add('full');
+        tgt.innerHTML+=` <span style="color:var(--ok);font-weight:900">✅</span>`;
+        d.verse=true; save();
+        document.getElementById('playBtn').disabled=false;
+      }
+    } else {
+      // wrong — flash red but do not place
+      c.classList.add('no');
+      setTimeout(()=>c.classList.remove('no'),500);
+    }
+  });
+}
+
+/* ═══════════ GAME LAUNCHER ═══════════ */
+function startGame(i){
+  cur=i; const L=LEVELS[i], m=L.motion||'explore';
+  if(m==='explore') startExplore(i);
+  else if(m==='lane') startLaneDefense(i);
+  else if(m==='incremental') startIncremental(i);
+  else if(m==='wander') startWander(i);
+  else if(m==='rise') startRise(i);
+  else if(m==='wordrule') startWordRule(i);
+  else if(m==='exploremap') startExploreMap(i);
+  else if(m==='fall') startWander(i);  // fall = wander without bad items
+  else startExplore(i);
+}
+
+/* ═══════════ SHARED HELPERS ═══════════ */
+function setupGame(i,bgStyle){
+  const L=LEVELS[i], area=document.getElementById('area');
+  area.innerHTML='';
+  area.style.background=bgStyle||L.bg||'linear-gradient(#0096c7,#0077b6)';
+  document.getElementById('river').style.display='none';
+  document.getElementById('village').style.display='none';
+  document.getElementById('wallpip').style.display='none';
+  document.getElementById('basket').style.display='none';
+  document.getElementById('hint').style.opacity='1';
+  document.getElementById('hint').textContent=L.hint||'';
+  document.getElementById('check').style.display='none';
+  document.getElementById('score').textContent='';
+  document.getElementById('extra').textContent='';
+  document.getElementById('prog').querySelector('i').style.width='0%';
+  document.getElementById('prog').querySelector('b').textContent='❓';
+  document.getElementById('quit').onclick=()=>show('home');
+  show('game'); return {area};
+}
+function setScore(s,g){ document.getElementById('score').textContent=`${s}/${g}`; document.getElementById('prog').querySelector('i').style.width=Math.min(100,s/g*100)+'%'; }
+function showCheckpoint(L,cb){
+  const mid=L.mid||{}; if(!mid.q){cb();return;}
+  const check=document.getElementById('check'); check.style.display='flex';
+  document.getElementById('cQ').textContent=mid.q;
+  const opts=shuffle(mid.o||[]);
+  document.getElementById('cO').innerHTML=opts.map(o=>`<button class="opt">${o}</button>`).join('');
+  document.getElementById('cL').textContent='';
+  document.querySelectorAll('#cO .opt').forEach(btn=>{
+    btn.onclick=()=>{
+      if(btn.classList.contains('yes')||btn.classList.contains('no')) return;
+      const correct=btn.textContent===(mid.o||[])[0];
+      btn.classList.add(correct?'yes':'no');
+      if(!correct){ document.getElementById('cL').textContent='👀 '+(mid.look||''); return; }
+      document.querySelectorAll('#cO .opt').forEach(b=>b.disabled=true);
+      setTimeout(()=>{ check.style.display='none'; cb(); },600);
+    };
+  });
+}
+function showWinScreen(i,replayCb){
+  const L=LEVELS[i];
+  document.getElementById('wIcon').textContent=L.icon;
+  document.getElementById('wTitle').textContent=L.title;
+  document.getElementById('wStars').textContent='⭐⭐⭐';
+  document.getElementById('wMsg').textContent=L.win||'Great job!';
+  document.getElementById('wLesson').textContent=L.lesson;
+  document.getElementById('wHome').textContent=L.home||'';
+  document.getElementById('again').onclick=replayCb;
+  dp(i).verse=true; save(); show('win');
+}
+function burstFx(parent,x,y,em){
+  const el=document.createElement('div'); el.className='burst-fx'; el.textContent=em;
+  el.style.cssText=`position:absolute;left:${x}px;top:${y}px;font-size:1.8rem;pointer-events:none;animation:boom .7s ease-out forwards;z-index:10`;
+  parent.appendChild(el); setTimeout(()=>el.remove(),700);
+}
+
+/* ══════════════════════════════════════
+   EXPLORE (floating tap)
+══════════════════════════════════════ */
+function startExplore(i){
+  const L=LEVELS[i], bigKids=mode==='big';
+  const goal=bigKids?Math.ceil((L.goal||12)*1.5):(L.goal||12);
+  let score=0,midDone=false,G_over=false,raf=0,items=[];
+  const {area}=setupGame(i);
+  const W=window.innerWidth, H=window.innerHeight;
+  setScore(0,goal);
+  function spawnItem(){
+    if(G_over) return;
+    const em=(L.alt||['🕊️'])[Math.floor(Math.random()*(L.alt||['🕊️']).length)];
+    const el=document.createElement('div'); el.className='item';
+    el.style.cssText='position:absolute;font-size:2rem;cursor:pointer;z-index:3;user-select:none';
+    el.textContent=em;
+    let x=30+Math.random()*(W-80),y=80+Math.random()*(H-160);
+    let vx=(Math.random()-.5)*70,vy=(Math.random()-.5)*70;
+    el.style.left=x+'px'; el.style.top=y+'px';
+    area.appendChild(el);
+    const item={el,x,y,vx,vy}; items.push(item);
+    el.addEventListener('click',()=>{
+      if(G_over) return;
+      burstFx(area,x,y,L.turn||'✨'); el.remove(); items=items.filter(it=>it.el!==el);
+      score++; setScore(score,goal);
+      if(!midDone&&score>=Math.floor(goal/2)){ midDone=true;G_over=true;cancelAnimationFrame(raf); showCheckpoint(L,()=>{G_over=false;raf=requestAnimationFrame(loop);}); }
+      if(score>=goal){ G_over=true;cancelAnimationFrame(raf);showWinScreen(i,()=>startExplore(i)); }
+    });
+  }
+  let last=0;
+  function loop(ts){
+    if(G_over) return;
+    const dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    items.forEach(it=>{ it.x+=it.vx*dt; it.y+=it.vy*dt;
+      if(it.x<10||it.x>W-50) it.vx*=-1; if(it.y<60||it.y>H-50) it.vy*=-1;
+      it.x=Math.max(10,Math.min(W-50,it.x)); it.y=Math.max(60,Math.min(H-50,it.y));
+      it.el.style.left=it.x+'px'; it.el.style.top=it.y+'px'; });
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  const spawnInt=setInterval(()=>{if(!G_over)spawnItem();},900);
+  document.getElementById('quit').onclick=()=>{G_over=true;cancelAnimationFrame(raf);clearInterval(spawnInt);show('home');};
+}
+
+/* ══════════════════════════════════════
+   WANDER (falling, tap good / avoid bad)
+══════════════════════════════════════ */
+function startWander(i){
+  const L=LEVELS[i], bigKids=mode==='big';
+  const goal=bigKids?Math.ceil((L.goal||16)*1.3):(L.goal||16);
+  let score=0,midDone=false,G_over=false,raf=0,items=[];
+  const {area}=setupGame(i);
+  const W=window.innerWidth, H=window.innerHeight;
+  setScore(0,goal);
+  function spawnItem(){
+    if(G_over) return;
+    const isBad=L.bad&&Math.random()<0.25;
+    const em=isBad?L.bad:(L.alt||['🌿'])[Math.floor(Math.random()*(L.alt||['🌿']).length)];
+    const el=document.createElement('div'); el.className='falling-item';
+    el.textContent=em;
+    const x=20+Math.random()*(W-60); const speed=70+Math.random()*60;
+    el.style.left=x+'px'; el.style.top='-40px';
+    area.appendChild(el);
+    const item={el,x,y:-40,speed,bad:isBad}; items.push(item);
+    el.addEventListener('click',()=>{
+      if(G_over) return;
+      if(item.bad){
+        // wrong tap — instant visual negative feedback, flash red, no score
+        el.style.filter='brightness(10) saturate(0)';
+        el.style.transform='scale(1.5)';
+        el.style.transition='all .3s';
+        setTimeout(()=>{ el.remove(); items=items.filter(it=>it.el!==el); },300);
+      } else {
+        burstFx(area,x,item.y,L.turn||'💚'); el.remove(); items=items.filter(it=>it.el!==el);
+        score++; setScore(score,goal);
+        if(!midDone&&score>=Math.floor(goal/2)){ midDone=true;G_over=true;cancelAnimationFrame(raf); showCheckpoint(L,()=>{G_over=false;raf=requestAnimationFrame(loop);}); }
+        if(score>=goal){ G_over=true;cancelAnimationFrame(raf);showWinScreen(i,()=>startWander(i)); }
+      }
+    });
+  }
+  let last=0;
+  function loop(ts){
+    if(G_over) return;
+    const dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    items=items.filter(it=>{
+      it.y+=it.speed*dt; it.el.style.top=it.y+'px';
+      if(it.y>H+50){ it.el.remove(); return false; } return true; });
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  const spawnInt=setInterval(()=>{if(!G_over)spawnItem();},700);
+  document.getElementById('quit').onclick=()=>{G_over=true;cancelAnimationFrame(raf);clearInterval(spawnInt);show('home');};
+}
+
+/* ══════════════════════════════════════
+   RISE (items float up, tap them)
+══════════════════════════════════════ */
+function startRise(i){
+  const L=LEVELS[i], bigKids=mode==='big';
+  const goal=bigKids?Math.ceil((L.goal||16)*1.3):(L.goal||16);
+  let score=0,midDone=false,G_over=false,raf=0,items=[];
+  const {area}=setupGame(i);
+  const W=window.innerWidth, H=window.innerHeight;
+  setScore(0,goal);
+  function spawnItem(){
+    if(G_over) return;
+    const em=(L.alt||['⭐'])[Math.floor(Math.random()*(L.alt||['⭐']).length)];
+    const el=document.createElement('div'); el.className='falling-item';
+    el.textContent=em; el.style.cursor='pointer';
+    const x=20+Math.random()*(W-60); const speed=55+Math.random()*50;
+    el.style.left=x+'px'; el.style.top=H+30+'px';
+    area.appendChild(el);
+    const item={el,x,y:H+30,speed}; items.push(item);
+    el.addEventListener('click',()=>{
+      if(G_over||!items.find(it=>it.el===el)) return;
+      burstFx(area,item.x,item.y,L.turn||'💡'); el.remove(); items=items.filter(it=>it.el!==el);
+      score++; setScore(score,goal);
+      if(!midDone&&score>=Math.floor(goal/2)){ midDone=true;G_over=true;cancelAnimationFrame(raf); showCheckpoint(L,()=>{G_over=false;raf=requestAnimationFrame(loop);}); }
+      if(score>=goal){ G_over=true;cancelAnimationFrame(raf);showWinScreen(i,()=>startRise(i)); }
+    });
+  }
+  let last=0;
+  function loop(ts){
+    if(G_over) return;
+    const dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    items=items.filter(it=>{ it.y-=it.speed*dt; it.el.style.top=it.y+'px';
+      if(it.y<-50){ it.el.remove(); return false; } return true; });
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  const spawnInt=setInterval(()=>{if(!G_over)spawnItem();},700);
+  document.getElementById('quit').onclick=()=>{G_over=true;cancelAnimationFrame(raf);clearInterval(spawnInt);show('home');};
+}
+
+/* ══════════════════════════════════════
+   LANE DEFENSE (tap lane icon to guard)
+══════════════════════════════════════ */
+function startLaneDefense(i){
+  const L=LEVELS[i], bigKids=mode==='big';
+  const totalWaves=bigKids?20:14;
+  const numLanes=bigKids?4:3;
+  let score=0,midDone=false,gameOver=false,raf=0;
+  const {area}=setupGame(i);
+  const W=window.innerWidth, H=window.innerHeight;
+  setScore(0,totalWaves);
+  // Build lanes
+  const laneH=Math.floor((H-120)/numLanes);
+  const laneEls=[];
+  for(let ln=0;ln<numLanes;ln++){
+    const le=document.createElement('div');
+    le.style.cssText=`position:absolute;left:0;right:0;top:${60+ln*laneH}px;height:${laneH-4}px;border-bottom:2px solid rgba(255,255,255,.3);overflow:hidden;`;
+    area.appendChild(le); laneEls.push(le);
+  }
+  // Defenders per lane
+  const defenders=Array(numLanes).fill(0);
+  const defEls=laneEls.map((le,ln)=>{
+    const d=document.createElement('div');
+    d.style.cssText=`position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:2.2rem;cursor:pointer;z-index:3`;
+    d.textContent='⚖️'; le.appendChild(d);
+    d.onclick=()=>{
+      if(gameOver) return;
+      defenders[ln]=Math.min(3,defenders[ln]+1);
+      d.textContent='⚖️'.repeat(defenders[ln]);
+    };
+    return d;
+  });
+  // Enemies approach from left
+  const enemies=[];
+  function spawnEnemy(){
+    if(gameOver) return;
+    const ln=Math.floor(Math.random()*numLanes);
+    const le=laneEls[ln];
+    const el=document.createElement('div');
+    el.style.cssText=`position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:2rem;z-index:2`;
+    el.textContent=['😈','⚡','🌪️'][Math.floor(Math.random()*3)];
+    le.appendChild(el);
+    const spd=30+Math.random()*20;
+    enemies.push({el,le,ln,x:0,spd,alive:true});
+  }
+  let last=0;
+  function loop(ts){
+    if(gameOver) return;
+    const dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    enemies.forEach(en=>{
+      if(!en.alive) return;
+      en.x+=en.spd*dt;
+      en.el.style.left=en.x+'px';
+      if(en.x>W-100){
+        // reached defender
+        if(defenders[en.ln]>0){
+          defenders[en.ln]--; defEls[en.ln].textContent='⚖️'.repeat(defenders[en.ln]);
+        }
+        en.el.remove(); en.alive=false;
+        score++; setScore(score,totalWaves);
+        if(!midDone&&score>=Math.floor(totalWaves/2)){
+          midDone=true;gameOver=true;cancelAnimationFrame(raf);
+          showCheckpoint(L,()=>{gameOver=false;raf=requestAnimationFrame(loop);});
+        }
+        if(score>=totalWaves){gameOver=true;cancelAnimationFrame(raf);showWinScreen(i,()=>startLaneDefense(i));}
+      }
+    });
+    raf=requestAnimationFrame(loop);
+  }
+  raf=requestAnimationFrame(loop);
+  const spawnInt=setInterval(()=>{if(!gameOver)spawnEnemy();},1200);
+  document.getElementById('hint').textContent='Tap ⚖️ in a lane to add a defender! Stop the threats from getting through.';
+  document.getElementById('quit').onclick=()=>{gameOver=true;cancelAnimationFrame(raf);clearInterval(spawnInt);show('home');};
+}
+
+/* ══════════════════════════════════════
+   INCREMENTAL (tap + upgrades)
+══════════════════════════════════════ */
+function startIncremental(i){
+  const L=LEVELS[i], bigKids=mode==='big';
+  const goal=bigKids?Math.ceil((L.goal||40)*1.4):(L.goal||40);
+  let count=0,midDone=false,G_over=false;
+  const upgrades=(L.upgrades||[]).map(u=>({...u,bought:false,level:0}));
+  const {area}=setupGame(i);
+  setScore(0,goal);
+  area.style.display='flex'; area.style.flexDirection='column'; area.style.alignItems='center';
+  area.style.gap='14px'; area.style.padding='70px 16px 10px';
+  const counter=document.createElement('div'); counter.className='word-counter'; counter.textContent='0';
+  const lbl=document.createElement('div'); lbl.className='word-label'; lbl.textContent=L.tapItem||'🎵';
+  const pWrap=document.createElement('div'); pWrap.className='progress-bar-wrap'; pWrap.style.width='100%';
+  const pFill=document.createElement('div'); pFill.className='progress-bar-fill'; pFill.style.width='0%';
+  pWrap.appendChild(pFill);
+  const tapBtn=document.createElement('button'); tapBtn.className='tap-btn'; tapBtn.textContent=L.tapItem||'🎵';
+  const upgCol=document.createElement('div'); upgCol.className='upgrades-col';
+  const upgradeEls=upgrades.map(u=>{
+    const btn=document.createElement('button'); btn.className='upg-btn';
+    btn.innerHTML=`<span>${u.name}</span><span>🎵${u.cost}</span>`;
+    btn.disabled=true;
+    btn.onclick=()=>{
+      if(count<u.cost||u.bought) return;
+      count-=u.cost; u.bought=true; u.level++;
+      btn.disabled=true; btn.classList.remove('unlocked');
+      update(); startAutoTick(u);
+    };
+    upgCol.appendChild(btn); return btn;
+  });
+  area.append(counter,lbl,pWrap,tapBtn,upgCol);
+  let autoRate=0;
+  function startAutoTick(u){ autoRate+=u.rate; }
+  tapBtn.addEventListener('click',()=>{ if(G_over) return; count++; update(); checkMid(); checkWin(); });
+  let last=0;
+  function autoLoop(ts){
+    if(G_over) return;
+    const dt=Math.min(0.1,(ts-last)/1000); last=ts;
+    if(autoRate>0){ count+=autoRate*dt; update(); checkMid(); checkWin(); }
+    requestAnimationFrame(autoLoop);
+  }
+  requestAnimationFrame(autoLoop);
+  function update(){
+    counter.textContent=Math.floor(count);
+    pFill.style.width=Math.min(100,count/goal*100)+'%';
+    setScore(Math.floor(count),goal);
+    upgradeEls.forEach((btn,k)=>{
+      if(!upgrades[k].bought&&count>=upgrades[k].cost) btn.classList.add('unlocked');
+      btn.disabled=upgrades[k].bought||(count<upgrades[k].cost);
+    });
+  }
+  function checkMid(){
+    if(!midDone&&count>=goal/2){ midDone=true;G_over=true;
+      showCheckpoint(L,()=>{G_over=false;last=performance.now();requestAnimationFrame(autoLoop);}); }
+  }
+  function checkWin(){ if(count>=goal&&!G_over){G_over=true;showWinScreen(i,()=>startIncremental(i));} }
+  document.getElementById('quit').onclick=()=>{G_over=true;show('home');};
+}
+
+/* ══════════════════════════════════════
+   ⭐ WORD-RULE PUZZLE (Thursday systems thinking)
+   PROUD IS FALL · FAITH IS LIFE
+   Player swaps rule blocks across 3 mini-puzzles
+══════════════════════════════════════ */
+function startWordRule(i){
+  const L=LEVELS[i];
+  let puzzleIdx=0, midDone=false, G_over=false;
+  const {area}=setupGame(i);
+  document.getElementById('hint').textContent='Rearrange the rule blocks! Make PROUD IS FALL and FAITH IS LIFE.';
+  setScore(0,3);
+
+  /* 3 puzzles: each has rule slots, correct answer, and a world preview */
+  const puzzles=[
+    { instruction:'Puzzle 1 of 3: Push the blocks so PROUD IS FALL',
+      slots:['PROUD','IS','?','·','FAITH','IS','?'],
+      answers:['FALL','LIFE'],
+      choices:['LIFE','FALL'],
+      worldBefore:'💫 Proud → 💫 → 🌊 falls',
+      worldAfter:'💫 Proud → 🌊 Falls!' },
+    { instruction:'Puzzle 2 of 3: Push the blocks so FAITH IS LIFE',
+      slots:['?','IS','LIFE','·','?','IS','FALL'],
+      answers:['FAITH','PROUD'],
+      choices:['PROUD','FAITH'],
+      worldBefore:'🕊️ Faith → ? → 🌱',
+      worldAfter:'🕊️ Faith → 🌱 Lives!' },
+    { instruction:'Puzzle 3 of 3: Both rules at once!',
+      slots:['PROUD','IS','?','·','FAITH','IS','?'],
+      answers:['FALL','LIFE'],
+      choices:['LIFE','FALL'],
+      worldBefore:'⚖️ Which path do you choose?',
+      worldAfter:'⚖️ The just shall live by faith!' }
+  ];
+
+  function renderPuzzle(){
+    if(G_over) return;
+    area.innerHTML='';
+    const pz=puzzles[puzzleIdx];
+    const wrap=document.createElement('div');
+    wrap.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 12px 12px';
+    // instruction
+    const instEl=document.createElement('div');
+    instEl.style.cssText='font-size:.9rem;font-weight:800;color:#fff;background:rgba(0,0,0,.3);border-radius:12px;padding:8px 14px;text-align:center';
+    instEl.textContent=pz.instruction;
+    // rule display (fixed labels + blank slots to fill)
+    const ruleRow=document.createElement('div');
+    ruleRow.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center';
+    const blankEls=[];
+    pz.slots.forEach((s,k)=>{
+      if(s==='?'){
+        const blank=document.createElement('div');
+        blank.style.cssText='min-width:72px;padding:12px 8px;border-radius:12px;font-weight:900;font-size:1rem;text-align:center;background:rgba(255,255,255,.25);border:3px dashed rgba(255,255,255,.7);color:#fff;cursor:pointer';
+        blank.textContent='?';
+        blank.dataset.idx=blankEls.length;
+        blankEls.push(blank); ruleRow.appendChild(blank);
+      } else if(s==='·'){
+        const sep=document.createElement('div');
+        sep.style.cssText='width:4px;height:40px;background:rgba(255,255,255,.4);border-radius:2px;margin:0 4px';
+        ruleRow.appendChild(sep);
+      } else {
+        const fixed=document.createElement('div');
+        fixed.style.cssText='min-width:72px;padding:12px 8px;border-radius:12px;font-weight:900;font-size:1rem;text-align:center;background:rgba(255,255,255,.85);color:#3b2f4a';
+        fixed.textContent=s; ruleRow.appendChild(fixed);
+      }
+    });
+    // choices (draggable words to tap into blanks)
+    const choiceRow=document.createElement('div');
+    choiceRow.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap';
+    const placed=Array(blankEls.length).fill(null);
+    let selectedChoice=null, selectedChoiceEl=null;
+    const choiceEls=pz.choices.map(ch=>{
+      const btn=document.createElement('button');
+      btn.style.cssText='padding:12px 20px;border-radius:14px;font-weight:900;font-size:1.1rem;background:#ffd60a;color:#3b2f4a;border:0;cursor:pointer;box-shadow:0 3px 0 #b59000';
+      btn.textContent=ch;
+      btn.onclick=()=>{
+        // tap a choice to select it, then tap a blank to place
+        if(selectedChoiceEl===btn){ selectedChoiceEl.style.outline=''; selectedChoice=null; selectedChoiceEl=null; return; }
+        if(selectedChoiceEl) selectedChoiceEl.style.outline='';
+        selectedChoice=ch; selectedChoiceEl=btn;
+        btn.style.outline='3px solid #fff';
+      };
+      choiceRow.appendChild(btn); return btn;
+    });
+    blankEls.forEach((blank,k)=>{
+      blank.onclick=()=>{
+        if(!selectedChoice) return;
+        // check correctness immediately
+        if(selectedChoice===pz.answers[k]){
+          // correct
+          blank.textContent=selectedChoice;
+          blank.style.background='rgba(76,175,122,.85)';
+          blank.style.border='3px solid #4caf7a';
+          blank.style.cursor='default';
+          placed[k]=selectedChoice;
+          // hide used choice button
+          const idx=pz.choices.indexOf(selectedChoice);
+          if(choiceEls[idx]) choiceEls[idx].style.visibility='hidden';
+          selectedChoiceEl.style.outline=''; selectedChoice=null; selectedChoiceEl=null;
+          // check if all blanks filled
+          if(placed.every(p=>p!==null)){
+            // puzzle solved!
+            setTimeout(()=>{
+              puzzleIdx++;
+              setScore(puzzleIdx,3);
+              if(!midDone&&puzzleIdx>=1){ midDone=true; showCheckpoint(L,()=>{ if(puzzleIdx>=3){G_over=true;showWinScreen(i,()=>startWordRule(i));} else renderPuzzle(); }); return; }
+              if(puzzleIdx>=3){G_over=true;showWinScreen(i,()=>startWordRule(i));} else renderPuzzle();
+            },600);
+          }
+        } else {
+          // wrong — flash the blank red
+          blank.style.background='rgba(220,50,50,.8)';
+          blank.style.transition='background .3s';
+          setTimeout(()=>{
+            blank.style.background='rgba(255,255,255,.25)';
+            blank.style.transition='';
+          },400);
+          selectedChoiceEl.style.outline=''; selectedChoice=null; selectedChoiceEl=null;
+        }
+      };
+    });
+    // world preview
+    const worldEl=document.createElement('div');
+    worldEl.style.cssText='font-size:1rem;font-weight:800;color:#fff;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 16px;text-align:center';
+    worldEl.textContent=pz.worldBefore;
+    wrap.append(instEl,ruleRow,choiceRow,worldEl);
+    area.appendChild(wrap);
+  }
+
+  renderPuzzle();
+  document.getElementById('quit').onclick=()=>{G_over=true;show('home');};
+}
+
+/* ══════════════════════════════════════
+   EXPLORE MAP (find the stronghold)
+   Tap through a 3×3 grid of locations,
+   each hides an item. Find 🏰 to advance.
+══════════════════════════════════════ */
+function startExploreMap(i){
+  const L=LEVELS[i], bigKids=mode==='big';
+  const totalRounds=bigKids?Math.ceil((L.goal||12)*1.3):(L.goal||12);
+  let found=0, midDone=false, G_over=false;
+  const {area}=setupGame(i);
+  const W=window.innerWidth, H=window.innerHeight;
+  setScore(0,totalRounds);
+
+  // Map cells: each round shuffles a new 3×3 grid with one 🏰 and 8 decoys
+  const decoys=['⛰️','🌲','🌾','🏚️','🌊','🌫️','🪨','🌙'];
+  const good='🏰';
+
+  function buildRound(){
+    if(G_over) return;
+    area.innerHTML='';
+    // Build a 3-row × 3-col grid filling the play area
+    const cols=3, rows=3;
+    const cellW=Math.floor((W-32)/cols), cellH=Math.floor((H-100)/rows);
+    // Place 🏰 at a random cell, fill rest with shuffled decoys
+    const positions=Array.from({length:9},(_,k)=>k);
+    const goldIdx=Math.floor(Math.random()*9);
+    const decoyPool=shuffle(decoys);
+    let di=0;
+    positions.forEach(pos=>{
+      const row=Math.floor(pos/cols), col=pos%cols;
+      const cell=document.createElement('div');
+      const isGold=pos===goldIdx;
+      cell.style.cssText=`position:absolute;left:${16+col*cellW}px;top:${60+row*cellH}px;width:${cellW-10}px;height:${cellH-10}px;border-radius:18px;background:rgba(255,255,255,${isGold?'.18':'.12'});border:3px solid rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:2.4rem;transition:transform .15s`;
+      // Show question mark until tapped
+      cell.textContent='❓';
+      cell.dataset.isGold=isGold?'1':'0';
+      cell.dataset.reveal=isGold?good:decoyPool[di++];
+      cell.addEventListener('click',()=>{
+        if(G_over) return;
+        const gold=cell.dataset.isGold==='1';
+        // reveal
+        cell.textContent=cell.dataset.reveal;
+        cell.style.cursor='default';
+        if(gold){
+          cell.style.background='rgba(76,175,122,.55)';
+          cell.style.border='3px solid #4caf7a';
+          found++; setScore(found,totalRounds);
+          if(!midDone&&found>=Math.floor(totalRounds/2)){
+            midDone=true;G_over=true;
+            showCheckpoint(L,()=>{G_over=false;buildRound();});
+            return;
+          }
+          if(found>=totalRounds){G_over=true;showWinScreen(i,()=>startExploreMap(i));return;}
+          setTimeout(buildRound,700);
+        } else {
+          cell.style.background='rgba(200,60,60,.35)';
+          cell.style.border='3px solid rgba(200,60,60,.6)';
+          // wrong cell dims out briefly then resets to ❓ (round continues)
+          setTimeout(()=>{ if(!G_over){ cell.textContent='❓'; cell.style.background='rgba(255,255,255,.12)'; cell.style.border='3px solid rgba(255,255,255,.3)'; cell.style.cursor='pointer'; cell.dataset.isGold='0'; }}, 600);
+        }
+      });
+      area.appendChild(cell);
+    });
+  }
+
+  buildRound();
+  document.getElementById('hint').textContent='Find the stronghold 🏰 — tap each place to search!';
+  document.getElementById('quit').onclick=()=>{G_over=true;show('home');};
+}
+
+/* ═══════════ SERVICE WORKER ═══════════ */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
