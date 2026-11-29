@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mika the Dove">
+<meta name="apple-mobile-web-app-title" content="Mika the Owl">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../../icons/icon-192.png">
-<title>Mika the Dove — Nov 30–Dec 6, 2026</title>
+<title>Mika the Owl — Nov 30–Dec 6, 2026</title>
 <meta name="color-scheme" content="light dark">
 <style id="dmStyle">
   #dmToggle{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;background:#fff;color:#3b2f4a;padding:6px 12px;border-radius:999px;font:800 13px "Nunito","Trebuchet MS",system-ui,sans-serif;box-shadow:0 2px 0 #c5e4f9;cursor:pointer;user-select:none}
@@ -205,8 +205,8 @@
 <section id="home" class="screen on">
   <a class="trailbtn" href="../../">🏞️ All weeks</a>
   <div class="hero">
-    <div class="pip">🕊️</div>
-    <div><h1>Mika the Dove</h1>
+    <div class="pip">🦉</div>
+    <div><h1>Mika the Owl</h1>
       <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
   </div>
   <div class="modes" id="modes">
@@ -253,7 +253,7 @@
 <section id="game" class="screen">
   <div id="area"></div>
   <div id="river"></div>
-  <div id="village">🕊️ 🌿 🕊️ 🌿 🕊️</div>
+  <div id="village">🦉 🌿 🦉 🌿 🦉</div>
   <div id="wallpip"></div>
   <div id="basket"></div>
   <div id="bar">
@@ -265,13 +265,13 @@
   <div id="hint"></div>
   <div id="check"><div class="panel">
     <div class="step">Mika's checkpoint</div>
-    <h3>🕊️ Mika asks…</h3>
+    <h3>🦉 Mika asks…</h3>
     <div class="q" id="cQ"></div><div class="opts" id="cO"></div><div class="look" id="cL"></div>
   </div></div>
 </section>
 
 <section id="win" class="screen center">
-  <div class="bigpip" id="wIcon">🕊️</div>
+  <div class="bigpip" id="wIcon">🦉</div>
   <h2 id="wTitle"></h2>
   <div class="stars" id="wStars"></div>
   <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
@@ -434,9 +434,9 @@ const LEVELS = [
    askL:'Micah said "when I fall, I shall arise." Have you ever fallen down and gotten back up? How did it feel?',
    askB:'Micah was surrounded by dishonest people, but he trusted God anyway. How can we trust God when things feel hopeless?',
    mid:{ q:'What does Micah say he will do instead of giving up?', o:['Look unto the LORD and wait for the God of my salvation','Run away from his problems','Ask his friends for help','Pretend everything is fine'], look:'Look again at Micah 7:7.' },
-   motion:'rise', alt:['🌅','🕊️','⭐'], turn:'💡', goal:16,
+   motion:'rise', alt:['🌅','🦉','⭐'], turn:'💡', goal:16,
    bg:'linear-gradient(#1a3c6a,#4a7bbf 60%,#90c0e8)',
-   hint:'Catch rising lights of hope! Tap 🌅 🕊️ ⭐ as they rise to the sky.',
+   hint:'Catch rising lights of hope! Tap 🌅 🦉 ⭐ as they rise to the sky.',
    win:'"When I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me." 🌅',
    home:'Tell about a time our family helped each other get back up after something hard. How was God a light then?' },
 
@@ -503,7 +503,7 @@ const LEVELS = [
    motion:'incremental', tapItem:'🎵', goal:40,
    bg:'linear-gradient(#5e3a8a,#9b6ccf 60%,#d4b4f7)',
    upgrades:[
-    {name:'🕊️ Songs of Praise', cost:10, rate:2},
+    {name:'🦉 Songs of Praise', cost:10, rate:2},
     {name:'🙌 Joy Overflowing', cost:20, rate:4},
     {name:'🌟 God My Strength', cost:35, rate:7}],
    hint:'Sing songs of praise even when things are hard! Tap 🎵 and unlock more joy.',
@@ -528,9 +528,9 @@ const LEVELS = [
    askL:'What does "meek" mean? Name someone meek that you know. How are they like a dove?',
    askB:'The city ignored God\'s warnings and kept going the wrong way. What helps us not make the same mistake?',
    mid:{ q:'What three things does Zephaniah say to seek?', o:['The LORD, righteousness, and meekness','Gold, silver, and strength','Friends, food, and rest','A new city, a new king, and a new temple'], look:'Look again at Zephaniah 2:3.' },
-   motion:'wander', alt:['🌿','🕊️','☀️'], turn:'💚', bad:'💨', goal:16,
+   motion:'wander', alt:['🌿','🦉','☀️'], turn:'💚', bad:'💨', goal:16,
    bg:'linear-gradient(#2d6a4f,#52b788 60%,#95d5b2)',
-   hint:'Seek good things as they fall from above! Tap 🌿 🕊️ ☀️ — avoid 💨 the wind of pride.',
+   hint:'Seek good things as they fall from above! Tap 🌿 🦉 ☀️ — avoid 💨 the wind of pride.',
    win:'"Seek ye the LORD, all ye meek of the earth." Mika found the good way! 🌿',
    home:'What does it look like to seek the LORD this week — not just on Sunday but every day?' },
 
@@ -549,9 +549,9 @@ const LEVELS = [
    askL:'God sings because He loves you! If God sang a song about you, what do you think it would say?',
    askB:'Even people who felt ashamed and forgotten — God says He will bring them back and give them praise. What does that say about God\'s love?',
    mid:{ q:'How does the LORD feel about His gathered people?', o:['He rejoices over them with joy and singing','He is still a little disappointed in them','He forgets about them quickly','He asks them to prove themselves first'], look:'Look again at Zephaniah 3:17.' },
-   motion:'fall', alt:['🎉','⭐','🕊️'], turn:'🎶', goal:16,
+   motion:'fall', alt:['🎉','⭐','🦉'], turn:'🎶', goal:16,
    bg:'linear-gradient(#5a2d82,#9b59b6 50%,#f1c40f)',
-   hint:'Catch the songs of joy! 🎉 ⭐ 🕊️ fall from heaven — tap them before they pass!',
+   hint:'Catch the songs of joy! 🎉 ⭐ 🦉 fall from heaven — tap them before they pass!',
    win:'"The LORD thy God in the midst of thee is mighty; he will joy over thee with singing." 🎉',
    home:'God rejoices over our family! Can we sing or dance together for one minute to celebrate?' }
 ];
@@ -662,7 +662,7 @@ function renderParts(){
 function askQ(box,pt,onRight){
   const qDiv=document.createElement('div'); qDiv.className='ask';
   const opts=shuffle(pt.o||[]);
-  qDiv.innerHTML=`<p class="q">🕊️ ${pt.q}</p>
+  qDiv.innerHTML=`<p class="q">🦉 ${pt.q}</p>
     <div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div>
     <div class="look" style="display:none">👀 ${pt.look||''}</div>`;
   box.appendChild(qDiv);
@@ -809,7 +809,7 @@ function startExplore(i){
   setScore(0,goal);
   function spawnItem(){
     if(G_over) return;
-    const em=(L.alt||['🕊️'])[Math.floor(Math.random()*(L.alt||['🕊️']).length)];
+    const em=(L.alt||['🦉'])[Math.floor(Math.random()*(L.alt||['🦉']).length)];
     const el=document.createElement('div'); el.className='item';
     el.style.cssText='position:absolute;font-size:2rem;cursor:pointer;z-index:3;user-select:none';
     el.textContent=em;
@@ -1090,8 +1090,8 @@ function startWordRule(i){
       slots:['?','IS','LIFE','·','?','IS','FALL'],
       answers:['FAITH','PROUD'],
       choices:['PROUD','FAITH'],
-      worldBefore:'🕊️ Faith → ? → 🌱',
-      worldAfter:'🕊️ Faith → 🌱 Lives!' },
+      worldBefore:'🦉 Faith → ? → 🌱',
+      worldAfter:'🦉 Faith → 🌱 Lives!' },
     { instruction:'Puzzle 3 of 3: Both rules at once!',
       slots:['PROUD','IS','?','·','FAITH','IS','?'],
       answers:['FALL','LIFE'],
