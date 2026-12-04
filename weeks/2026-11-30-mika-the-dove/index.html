@@ -209,6 +209,10 @@
     <div><h1>Mika the Owl</h1>
       <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
   </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px">🦉 Meet Mika</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Mika is an owl who carries the words of the prophet Micah. In <strong>Micah 1:8</strong>, the prophet cries out in mourning — <em>"I will make a mourning as the owls"</em> — a sorrowful, haunting cry for Israel's sins. That owl-like wail is how Mika got her name and her call. All week, Mika will carry Micah's messages — of justice, mercy, and hope — from the mountains to your heart.</p>
+  </div>
   <div class="modes" id="modes">
     <button data-m="little">🐣 Little Kids</button>
     <button data-m="big">🦅 Big Kids</button>
@@ -276,7 +280,7 @@
   <div class="stars" id="wStars"></div>
   <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
   <div class="panel" style="text-align:left"><div class="step">Today's lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
-  <div class="panel home"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><div class="ask" id="wAsk" style="margin-top:8px"></div></div>
   <div class="row">
     <button class="ghost" id="again">↻ Play again</button>
     <button class="play" style="margin:0" onclick="show('home')">All days</button>
@@ -295,6 +299,16 @@ const GL = c => {
 
 /* KJV (public domain). TEXT['Book chapter'][verse] */
 const TEXT = {
+ 'Micah 1':{
+  1:'The word of the LORD that came to Micah the Morasthite in the days of Jotham, Ahaz, and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem.',
+  2:'Hear, all ye people; hearken, O earth, and all that therein is: and let the Lord GOD be witness against you, the Lord from his holy temple.',
+  3:'For, behold, the LORD cometh forth out of his place, and will come down, and tread upon the high places of the earth.',
+  4:'And the mountains shall be molten under him, and the valleys shall be cleft, as wax before the fire, and as the waters that are poured down a steep place.',
+  5:'For the transgression of Jacob is all this, and for the sins of the house of Israel. What is the transgression of Jacob? is it not Samaria? and what are the high places of Judah? are they not Jerusalem?',
+  6:'Therefore I will make Samaria as an heap of the field, and as plantings of a vineyard: and I will pour down the stones thereof into the valley, and I will discover the foundations thereof.',
+  7:'And all the graven images thereof shall be beaten to pieces, and all the hires thereof shall be burned with the fire, and all the idols thereof will I lay desolate: for she gathered it of the hire of an harlot, and they shall return to the hire of an harlot.',
+  8:'Therefore I will wail and howl, I will go stripped and naked: I will make a wailing like the dragons, and mourning as the owls.',
+  9:'For her wound is incurable; for it is come unto Judah; he is come unto the gate of my people, even to Jerusalem.'},
  'Micah 5':{
   1:'Now gather thyself in troops, O daughter of troops: he hath laid siege against us: they shall smite the judge of Israel with a rod upon the cheek.',
   2:'But thou, Beth-lehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.',
@@ -393,17 +407,17 @@ const EASY = new Set(['Micah 6:8','Micah 7:7','Micah 7:8','Nahum 1:7','Habakkuk 
 /* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
 const LEVELS = [
  /* 0 — Monday Nov 30 */
- { dn:'Monday', icon:'⚖️', title:'Do Justly, Love Mercy', ref:'Micah 5–6', ch:['Micah 5','Micah 6'],
-   sum:'Micah was a prophet who cared about ordinary people. He told Israel what God really wants from us: not big offerings, but justice, mercy, and walking humbly with God.',
+ { dn:'Monday', icon:'⚖️', title:'Do Justly, Love Mercy', ref:'Micah 1; 6', ch:['Micah 1','Micah 6'],
+   sum:'Micah was a prophet who cried out in sadness like a mourning owl when he saw Israel\'s sin. Then he told them what God truly wants: not big offerings, but justice, mercy, and walking humbly with God.',
    parts:[
-    { ch:'Micah 5', a:2, b:4,
-      wh:[{w:'Beth-lehem Ephratah',d:'Bethlehem — a small village in Judah'},{w:'ruler',d:'a leader chosen by God'},{w:'majesty',d:'great glory and honor'}],
-      q:'Even though Bethlehem was small, what would come forth from it?', o:['A ruler whose goings forth have been from everlasting','A great army to defeat the enemies','A river of gold and silver','A new temple for the LORD'], look:'Look again at verse 2.'},
+    { ch:'Micah 1', a:1, b:9,
+      wh:[{w:'Morasthite',d:'from the village of Moresheth — a small town in Judah'},{w:'transgression',d:'sin or wrongdoing'},{w:'wail',d:'cry out loudly in grief'},{w:'mourning as the owls',d:'owls make a low, sorrowful cry — Micah cried out like that for Israel\'s sins'}],
+      q:'What animal does Micah compare his mourning cry to?', o:['The owls','A lion','A dove','A watchman\'s trumpet'], look:'Look again at verse 8.'},
     { ch:'Micah 6', a:1, b:5,
       wh:[{w:'controversy',d:'a disagreement or case brought before a judge'},{w:'redeemed',d:'saved and set free'},{w:'righteousness',d:'doing what is right and fair'}],
       q:'What does the LORD remind Israel He already did for them?', o:['Brought them out of Egypt and sent Moses, Aaron, and Miriam','Gave them gold and a great palace','Promised they would never be hungry','Let them win every battle they ever fought'], look:'Look again at verse 4.'},
     { ch:'Micah 6', a:6, b:8,
-      wh:[{w:'burnt offerings',d:'animals burned on an altar as a gift to God'},{w:'transgression',d:'sin or wrongdoing'},{w:'humbly',d:'without pride, in a simple and gentle way'}],
+      wh:[{w:'burnt offerings',d:'animals burned on an altar as a gift to God'},{w:'humbly',d:'without pride, in a simple and gentle way'}],
       q:'What does the LORD require of us?', o:['To do justly, love mercy, and walk humbly with thy God','To bring thousands of rams and rivers of oil','To build a bigger temple','To never make a mistake'], look:'Look again at verse 8.'}],
    lesson:'God wants me to be fair, kind, and humble — not just go through the motions.', keyRef:'Micah 6:8',
    key:['but to do justly,','and to love mercy,','and to walk humbly','with thy God?'],
@@ -693,7 +707,7 @@ function renderLesson(){
     <div class="vtarget" id="vtgt"></div>
     <div class="chips" id="kchips"></div>
     <p style="font-size:14px;opacity:.7;margin-top:6px">Tap the chips in the right order!</p>
-    <p class="q" style="margin-top:14px">${mode==='little'?'🌊':'🦅'} ${mode==='little'?L.askL:L.askB}</p>`;
+    <div class="ask" style="margin-top:14px"><b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL}</p><p><span class="tag b">BIG</span>${L.askB}</p></div>`;
   // ── key verse chip builder (immediate rejection on wrong tap) ──
   const chips=document.getElementById('kchips');
   const tgt=document.getElementById('vtgt');
@@ -787,7 +801,7 @@ function showWinScreen(i,replayCb){
   document.getElementById('wStars').textContent='⭐⭐⭐';
   document.getElementById('wMsg').textContent=L.win||'Great job!';
   document.getElementById('wLesson').textContent=L.lesson;
-  document.getElementById('wHome').textContent=L.home||'';
+  document.getElementById('wAsk').innerHTML=`<b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL||''}</p><p><span class="tag b">BIG</span>${L.askB||''}</p>`;
   document.getElementById('again').onclick=replayCb;
   dp(i).verse=true; save(); show('win');
 }

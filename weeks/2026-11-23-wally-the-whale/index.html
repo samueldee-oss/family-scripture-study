@@ -211,6 +211,10 @@
     <div><h1>Wally the Whale</h1>
       <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
   </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px">🐳 Meet Wally</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Wally is the great fish God prepared for Jonah. In <strong>Jonah 1:17</strong>: <em>"Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights."</em> Wally wasn't a monster — Wally was God's rescue plan. When Jonah ran away and landed in the deep, God sent Wally to catch him and carry him back.</p>
+  </div>
   <div class="modes" id="modes">
     <button data-m="little">🐣 Little Kids</button>
     <button data-m="big">🦅 Big Kids</button>
@@ -278,7 +282,7 @@
   <div class="stars" id="wStars"></div>
   <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
   <div class="panel" style="text-align:left"><div class="step">Today's lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
-  <div class="panel home"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><div class="ask" id="wAsk" style="margin-top:8px"></div></div>
   <div class="row">
     <button class="ghost" id="again">↻ Play again</button>
     <button class="play" style="margin:0" onclick="show('home')">All days</button>
@@ -642,8 +646,7 @@ function renderLesson(){
     <div class="vtarget" id="vtgt"></div>
     <div class="chips" id="kchips"></div>
     <p style="font-size:14px;opacity:.7;margin-top:6px">Key verse: <b>${L.keyRef}</b></p>
-    <p class="q" style="margin-top:14px">${mode==='little'?'🌊':'🦅'} ${mode==='little'?L.askL:L.askB}</p>`;
-  showTalk(lb);
+    <div class="ask" style="margin-top:14px"><b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL||''}</p><p><span class="tag b">BIG</span>${L.askB||''}</p></div>`;
   // chips
   const chips=document.getElementById('kchips');
   const tgt=document.getElementById('vtgt');
@@ -756,7 +759,7 @@ function showWinScreen(i, replayCb){
   document.getElementById('wStars').textContent='⭐⭐⭐';
   document.getElementById('wMsg').textContent=L.win||'Great job!';
   document.getElementById('wLesson').textContent=L.lesson;
-  document.getElementById('wHome').textContent=L.home||'';
+  document.getElementById('wAsk').innerHTML=`<b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL||''}</p><p><span class="tag b">BIG</span>${L.askB||''}</p>`;
   document.getElementById('again').onclick=replayCb;
   dp(i).verse=true; save();
   show('win');

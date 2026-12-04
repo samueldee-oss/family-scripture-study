@@ -167,6 +167,10 @@
     <div><h1>Coo Comes Home</h1>
       <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
   </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px">🕊️ Meet Coo</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Coo is a dove who keeps flying far from home — just like Israel. In <strong>Hosea 7:11</strong>, God says: <em>"Ephraim also is like a silly dove without heart: they call to Egypt, they go to Assyria."</em> Israel kept fluttering away to other nations instead of trusting God. But Hosea's whole message is that God keeps calling the dove back. All week, Coo is finding her way home.</p>
+  </div>
   <div class="modes" id="modes">
     <button data-m="little">🐣 Little Kids</button>
     <button data-m="big">🦅 Big Kids</button>
@@ -234,7 +238,7 @@
   <div class="stars" id="wStars"></div>
   <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
   <div class="panel" style="text-align:left"><div class="step">Today’s lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
-  <div class="panel home"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><div class="ask" id="wAsk" style="margin-top:8px"></div></div>
   <div class="row">
     <button class="ghost" id="again">↻ Play again</button>
     <button class="play" style="margin:0" onclick="show('home')">All days</button>
@@ -897,7 +901,7 @@ function finish(won){
   document.getElementById('wStars').textContent=won?'⭐'.repeat(stars)+'☆'.repeat(3-stars):'💪';
   document.getElementById('wMsg').textContent=won?L.win:'Coo believes in you! Keep trying. Tap "Play again."';
   document.getElementById('wLesson').textContent=`${L.lesson} (${L.keyRef})`;
-  document.getElementById('wHome').textContent=L.home;
+  document.getElementById('wAsk').innerHTML=`<b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL||''}</p><p><span class="tag b">BIG</span>${L.askB||''}</p>`;
   setTimeout(()=>show('win'),300);
 }
 renderHome();

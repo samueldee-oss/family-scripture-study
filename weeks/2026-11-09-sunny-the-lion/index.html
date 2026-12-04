@@ -167,6 +167,10 @@
     <div><h1>Sunny the Lion</h1>
       <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
   </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px">🦁 Meet Sunny</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Sunny is one of the lions in the den with Daniel. In <strong>Daniel 6:22</strong>, Daniel tells the king: <em>"My God hath sent his angel, and hath shut the lions' mouths, that they have not hurt me."</em> Sunny is one of those lions — whose mouth was held shut all night by God's angel. This week, Sunny helps you feel what it was like to be right there in the den with Daniel.</p>
+  </div>
   <div class="modes" id="modes">
     <button data-m="little">🐣 Little Kids</button>
     <button data-m="big">🦅 Big Kids</button>
@@ -234,7 +238,7 @@
   <div class="stars" id="wStars"></div>
   <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
   <div class="panel" style="text-align:left"><div class="step">Today’s lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
-  <div class="panel home"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><div class="ask" id="wAsk" style="margin-top:8px"></div></div>
   <div class="row">
     <button class="ghost" id="again">↻ Play again</button>
     <button class="play" style="margin:0" onclick="show('home')">All days</button>
@@ -672,7 +676,7 @@ function finish(won){
   document.getElementById('wStars').textContent=won?'⭐'.repeat(stars)+'☆'.repeat(3-stars):'💪';
   document.getElementById('wMsg').textContent=won?L.win:'Sunny believes in you! Be brave and keep trying. Tap "Play again."';
   document.getElementById('wLesson').textContent=`${L.lesson} (${L.keyRef})`;
-  document.getElementById('wHome').textContent=L.home;
+  document.getElementById('wAsk').innerHTML=`<b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL||''}</p><p><span class="tag b">BIG</span>${L.askB||''}</p>`;
   setTimeout(()=>show('win'),300);
 }
 renderHome();
