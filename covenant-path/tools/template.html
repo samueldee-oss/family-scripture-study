@@ -709,7 +709,7 @@ function renderHome(){
   const little=mode==='little';
   document.querySelector('.pip').textContent=little?'🕊️':'🐝';
   $('intro').innerHTML = little
-    ? '🕊️ <b>The covenant path starts at baptism!</b> When you are baptized, you make a covenant with Heavenly Father. You promise to take upon you the name of Jesus Christ, always remember Him, and keep His commandments, and He promises you may always have His Spirit to be with you (the sacrament prayer, <a href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/20?lang=eng&id=p77#p77" target="_blank" rel="noopener">D&amp;C 20:77</a>). The dove will guide you there.'
+    ? '🕊️ <b>The covenant path starts at baptism!</b> When you are baptized, you make a covenant with Heavenly Father. You promise to take upon you the name of Jesus Christ, always remember Him, and keep His commandments, and to bear one another’s burdens, mourn with those that mourn, and comfort those that stand in need of comfort (<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p8-p10#p8" target="_blank" rel="noopener">Mosiah 18:8–10</a>). He promises you may always have His Spirit to be with you (the sacrament prayer, <a href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/20?lang=eng&id=p77#p77" target="_blank" rel="noopener">D&amp;C 20:77</a>). The dove will guide you there.'
     : '🕊️ <b>You’re on the covenant path!</b> It started at your baptism and leads to the temple. 🐝 <b>Bea</b> is your guide: bees work together like the Church, and they’re busy like the people who serve in the temple.';
   const v=VIS(), d=document.getElementById('days'); d.innerHTML='';
   const isDone=i=>!!(pv(i)&&pv(i).verse);
@@ -742,7 +742,7 @@ function renderHome(){
     $('bapt').setAttribute('x',q.x-24); $('bapt').setAttribute('y',q.y-34); $('bapt').textContent=little?'Baptism':'Baptism ✓'; }catch(e){}
   $('templeG').setAttribute('opacity',little?0.35:1); $('beaT').style.display=little?'none':''; $('someday').style.display=little?'':'none';
   document.getElementById('doneAll').innerHTML = little
-    ? '🕊️ You’ve reached baptism on the covenant path! Talk with a parent about the covenant you will make: to take upon you the name of Jesus Christ, always remember Him, and keep His commandments (D&C 20:77). Someday the path leads on to the temple.'
+    ? '🕊️ You’ve reached baptism on the covenant path! Talk with a parent about the covenant you will make: to take upon you the name of Jesus Christ, always remember Him, and keep His commandments (D&C 20:77), and to bear one another’s burdens, mourn with those that mourn, and comfort those that stand in need of comfort (Mosiah 18:8–9). Someday the path leads on to the temple.'
     : '🏛️ You’ve reached the temple at the end of the path! You’ve studied every temple recommend question. Talk with a parent about which ones you feel ready for, and which you want to keep working on.';
   document.getElementById('doneAll').style.display=doneN===v.length?'block':'none';
   document.getElementById('journal').innerHTML=v.map(i=>{ const L=LEVELS[i]; return isDone(i)
