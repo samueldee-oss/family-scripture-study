@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>The Covenant Path — Temple Recommend Prep</title>
+<meta name="theme-color" content="#f6f1fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Covenant Path">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  :root{--ink:#3b2f4a;--card:#fff;--accent:#ff8a65;--accent2:#7c9cff;--gold:#ffc94d;--ok:#4caf7a;--r:22px;--sh:#e8dcf0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f6f1fb}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .screen{display:none;min-height:100%;padding:18px 16px 32px;max-width:720px;margin:0 auto}
+  .screen.on{display:block}
+  h1{font-size:28px;margin:6px 0 2px}
+  h2{font-size:23px;margin:4px 0 8px}
+  .hero{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .pip{font-size:60px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+  .templeban{background:linear-gradient(#cfe3ff,#fdf6e3);border-radius:var(--r);padding:10px 12px 6px;box-shadow:0 4px 0 var(--sh);margin:8px 0 12px;text-align:center}
+  .templeban svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+  .steps{display:flex;justify-content:center;gap:5px;margin:6px 0 2px;flex-wrap:wrap}
+  .steps i{width:18px;height:18px;border-radius:50%;background:#e2d8ea;display:inline-block;font-style:normal;font-size:11px;line-height:18px;font-weight:800;color:#8a7a99}
+  .steps i.d{background:var(--gold);color:#6b4b00}
+  .modes{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;width:max-content;box-shadow:0 2px 0 var(--sh);margin:6px 0 16px}
+  .modes button{padding:8px 16px;border-radius:999px;background:transparent;font-weight:700}
+  .modes button.sel{background:var(--accent2);color:#fff}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .day{background:var(--card);border-radius:var(--r);padding:14px;text-align:left;box-shadow:0 4px 0 var(--sh);position:relative;cursor:pointer}
+  .day:active{transform:translateY(3px)}
+  .redo{display:flex;gap:6px;margin-top:10px}
+  .redo button{flex:1;padding:7px 4px;border-radius:10px;font-weight:800;font-size:13px;background:#eef1ff;color:#3d4fb8;box-shadow:0 2px 0 #c9d3ff}
+  .redo .rp{background:#ffe7dc;color:#b04a24;box-shadow:0 2px 0 #ffc6ad}
+  .day.locked{opacity:.5}
+  .sect{grid-column:1/-1;font-weight:900;font-size:15px;color:#5b4d8a;margin:8px 2px -2px}
+  .day .dn{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+  .day .ic{font-size:34px;margin:4px 0}
+  .day .t{font-weight:800;font-size:16px;line-height:1.2}
+  .day .ref{font-size:12px;opacity:.7;margin-top:4px}
+  .day .badges{position:absolute;top:10px;right:12px;font-size:16px}
+  .day.next{outline:4px solid var(--gold)}
+  .day.next::after{content:"Next";position:absolute;top:-10px;left:12px;font-size:11px;font-weight:800;background:var(--gold);padding:2px 8px;border-radius:99px}
+  .back{background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 2px 0 var(--sh)}
+  .panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 4px 0 var(--sh);margin-top:14px}
+  .panel h3{margin:0 0 8px;font-size:18px}
+  .panel.lock{opacity:.55}
+  .iq{background:linear-gradient(90deg,#e8f0ff,#f6ecff);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.45}
+  .iq b.h{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5b4d8a;margin-bottom:2px}
+  .step{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#8a6ab0}
+  .part{border:2px solid #ece3f3;border-radius:16px;padding:12px;margin-top:10px}
+  .part.done{border-color:#bfe6cf;background:#f3fbf6}
+  .part.wait{opacity:.45}
+  .part .pr{font-weight:800;font-size:16.5px}
+  .scripture{margin-top:10px;background:#fffdf7;border-left:5px solid #e7c98f;border-radius:10px;padding:6px 14px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+  .bk{font-family:"Nunito",system-ui,sans-serif;font-weight:900;font-size:13px;letter-spacing:.5px;color:#8a6a2a;margin-top:10px;text-transform:uppercase}
+  .vs{margin:8px 0}.vs.easy{color:#3f37c9;font-weight:700}.legend{font-size:13.5px;margin-top:6px}.legend b{color:#3f37c9}.vs sup{font-family:inherit;font-weight:700;color:#b07a2a;font-size:12px}
+  .words{margin-top:8px;font-size:14px;background:#f2f6ff;border-radius:10px;padding:8px 10px;line-height:1.45}
+  .gl{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#eef1ff;color:#3d4fb8;text-decoration:none;font-weight:700;font-size:14px}
+  .btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:var(--accent2);color:#fff;font-weight:800;box-shadow:0 3px 0 #5a77d6}
+  .q{margin-top:10px;font-weight:800;font-size:16.5px}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{background:#fbf7ff;border:2px solid #e6dcf0;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700}
+  .opt.no{background:#ffe5e0;border-color:#ff9f8a;animation:shake .4s}
+  .opt.yes{background:#dcf5e6;border-color:var(--ok)}
+  .opt:disabled{opacity:.6}
+  .look{font-size:14px;color:#b04a24;font-weight:700;margin-top:6px}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lesson{font-size:19px;font-weight:900;background:linear-gradient(90deg,#fff3c4,#f3e1ff);padding:12px 14px;border-radius:14px;line-height:1.35}
+  .vtarget{min-height:56px;border:2px dashed #d3c3e3;border-radius:14px;padding:10px;margin-top:10px;font-family:Georgia,serif;font-size:18px;line-height:1.5}
+  .vtarget.full{border:2px solid var(--ok);background:#f3fbf6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:#eef1ff;border-radius:12px;padding:8px 12px;font-family:Georgia,serif;font-size:16px;box-shadow:0 2px 0 #c9d3ff}
+  .chip.no{background:#ffb4a6;animation:shake .4s}
+  .ask{margin-top:8px;background:#fff8e6;border:2px solid #ffe2a3;border-radius:14px;padding:10px 12px}
+  .ask p{margin:6px 0;font-size:16px;line-height:1.4}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px}
+  .tag.l{background:#ffe2d6;color:#b04a24}.tag.b{background:#dfe6ff;color:#3346a8}
+  .play{display:block;width:100%;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--accent);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 #d9663f}
+  .play:disabled{background:#d6c8bb;box-shadow:0 5px 0 #bfae9e}
+  .journal{display:grid;gap:8px}
+  .jl{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 var(--sh);font-weight:700;font-size:15px}
+  .jl.no{opacity:.45}
+  .foot{font-size:12.5px;opacity:.65;margin-top:18px;text-align:center;line-height:1.6}
+  .foot a{color:inherit}
+  .tiny{background:none;text-decoration:underline;font-size:12.5px;opacity:.7}
+  .done-all{background:linear-gradient(90deg,#fff3c4,#dcf5e6);border-radius:var(--r);padding:14px;font-weight:800;text-align:center;margin-top:12px;box-shadow:0 4px 0 var(--sh);display:none}
+  /* game */
+  #game{padding:0;max-width:none;height:100vh;height:100dvh;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  #bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:8}
+  #bar .pill,#quit{background:rgba(255,255,255,.9);padding:6px 12px;border-radius:999px;font-weight:800;font-size:16px}
+  #prog{flex:1;height:14px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;position:relative}
+  #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  #prog b{position:absolute;left:50%;top:-3px;font-size:14px;transform:translateX(-50%)}
+  #area{position:absolute;inset:0}
+  .it{position:absolute;font-size:46px;line-height:1;transform:translate(-50%,-50%);padding:8px}
+  .boom,.plus{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:boom .7s ease-out forwards;z-index:7}
+  .boom{font-size:46px}.plus{font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);white-space:nowrap}
+  @keyframes boom{to{transform:translate(-50%,-140%) scale(1.4);opacity:0}}
+  #hint{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#fff;padding:10px 16px;border-radius:18px;font-weight:800;font-size:16.5px;text-align:center;width:max-content;max-width:90%;z-index:9;transition:opacity .6s;pointer-events:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+  #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#ff6b5a;color:#fff;padding:10px 16px;border-radius:16px;font-weight:900;font-size:17px;text-align:center;max-width:86%;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none}
+  #toast.on{opacity:1}
+  #basket{position:absolute;bottom:18px;font-size:60px;white-space:nowrap;transform:translateX(-50%);pointer-events:none;z-index:3;display:none}
+  #village{position:absolute;bottom:0;left:0;right:0;height:96px;display:none;z-index:2;background:linear-gradient(#5d7a4a,#3f5a33);border-top:8px solid #2f4426;font-size:40px;text-align:center;padding-top:8px;letter-spacing:6px}
+  #village.hit{animation:shake .4s}
+  #walkers{position:absolute;bottom:100px;left:0;display:none;z-index:2;white-space:nowrap;font-size:30px;animation:walk 14s linear infinite;pointer-events:none}
+  #walkers small{display:block;font-size:11px;font-weight:900;background:rgba(255,255,255,.85);border-radius:99px;padding:1px 8px;text-align:center}
+  @keyframes walk{from{transform:translateX(-260px)}to{transform:translateX(110vw)}}
+  #pillar{position:absolute;left:50%;top:0;bottom:90px;width:110px;transform:translateX(-50%);background:linear-gradient(rgba(255,250,210,.95),rgba(255,240,170,.55));filter:blur(4px);display:none;z-index:1;animation:glow 2s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.7}}
+  #check{position:absolute;inset:0;background:rgba(40,30,60,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  #check .panel{max-width:460px;width:100%}
+  #flashred{position:absolute;inset:0;background:rgba(255,60,40,.28);opacity:0;pointer-events:none;z-index:6;transition:opacity .25s}
+  #flashred.on{opacity:1;transition:none}
+  /* sort */
+  .card{position:absolute;left:50%;transform:translateX(-50%);width:min(86%,420px);background:#fff;border-radius:18px;padding:14px 16px;font-weight:800;font-size:18px;line-height:1.3;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.15);z-index:3}
+  .card .e{font-size:30px;display:block;margin-bottom:4px}
+  .card.no{animation:shake .4s;background:#ffe0da}
+  #bins{position:absolute;left:0;right:0;bottom:14px;display:none;gap:8px;padding:0 10px;z-index:4}
+  #bins button{flex:1;background:#fff;border-radius:18px;padding:12px 6px;font-weight:900;font-size:15px;box-shadow:0 5px 0 rgba(0,0,0,.18);line-height:1.2}
+  #bins button .e{display:block;font-size:30px}
+  #bins button.no{animation:shake .4s;background:#ffd1c7}
+  #bins button.yes{background:#d6f5e1}
+  #floorline{position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 12px,transparent 12px 22px);display:none;z-index:2}
+  /* hold */
+  #hold{position:absolute;inset:0;display:none}
+  #sun{position:absolute;left:78%;font-size:54px;transform:translate(-50%,-50%);z-index:1}
+  #hill{position:absolute;left:50%;bottom:150px;width:340px;height:150px;transform:translateX(-50%);background:#9c7a4f;border-radius:170px 170px 0 0;z-index:2}
+  #moses{position:absolute;left:50%;bottom:268px;transform:translateX(-50%);width:120px;height:120px;z-index:3}
+  #moses .body{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-size:70px;line-height:1}
+  #moses .arm{position:absolute;top:58px;width:14px;height:60px;background:#c98a52;border-radius:8px;transform-origin:50% 6px;border:2px solid #8a5a2e}
+  #moses .arm.l{left:14px}#moses .arm.r{right:14px}
+  #moses .arm::after{content:"";position:absolute;left:-5px;bottom:-10px;width:20px;height:20px;border-radius:50%;background:#e0a36e;border:2px solid #8a5a2e}
+  #stone{position:absolute;left:50%;bottom:252px;transform:translateX(-50%);font-size:40px;display:none;z-index:2}
+  #helpers{position:absolute;left:50%;bottom:262px;width:230px;transform:translateX(-50%);display:flex;justify-content:space-between;font-size:44px;z-index:2}
+  #battle{position:absolute;left:16px;right:16px;bottom:96px;height:40px;background:#e9d7b0;border-radius:20px;overflow:hidden;z-index:2;border:3px solid #a58a5c}
+  #battle i{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,#6aa9ff,#9fd1ff);transition:width .3s}
+  #battle b{position:absolute;top:4px;font-size:24px;transform:translateX(-50%);transition:left .3s}
+  #holdStatus{position:absolute;left:50%;bottom:142px;transform:translateX(-50%);font-weight:900;font-size:16px;background:rgba(255,255,255,.9);padding:4px 12px;border-radius:99px;z-index:4;white-space:nowrap}
+  .hbtn{position:absolute;bottom:14px;width:46%;padding:14px 6px;border-radius:20px;background:#fff;font-weight:900;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.2);z-index:5}
+  .hbtn:active{transform:translateY(3px)}
+  #hA{left:3%}#hH{right:3%}
+  /* lanes */
+  #lanes{position:absolute;inset:0;display:none;background-image:repeating-linear-gradient(transparent 0 40px,rgba(255,255,255,.35) 40px 70px);background-size:100% 70px}
+  #lanes .ln{position:absolute;top:0;bottom:0;width:4px;background:rgba(255,255,255,.55)}
+  #runner{position:absolute;font-size:54px;transform:translate(-50%,-50%);transition:left .12s;z-index:4}
+  #goalpic{position:absolute;left:50%;top:150px;transform:translateX(-50%);z-index:1;transform-origin:50% 0}
+  /* doors */
+  #doors{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:none;grid-template-columns:repeat(3,1fr);gap:12px;width:min(92%,420px);z-index:3}
+  .door{aspect-ratio:3/4;background:linear-gradient(#a66b3d,#7d4a25);border-radius:14px 14px 6px 6px;border:4px solid #5a3317;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+  .door::before{content:"";position:absolute;right:12%;top:52%;width:9px;height:9px;border-radius:50%;background:#f3c64e}
+  .door.open{background:linear-gradient(#fff8d8,#ffe9a8);border-color:#c99a3a}
+  .door.open::before{display:none}
+  .door.no{animation:shake .4s;background:#ffb4a6}
+  /* tithe */
+  #windows{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:none;gap:10px;z-index:2;background:rgba(255,255,255,.75);padding:8px 14px;border-radius:30px}
+  #windows span{display:inline-block;width:46px;height:46px;border-radius:10px 10px 4px 4px;background:#7c9cff;border:4px solid #fff;box-shadow:inset 0 0 0 3px #5a77d6;transition:background .3s}
+  #windows.open span{background:#fff6c2;box-shadow:0 0 20px 6px #ffe36b}
+  #jar{position:absolute;left:18px;bottom:10px;font-size:64px;display:none;z-index:3}
+  #jar b{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:18px;color:#5a3a00}
+  #store{position:absolute;right:14px;bottom:14px;font-size:58px;display:none;z-index:3;text-align:center}
+  #store small{display:block;font-size:12px;font-weight:900;background:#fff;border-radius:99px;padding:1px 6px}
+  .coin.tithe{filter:drop-shadow(0 0 10px #ffd84a) drop-shadow(0 0 4px #fff);animation:pulse .6s ease-in-out infinite}
+  .coin.tithe::after{content:"10th";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:12px;font-weight:900;background:#ffd84a;border-radius:99px;padding:0 6px;color:#5a3a00}
+  @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15)}}
+  .rain{position:absolute;font-size:30px;pointer-events:none;z-index:2;animation:rain 1.6s linear forwards}
+  @keyframes rain{to{transform:translateY(60vh);opacity:0}}
+  .center{text-align:center}
+  .stars{font-size:54px;margin:8px 0}
+  .bigpip{font-size:96px;animation:bob 1.6s ease-in-out infinite}
+  .home q{display:block;font-size:19px;font-weight:800;margin:8px 0;quotes:none}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .row button{flex:1;padding:14px;border-radius:var(--r);font-weight:800;font-size:17px}
+  .ghost{background:#fff;box-shadow:0 4px 0 var(--sh)}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen on">
+  <div class="hero">
+    <div class="pip">🐝</div>
+    <div><h1>The Covenant Path</h1>
+      <p style="margin:0;opacity:.75" id="sub"></p></div>
+  </div>
+  <p id="intro" style="margin:0 0 6px;font-size:14.5px;line-height:1.45;background:#fff8e6;border-radius:14px;padding:8px 12px">🕊️ <b>You’re on the covenant path!</b> It started at your baptism and leads to the temple. 🐝 <b>Bea</b> is your guide: bees work together like the Church, and they’re busy like the people who serve in the temple.</p>
+  <div class="templeban">
+    <svg viewBox="0 0 420 150" aria-label="A temple at the top of a path">
+      <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e2d4"/></linearGradient></defs>
+      <path d="M0 150 Q210 40 420 150Z" fill="#bfe3a5"/>
+      <path id="pathline" d="M40 150 C120 140 150 120 190 112 C230 104 200 92 210 86" fill="none" stroke="#e6cf9e" stroke-width="10" stroke-linecap="round"/>
+      <g id="templeG" transform="translate(160 18)">
+        <rect x="8" y="40" width="84" height="34" fill="url(#tg)" stroke="#cfc6b4"/>
+        <rect x="38" y="14" width="24" height="30" fill="url(#tg)" stroke="#cfc6b4"/>
+        <polygon points="50,0 44,16 56,16" fill="#f2c94c"/>
+        <rect x="16" y="28" width="14" height="14" fill="url(#tg)" stroke="#cfc6b4"/><rect x="70" y="28" width="14" height="14" fill="url(#tg)" stroke="#cfc6b4"/>
+        <polygon points="23,18 18,29 28,29" fill="#e7dfcf"/><polygon points="77,18 72,29 82,29" fill="#e7dfcf"/>
+        <rect x="44" y="54" width="12" height="20" rx="6" fill="#d8c79c"/>
+        <rect x="18" y="50" width="8" height="12" rx="4" fill="#a9c6e8"/><rect x="74" y="50" width="8" height="12" rx="4" fill="#a9c6e8"/>
+      </g>
+      <text id="beaT" x="258" y="40" font-size="22">🐝</text><text id="someday" x="160" y="12" font-size="10" font-weight="800" fill="#8a7a99">Someday: the temple</text><text id="bapt" x="3" y="104" font-size="10" font-weight="800" fill="#5b4d8a">Baptism ✓</text><text id="dove" x="10" y="126" font-size="18">🕊️</text><text id="beaOnPath" x="40" y="140" font-size="20">👣</text>
+    </svg>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="modes" id="modes">
+    <button data-m="little">🐣 Little Kids</button>
+    <button data-m="big">🦅 Big Kids</button>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="done-all" id="doneAll">🏛️ You’ve reached the temple at the end of the path! You’ve studied every temple recommend question. Talk with a parent about which ones you feel ready for, and which you want to keep working on.</div>
+  <div class="panel">
+    <h3>📓 Covenant Path Journal</h3>
+    <p style="margin:0 0 10px;opacity:.75;font-size:14px">Collect each question’s lesson by reading and building the key verse.</p>
+    <div class="journal" id="journal"></div>
+  </div>
+  <p class="foot">Based on the Church’s “Know the Temple Recommend Questions” cards for children and youth, the temple recommend questions for youth in <i>For the Strength of Youth</i>, and the General Handbook.<br>
+    Scripture: King James Bible, Book of Mormon, Doctrine and Covenants, Pearl of Great Price.<br>
+    <button class="tiny" id="unlockAll">Parent: unlock all steps</button> · <button class="tiny" id="reset">Reset progress</button></p>
+  <div id="confirmBox" class="panel" style="display:none"></div>
+</section>
+
+<section id="day" class="screen">
+  <button class="back" onclick="show('home')">← All questions</button>
+  <h2 id="dTitle" style="margin-top:14px"></h2>
+  <div class="iq" id="dIQ"></div>
+  <p id="dSum" style="line-height:1.5;margin:10px 0 0"></p>
+
+  <div class="panel" id="readPanel">
+    <div class="step">Step 1</div>
+    <h3>📖 Read together</h3>
+    <div style="font-size:14px;opacity:.75" id="readHow">Short parts. Read each one out loud (take turns!), then answer Bea’s question to unlock the next part.</div>
+    <div id="parts"></div>
+  </div>
+
+  <div class="panel" id="lessonPanel">
+    <div class="step">Step 2</div>
+    <h3>💡 The lesson</h3>
+    <div id="lessonBody"></div>
+  </div>
+
+  <div class="panel" id="playPanel">
+    <div class="step">Step 3</div>
+    <h3>🎮 Play the level</h3>
+    <div style="font-size:14px;opacity:.75">There’s a question checkpoint halfway through, so remember what you learned!</div>
+    <button class="play" id="playBtn">▶ Play Level</button>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div id="pillar"></div>
+  <div id="hold">
+    <div id="sun">☀️</div>
+    <div id="hill"></div>
+    <div id="stone">🪨</div>
+    <div id="helpers"><span>🧔🏻</span><span>🧔🏽</span></div>
+    <div id="moses"><div class="arm l"></div><div class="arm r"></div><div class="body">👴🏼</div></div>
+    <div id="holdStatus"></div>
+    <div id="battle"><i></i><b>⚔️</b></div>
+    <button class="hbtn" id="hA">✋ Aaron lifts</button>
+    <button class="hbtn" id="hH">Hur lifts 🤚</button>
+  </div>
+  <div id="lanes"></div>
+  <div id="doors"></div>
+  <div id="windows"><span></span><span></span><span></span></div>
+  <div id="area"></div>
+  <div id="floorline"></div>
+  <div id="bins"></div>
+  <div id="village"></div>
+  <div id="walkers"></div>
+  <div id="basket"></div>
+  <div id="jar">🫙<b>0</b></div>
+  <div id="store">🏛️<small>storehouse</small></div>
+  <div id="flashred"></div>
+  <div id="bar">
+    <button id="quit">✕</button>
+    <div id="prog"><i></i><b>❓</b></div>
+    <span class="pill" id="score">0/0</span>
+    <span class="pill" id="extra"></span>
+  </div>
+  <div id="hint"></div>
+  <div id="toast"></div>
+  <div id="check"><div class="panel">
+    <div class="step">Checkpoint</div>
+    <h3 id="chkTitle">🐝 Bea asks…</h3>
+  </div></div>
+</section>
+
+<section id="win" class="screen center">
+  <div class="bigpip" id="wIcon">🐝</div>
+  <h2 id="wTitle"></h2>
+  <div class="stars" id="wStars"></div>
+  <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
+  <div class="panel" style="text-align:left"><div class="step">The lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
+  <div class="panel home"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="row">
+    <button class="ghost" id="again">↻ Play again</button>
+    <button class="play" style="margin:0" onclick="show('home')">All questions</button>
+  </div>
+</section>
+
+<script>
+/* Scripture text is inserted by build script from public-domain source files. TEXT['Book ch:v'] */
+const TEXT = __TEXT__;
+
+const GLPATH = {'Matthew':'nt/matt','1 Corinthians':'nt/1-cor','Moroni':'bofm/moro','John':'nt/john','Luke':'nt/luke','Mosiah':'bofm/mosiah','Ephesians':'nt/eph','Exodus':'ot/ex','Psalms':'ot/ps',
+  '1 Samuel':'ot/1-sam','Isaiah':'ot/isa','Genesis':'ot/gen','Malachi':'ot/mal','Numbers':'ot/num','2 Nephi':'bofm/2-ne','Alma':'bofm/alma',
+  'D&C':'dc-testament/dc','Joseph Smith—History':'pgp/js-h','Articles of Faith':'pgp/a-of-f'};
+const SHOW = {'Psalms':'Psalm','D&C':'Doctrine and Covenants'};
+/* "Book ch:a-b;Book ch:c" -> groups [{book,ch,vs:[...]}] */
+function groups(spec){ const out=[];
+  spec.split(';').forEach(s=>{ const m=s.trim().match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/);
+    const book=m[1], ch=+m[2], a=+m[3], b=+(m[4]||m[3]);
+    let g=out.find(x=>x.book===book&&x.ch===ch); if(!g){g={book,ch,vs:[]};out.push(g);}
+    for(let v=a;v<=b;v++) g.vs.push(v); });
+  return out; }
+function rangeLabel(vs){ const r=[]; let s=vs[0],p=vs[0];
+  for(let i=1;i<=vs.length;i++){ if(vs[i]===p+1){p=vs[i];continue;} r.push(s===p?`${s}`:`${s}–${p}`); s=p=vs[i]; } return r.join(', '); }
+function label(spec){ return groups(spec).map(g=>`${SHOW[g.book]||g.book} ${g.ch}:${rangeLabel(g.vs)}`).join('; '); }
+function glURL(g){ const a=g.vs[0], b=g.vs[g.vs.length-1];
+  return `https://www.churchofjesuschrist.org/study/scriptures/${GLPATH[g.book]}/${g.ch}?lang=eng&id=p${a}-p${b}#p${a}`; }
+
+/* first option in each question is correct (shuffled on screen) */
+const LEVELS = [
+ { dn:'Start here · A', step:'A', prep:true, icon:'🏛️', title:'What Is the Temple?', short:'The house of the Lord',
+   url:'https://www.churchofjesuschrist.org/temples/what-is-proxy-baptism?lang=eng',
+   iqh:'🏛️ Temple stretch', iq:'What is the temple, and what will I do there?',
+   sum:'The temple is the house of the Lord. Beginning in January of the year you turn 12, you can get a temple recommend and go to the temple to be baptized and confirmed for people who died without that chance, like your own ancestors. The baptismal font rests on twelve oxen, which stand for the twelve tribes of Israel.',
+   parts:[
+    {v:'D&C 109:8', w:'needful = needed · establish = build and set up · fasting = going without food to grow closer to God · order = doing things the Lord’s way',
+     q:'In this verse, what kind of house is the temple called first?', o:['A house of prayer','A house of games','A house of gold','A house of kings'], look:'Look again at D&C 109:8.'},
+    {v:'Malachi 4:5-6', w:'Elijah = an Old Testament prophet · dreadful = awesome and terrible',
+     q:'Whose hearts will turn to their fathers?', o:['The children','The kings','The soldiers','The animals'], look:'Look again at Malachi 4:6.'},
+    {v:'1 Corinthians 15:29;D&C 124:29-30', w:'baptized for the dead = baptized in place of someone who has died · font = a pool for baptisms · ordinance = a sacred act done with priesthood authority · belongeth = belongs · acceptable = accepted by God · poverty = being very poor',
+     q:'Where does the Lord say baptism for the dead belongs?', o:['In His house, the temple','In a river','In any building','At home'], look:'Look again at D&C 124:30.'}],
+   lesson:'The temple is the house of the Lord. There I can be baptized for my ancestors and others who died without that chance, and my heart turns to my family.', keyRef:'Malachi 4:6', kv:'Malachi 4:6',
+   key:['And he shall turn','the heart of the fathers','to the children,','and the heart of the children','to their fathers'],
+   midL:{q:'Whose hearts will turn to their fathers?', o:['The children','The kings','The soldiers','The animals'], look:'Think about the key verse.'},
+   askL:'Do you know the name of a grandparent or great-grandparent? What would you like to know about them?',
+   askB:'Who in your family might still need temple ordinances? How could you find out with a parent (for example, on FamilySearch)?',
+   mid:{q:'What does the Lord call His house in D&C 109:8?', o:['A house of prayer, of faith, of learning, and of God','A house of trade','A house of games','A house of soldiers'], look:'Think about D&C 109:8.'},
+   motion:'fall', catcher:'🐂⛲🐂', alt:['👴','👵','📜'], bad:null, goal:14, bg:'linear-gradient(#cfe8ff,#eaf6e0 60%,#cfe8b0)',
+   hint:'Names from your family tree are coming down! Slide the font 🐂⛲🐂 to catch 👴 👵 📜 so they can be baptized by proxy.',
+   win:'You gathered your family’s names and brought them to the temple font! Hearts are turning to each other. 🌳',
+   home:'With a parent, look at your family tree and find one ancestor’s name and story.'},
+
+ { dn:'Start here · B', step:'B', prep:true, icon:'🧩', title:'One Body, Many Members', short:'Priesthood keys, offices, authority',
+   url:'https://www.churchofjesuschrist.org/study/ftsoy/2021/08/06_young-women-and-the-priesthood?lang=eng',
+   iqh:'🏛️ Temple stretch', iq:'How does the priesthood bless everyone, young men and young women?',
+   sum:'Heavenly Father’s priesthood power blesses everyone. Leaders like the bishop and quorum presidents hold keys to direct the work. Young men receive priesthood offices, starting as deacons. Young men and young women who are set apart to callings serve with priesthood authority, and everyone who keeps covenants receives priesthood power. (Putting D&C 107:5 next to 1 Corinthians 12 is a comparison to help us understand: every calling is part of one body.)',
+   parts:[
+    {v:'D&C 107:5;1 Corinthians 12:12;1 Corinthians 12:18-21;1 Corinthians 12:27', w:'appendages = parts joined to the main thing · members = parts of a body · set = placed · particular = each one',
+     q:'Can the eye say to the hand, “I have no need of thee”?', o:['No. Every part of the body is needed','Yes, eyes are more important','Only on Sundays','Only if the hand is small'], look:'Look again at 1 Corinthians 12:21.'},
+    {v:'D&C 20:57-59;D&C 107:85', w:'occasion = a time when it’s needed · expound = explain · exhort = encourage · preside = lead · council = a meeting to plan together · edifying = building up',
+     note:'📋 <b>From the General Handbook (not scripture):</b> Young women join Young Women in January of the year they turn 12. Each age-group (starting with Builders of Faith) has a president and, where possible, counselors and a secretary. A member of the bishopric calls them, and the bishop or his counselor sets them apart. They lead the young women, get to know and serve each one, plan meetings and activities, and serve on the ward youth council.',
+     q:'What does D&C 20:59 say deacons should invite all to do?', o:['Come unto Christ','Come to a party','Stay home','Be quiet'], look:'Look again at D&C 20:59.'},
+    {v:'D&C 84:33;D&C 84:38-40;D&C 84:44', w:'magnifying = doing your very best at · calling = a job in the Church · sanctified = made holy · oath = a solemn promise · covenant = a two-way promise with God · proceedeth = comes',
+     q:'What does the Father promise to give those who receive Him?', o:['All that my Father hath','A big house','Nothing at all','Only a little'], look:'Look again at D&C 84:38.'}],
+   lesson:'We are all members of one body, the body of Christ. Deacons and Young Women presidencies serve with priesthood authority, and everyone who keeps covenants receives priesthood power.', keyRef:'1 Corinthians 12:27', kv:'1 Corinthians 12:27',
+   key:['Now ye are','the body of Christ,','and members','in particular.'],
+   midL:{q:'According to 1 Corinthians 12:27, what are we?', o:['The body of Christ','Strangers','A team of rivals','Nothing special'], look:'Think about the key verse.'},
+   askL:'Point to your hands, feet, eyes and ears. Which part could you do without? How is that like our ward?',
+   askB:'Who holds priesthood keys in our ward? What callings might you have this year, as a deacon or in your Young Women age-group?',
+   mid:{q:'What is one thing D&C 84 says those who receive the priesthood should do?', o:['Magnify their calling','Hide their calling','Give up their calling','Trade their calling'], look:'Think about D&C 84:33.'},
+   motion:'sort', goal:9, bg:'linear-gradient(#e6e9ff,#f6efff)',
+   bins:[{e:'🔑',t:'Keys: directs the work'},{e:'🧰',t:'Priesthood office'},{e:'🏅',t:'Set apart to serve'}],
+   cards:[{e:'⛪',t:'The bishop directs the work of the ward',a:0},{e:'👑',t:'The prophet holds all priesthood keys on earth',a:0},
+     {e:'🧑',t:'The deacons quorum president presides over the deacons',a:0},
+     {e:'🙋‍♂️',t:'A young man is ordained a deacon in the Aaronic Priesthood',a:1},{e:'📖',t:'Deacons warn, expound, exhort, teach, and invite all to come unto Christ',a:1},
+     {e:'🙋‍♀️',t:'A young woman is set apart as her age-group president',a:2},{e:'👩‍🏫',t:'A Primary teacher is set apart to teach the children',a:2},
+     {e:'🧳',t:'A sister missionary is set apart to preach the gospel',a:2},{e:'📝',t:'A young woman is set apart as an age-group secretary',a:2}],
+   hint:'Read each card. Is it about 🔑 keys, a 🧰 priesthood office, or 🏅 being set apart to serve?',
+   win:'Keys, offices, and authority, all working together like one body. Great job! 🧩',
+   home:'Thank someone in our ward this week for serving in their calling.'},
+
+ { dn:'Start here · C', step:'C', prep:true, listAll:true, icon:'📋', title:'The Temple Recommend Questions', short:'All 13 questions',
+   url:'https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth/09-appendix?lang=eng',
+   iqh:'📋 All 13 questions, in simple words', iq:'',
+   sum:'For a temple recommend, you’ll talk with your bishop or one of his counselors. You can ask him anything you want, and you can bring a parent if you’d like. The questions are about striving to live the gospel of Jesus Christ, not about being perfect.',
+   parts:[
+    {v:'Isaiah 2:2', w:'established = set up firmly · exalted = lifted high · nations = countries · flow = come like a river',
+     q:'Where will the mountain of the LORD’s house be?', o:['In the top of the mountains','Under the sea','In a valley','Inside a cave'], look:'Look again at Isaiah 2:2.'},
+    {v:'Isaiah 2:3', w:'Zion = the Lord’s people and holy place · law = the Lord’s commandments',
+     q:'What will the Lord teach us in His house?', o:['His ways','How to get rich','Nothing','Only games'], look:'Look again at Isaiah 2:3.'}],
+   lesson:'The temple recommend questions help me focus on Jesus Christ and on striving to live His gospel, so I can go up to the house of the Lord.', keyRef:'Isaiah 2:3', kv:'Isaiah 2:3',
+   key:['Come ye,','and let us go up','to the mountain of the LORD,','to the house of the God of Jacob;','and he will teach us of his ways,','and we will walk in his paths'],
+   midL:{q:'People say, “Come ye, and let us go up to…” where?', o:['The mountain of the LORD','The market','The sea','The king’s palace'], look:'Think about the key verse.'},
+   askL:'Which question would you like to learn about first?',
+   askB:'Which question do you feel most ready for? Which one do you want to talk about with a parent before your interview?',
+   mid:{q:'In Isaiah 2:3, people say “Come ye, and let us go up to…” where?', o:['The mountain of the LORD','The market','The sea','The king’s palace'], look:'Think about Isaiah 2:3.'},
+   motion:'lanes', scene:'hill', runner:'🧗', alt:['🕊️','🌷','🌲','🍞','🪟','🍎'], bad:'🪨', badAlways:true, goal:14, bg:'linear-gradient(#c9e6ff,#e2f1d6 40%,#b9dc95)',
+   hint:'Let us go up to the mountain of the LORD! Tap left or right to collect 🕊️ 🌷 🌲 🍞 🪟 🍎 (icons of the questions) and dodge the 🪨 rocks.',
+   win:'You went up to the mountain of the Lord’s house, gathering the questions along the way! ⛰️',
+   home:'Pick one question and talk about it together at dinner tonight.'},
+
+ { dn:'Question 1', icon:'🕊️', title:'Faith in the Godhead', short:'Faith in the Godhead',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/faith-in-the-godhead-is-our-foundation?lang=eng&cardid=262a98dd-d731-4be5-b531-55fe85c3259d',
+   iq:'Do you have faith in, and a testimony of, Heavenly Father, His Son Jesus Christ, and the Holy Ghost?',
+   sum:'This first question is the foundation for all the others. You don’t have to understand everything about the Godhead to have faith in Them. Choosing to believe is the first step!',
+   parts:[
+    {v:'Matthew 3:16-17', w:'straightway = right away · lighting upon = landing on · beloved = dearly loved',
+     q:'When Jesus was baptized, how did the Spirit of God come down?', o:['Like a dove','Like fire','Like rain','Like a falling star'], look:'Look again at Matthew 3:16.'},
+    {v:'John 3:16-17', w:'only begotten Son = Jesus, Heavenly Father’s Son · perish = be lost · condemn = judge harshly',
+     q:'Why did God give His Son?', o:['Because He so loved the world','Because He was angry','So Jesus could be a rich king','Because the angels asked Him to'], look:'Look again at John 3:16.'},
+    {v:'John 14:26-27', w:'Comforter = one who comforts and helps · remembrance = remembering · troubled = worried',
+     q:'What does the Holy Ghost do for us?', o:['Teaches us all things and helps us remember','Makes us rich','Takes away every hard thing','Speaks only to prophets'], look:'Look again at John 14:26.'}],
+   lesson:'Heavenly Father, Jesus Christ, and the Holy Ghost love me. Faith in Them is the foundation of my testimony.', keyRef:'John 3:16', kv:'John 3:16', midL:{q:'Why did God give His Son?', o:['Because He so loved the world','Because He was angry','So Jesus could be a king','Because the angels asked'], look:'Think about John 3:16.'},
+   key:['For God so loved the world,','that he gave','his only begotten Son,','that whosoever believeth in him','should not perish,','but have everlasting life.'],
+   askL:'At Jesus’s baptism, where was each member of the Godhead? (Heavenly Father: a voice from heaven · Jesus: in the water · the Holy Ghost: like a dove)',
+   askB:'Say one thing you believe about each member of the Godhead. How do you pray to Heavenly Father, follow Jesus, and listen to the Holy Ghost?',
+   mid:{q:'Who said, “This is my beloved Son, in whom I am well pleased”?', o:['Heavenly Father, with a voice from heaven','John the Baptist','A man standing in the water','The dove'], look:'Think about Matthew 3:17.'},
+   motion:'sort', goal:9, bg:'linear-gradient(#bfe0ff,#e9f4ff 60%,#fff6e0)',
+   bins:[{e:'💛',t:'Heavenly Father'},{e:'🌟',t:'Jesus Christ'},{e:'🕊️',t:'Holy Ghost'}],
+   cards:[{e:'☁️',t:'Spoke as a voice from heaven: “This is my beloved Son”',a:0},{e:'🌍',t:'So loved the world that He gave His Son',a:0},
+     {e:'🙏',t:'The Father of our spirits. We pray to Him.',a:0},{e:'🏡',t:'Wants us to come back and live with Him',a:0},
+     {e:'💧',t:'Was baptized, and the heavens were opened',a:1},{e:'🌎',t:'Was sent so the world might be saved through Him',a:1},
+     {e:'✨',t:'Our Savior and Redeemer',a:1},{e:'☮️',t:'Said, “Peace I leave with you”',a:1},
+     {e:'🕊️',t:'Came down like a dove',a:2},{e:'🤗',t:'Is called the Comforter',a:2},
+     {e:'📚',t:'Teaches us all things and helps us remember',a:2},{e:'💭',t:'Guides us with quiet promptings',a:2}],
+   hint:'Read each card. Tap who it describes: 💛 Heavenly Father, 🌟 Jesus Christ, or 🕊️ Holy Ghost!',
+   win:'You know the members of the Godhead! Faith in Them is the foundation of your testimony.',
+   home:'Tonight, each person shares one thing they believe about Heavenly Father, Jesus Christ, or the Holy Ghost.'},
+
+ { dn:'Question 2', icon:'🌷', title:'Savior and Redeemer', short:'Jesus Christ’s Atonement',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/these-words-teach-us-about-the-role-of-jesus-christ?lang=eng&cardid=f9cbbfb0-c72a-4fc6-97b4-13f4aea9c13f',
+   iq:'Do you have a testimony of Jesus Christ’s Atonement, and that He is your Savior and Redeemer?',
+   sum:'Jesus Christ is our Savior and Redeemer. Through His Atonement, He overcame death, so everyone will be resurrected. He also suffered for our sins, so we can repent and return to live with Heavenly Father. Everything in the temple points to Jesus Christ.',
+   parts:[
+    {v:'2 Nephi 9:10;Alma 40:23', w:'prepareth = makes ready · escape = getting free · restored = given back · frame = shape',
+     q:'When we are resurrected, what will not be lost?', o:['Even a hair of the head','Only our hands','Everything will be lost','Just our clothes'], look:'Look again at Alma 40:23.'},
+    {v:'Alma 7:11-13', w:'afflictions = troubles · infirmities = weaknesses · bowels = heart, feelings · succor = run to help · blot out = erase',
+     q:'Why did Jesus take on our pains and weaknesses?', o:['So He would know how to help (succor) us','So He could be famous','Because someone made Him','So we would never feel sad again'], look:'Look again at Alma 7:12.'},
+    {v:'Alma 42:15', w:'atonement = Jesus Christ’s suffering in Gethsemane and on the cross, His death, and His Resurrection · God himself = Jesus Christ, the Son of God · justice = fairness · appease = satisfy · merciful = kind and forgiving',
+     q:'Alma says “God himself atoneth for the sins of the world.” Which member of the Godhead atoned for our sins?', o:['Jesus Christ, the Son of God','Heavenly Father','The Holy Ghost','Each person by himself'], look:'Look again at Alma 7:13, from part 2.'}],
+   lesson:'Jesus Christ is my Savior and Redeemer. Because of Him I will be resurrected, and I can repent and come home to Heavenly Father.', keyRef:'Alma 42:15', kv:'Alma 42:15', midL:{q:'Who is our Savior and Redeemer?', o:['Jesus Christ, the Son of God','The prophets','The angels','Each person alone'], look:'Think about the lesson.'},
+   key:['therefore God himself','atoneth for the sins of the world,','to bring about','the plan of mercy'],
+   askL:'Jesus knows how we feel when we’re hurt or sad (Alma 7:12). When could you pray to Him for help?',
+   askB:'Article of Faith 3 says that through the Atonement of Christ, all mankind may be saved. What does Jesus save us from?',
+   mid:{q:'Because of the Resurrection, what will happen to our bodies?', o:['They will be restored to their perfect frame','They will stay in the grave','They will turn into angels','Nothing will happen'], look:'Think about Alma 40:23.'},
+   motion:'pop', alt:['🥀','🥀'], turn:'🌷', bad:null, goal:16, bg:'linear-gradient(#ffe3b3,#ffd1dc 60%,#d4f2d8)',
+   hint:'Tap the wilted flowers 🥀 to restore them, fresh and perfect! 🌷',
+   win:'Every flower restored to its perfect frame! Because of Jesus Christ, death is not the end. 🌷',
+   home:'Sing or listen to a hymn about Jesus Christ together. What does it teach about Him? How does it make you feel?'},
+
+ { dn:'Question 3', icon:'🌲', title:'The Restoration', short:'The Restoration',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/we-wouldnt-have-temples-without-the-restoration?lang=eng&cardid=d23a1bfe-0c49-45c0-b20f-4bb9ff140a12',
+   iq:'Do you have a testimony of the Restoration of the gospel of Jesus Christ?',
+   sum:'Without the Restoration, we wouldn’t have temples! It began when 14-year-old Joseph Smith went into the woods to pray. Then came the Book of Mormon, the priesthood, and much more, and Jesus Christ still guides His Church today.',
+   parts:[
+    {v:'Joseph Smith—History 1:11', w:'laboring = working hard · contests = arguments · parties of religionists = different church groups · Epistle = letter · lack = don’t have enough · liberally = generously · upbraideth not = doesn’t scold',
+     q:'Which scripture was Joseph reading that told him to ask of God?', o:['James chapter 1, verse 5','Genesis chapter 1, verse 1','Psalm 23','John 3:16'], look:'Look again at verse 11.'},
+    {v:'Joseph Smith—History 1:15-17', w:'designed = planned · seized = grabbed · scarcely = barely · doomed = sure to suffer · exerting = using · despair = losing all hope · pillar = a tall column · Personages = heavenly beings · defy all description = too wonderful to describe',
+     q:'What did one Personage say, pointing to the other?', o:['This is My Beloved Son. Hear Him!','Go home, Joseph.','You will build a temple.','Read the Bible again.'], look:'Look again at verse 17.'},
+    {v:'Joseph Smith—History 1:25', w:'persecuted = treated cruelly · reviling = insulting · withstand = fight against · deny = say it isn’t true · condemnation = being judged guilty',
+     q:'Even when people persecuted him, what did Joseph say he could not do?', o:['Deny what he had seen','Go to school','Talk to his mother','Read the Bible'], look:'Look again at verse 25.'}],
+   lesson:'Heavenly Father and Jesus Christ restored the gospel through Joseph Smith. Because of the Restoration, we have temples today.', keyRef:'Joseph Smith—History 1:17', kv:'Joseph Smith—History 1:17', midL:{q:'Heavenly Father pointed to Jesus and said, “This is My Beloved Son.” What did He say next?', o:['Hear Him!','Go home.','Be quiet.','Run away.'], look:'Think about the key verse.'},
+   key:['One of them spake unto me,','calling me by name','and said, pointing to the other—','This is My Beloved Son.','Hear Him!'],
+   askL:'Joseph had a question, so he went to pray. What question could you pray about?',
+   askB:'Why was the First Vision so important? What else was restored after it that we need for temples?',
+   mid:{q:'What did Joseph see over his head when he called upon God?', o:['A pillar of light','A rainbow','A dove','An open book'], look:'Think about verse 16.'},
+   motion:'storm', alt:['☁️','🌫️'], turn:'✨', bad:null, goal:16, ground:'🌲 🌳 🙏 🌳 🌲', bg:'linear-gradient(#2a2f45,#4b5a7a 55%,#7f9e7a)',
+   hint:'Thick darkness is gathering! Tap the dark clouds ☁️ 🌫️ before they reach the grove!',
+   win:'The darkness is gone, and a pillar of light fills the grove! ✨',
+   home:'Read Joseph Smith—History 1:17 together. Heavenly Father called Joseph by name. How do you know He knows your name too?'},
+
+ { dn:'Question 4', icon:'🙌', title:'Sustaining Our Leaders', short:'Sustaining leaders',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/know-the-temple-recommend-questions-question-4?lang=eng&cardid=57412a26-0a5f-4a18-ace4-aaaffad2ebae',
+   iq:'Do you sustain the President of the Church as the prophet, seer, and revelator, the First Presidency and the Twelve Apostles, and your other Church leaders?',
+   sum:'Sustaining is more than raising your hand. It means supporting our leaders, listening to their counsel, and helping them when we can. Here’s a great Old Testament example of holding up a prophet’s hands!',
+   parts:[
+    {v:'Exodus 17:8-10', w:'rod of God = Moses’s staff · to morrow = tomorrow',
+     q:'Where did Moses go during the battle?', o:['To the top of the hill','Into a tent','Down to the river','Back to Egypt'], look:'Look again at verses 9–10.'},
+    {v:'Exodus 17:11-13', w:'prevailed = was winning · stayed up = held up · steady = still and strong · discomfited = defeated',
+     q:'When Moses’s hands got heavy, what did Aaron and Hur do?', o:['Held up his hands, one on each side','Told him to rest','Ran down to fight','Went home'], look:'Look again at verse 12.'},
+    {v:'D&C 1:37-38', w:'excuse not myself = don’t take back my words · servants = the Lord’s prophets and apostles · fulfilled = come true',
+     q:'Whether the Lord speaks by His own voice or the voice of His servants, what does He say?', o:['It is the same','It is different','Only His own voice counts','Servants don’t speak for Him'], look:'Look again at verse 38.'}],
+   lesson:'When I sustain the prophet and my leaders, I help hold up their hands, like Aaron and Hur did for Moses.', keyRef:'Doctrine and Covenants 1:38', kv:'D&C 1:38', midL:{q:'When the Lord’s servants speak for Him, is it the same as the Lord speaking?', o:['Yes, it is the same','No, it is different','Only on Sundays','Nobody knows'], look:'Think about the key verse.'},
+   key:['whether by mine own voice','or by the voice','of my servants,','it is the same.'],
+   askL:'Hold your arms up high like Moses for 30 seconds. How did it feel? How did Aaron and Hur help?',
+   askB:'Name ways to sustain leaders besides raising your hand. Can you name the First Presidency and some of the Apostles from their pictures?',
+   mid:{q:'Who held up Moses’s hands?', o:['Aaron and Hur','Joshua and Amalek','Two angels','Nobody'], look:'Think about Exodus 17:12.'},
+   motion:'hold', goal:20, bg:'linear-gradient(#9fd3ff,#d9f0ff 55%,#f7e7c0)',
+   hint:'Moses’s arms get heavy! Tap ✋ Aaron and Hur 🤚 to hold them up. While both arms are up, Israel prevails!',
+   win:'His hands were steady until the going down of the sun! You held up the prophet’s hands. 🌅',
+   home:'How can our family “hold up the hands” of our bishop or the prophet this week?'},
+
+ { dn:'Question 5', icon:'⛰️', title:'Clean Hands, a Pure Heart', short:'Moral cleanliness',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/despite-what-the-world-says-chastity-brings-blessings?lang=eng&cardid=005fe707-f3fd-4d0c-9a2e-0be1b6a6ef60',
+   iq:'Do you try to be morally clean in your thoughts and actions, and obey the law of chastity?',
+   sum:'The temple is the Lord’s holy house. He asks us to keep our thoughts and actions clean so we can go there, and it brings blessings, even when the world says otherwise. If you ever have questions about this, talk with a parent, a leader, or the bishop.',
+   parts:[
+    {v:'Psalms 24:1-5', w:'fulness = everything in it · ascend = climb up · vanity = empty, worthless things · sworn deceitfully = made a promise to trick someone',
+     q:'Who shall ascend into the hill of the LORD?', o:['He that hath clean hands, and a pure heart','He that is the strongest','He that is the richest','He that climbs the fastest'], look:'Look again at verses 3–4.'},
+    {v:'D&C 121:45-46', w:'charity = the pure love of Christ · virtue = goodness and purity · garnish = decorate · unceasingly = all the time · wax strong = grow strong',
+     q:'When virtue fills our thoughts, who shall be our constant companion?', o:['The Holy Ghost','A famous friend','No one','A pet'], look:'Look again at verse 46.'},
+    {v:'D&C 42:40-41', w:'garments = clothes · plain = simple, modest · cleanliness = being clean',
+     q:'How should all things be done?', o:['In cleanliness before the Lord','As fast as possible','Only when people are watching','However we feel like'], look:'Look again at verse 41.'}],
+   lesson:'Keeping my thoughts and actions clean prepares me to enter the Lord’s holy house, and invites the Holy Ghost to be with me.', keyRef:'Psalm 24:3–4', kv:'Psalms 24:3-4', midL:{q:'Who can go up into the Lord’s holy place?', o:['Those with clean hands and a pure heart','Only the strongest','Only the richest','Only the fastest climbers'], look:'Think about the key verse.'},
+   key:['Who shall ascend','into the hill of the LORD?','or who shall stand in his holy place?','He that hath clean hands,','and a pure heart'],
+   askL:'What can you do if a picture or show makes you feel yucky inside? (Look away, turn it off, tell a parent.)',
+   askB:'D&C 121:45 says to let virtue decorate your thoughts all the time. What helps you keep your thoughts clean? Who could you talk to if you have questions?',
+   mid:{q:'What happens to our confidence when virtue garnishes our thoughts?', o:['It grows strong in the presence of God','It goes away','Nothing changes','It turns to fear'], look:'Think about D&C 121:45.'},
+   motion:'lanes', scene:'hill', runner:'🚶', alt:['🤍','💧'], bad:'🟫', badAlways:true, goal:14, bg:'linear-gradient(#bfe3ff,#d6f0c4 40%,#a9d98a)',
+   hint:'Climb the hill of the Lord! Tap left or right to switch lanes. Collect 🤍 pure hearts and 💧 clean water. Dodge the 🟫 mud!',
+   win:'You climbed the hill of the Lord with clean hands and a pure heart! ⛰️',
+   home:'What’s one thing our family can do to keep our home a clean, holy place, like a little temple?'},
+
+ { dn:'Question 6', icon:'🚪', title:'Seen or Unseen', short:'Private and public life',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/be-your-best-self-whether-or-not-others-can-see?lang=eng&cardid=c12df6f3-73cf-4d54-a828-88f646946f8c',
+   iq:'Do you follow the teachings of the Church in your private and public life, with your family and with others?',
+   sum:'This question is about integrity: doing what’s right whether or not anyone is watching. It covers what we do on the outside, and also our thoughts and feelings on the inside. Jesus taught that Heavenly Father sees what we do in secret.',
+   parts:[
+    {v:'Matthew 6:1-4', w:'take heed = be careful · alms = gifts for the poor · hypocrites = people who pretend to be good · synagogues = Jewish places of worship',
+     q:'When we give to the poor, what should our left hand not know?', o:['What our right hand doeth','Where we live','How much money we have','Our name'], look:'Look again at verse 3.'},
+    {v:'Matthew 6:5-6', w:'closet = a small private room · openly = so it can be seen',
+     q:'Where did Jesus say to go when we pray?', o:['Into our closet, with the door shut','The busy street corner','The top of a mountain','Wherever the most people are'], look:'Look again at verse 6.'},
+    {v:'1 Samuel 16:6-7', w:'anointed = chosen by the Lord · countenance = face, looks · stature = how tall someone is',
+     q:'What does the LORD look on?', o:['The heart','The outward appearance','How tall we are','Our clothes'], look:'Look again at verse 7.'}],
+   lesson:'I choose the right whether or not anyone is watching. Heavenly Father sees my heart.', keyRef:'1 Samuel 16:7', kv:'1 Samuel 16:7', midL:{q:'What does the Lord look at?', o:['The heart','Our clothes','How tall we are','Our hair'], look:'Think about the key verse.'},
+   key:['for the LORD seeth not','as man seeth;','for man looketh','on the outward appearance,','but the LORD','looketh on the heart.'],
+   askL:'What’s a good deed you could do in secret this week, so only Heavenly Father knows?',
+   askB:'Are there times when you’re alone and it’s hard to make good choices? What can you decide ahead of time to stay strong?',
+   mid:{q:'Who sees what we do in secret?', o:['Our Father which is in heaven','No one','Only our friends','The hypocrites'], look:'Think about Matthew 6:4.'},
+   motion:'doors', alt:['🧹','🍪','💌','🛏️','🧺','🙏'], bad:'📣', badAlways:true, goal:14, bg:'linear-gradient(#ffe9c7,#f7d9b0)',
+   hint:'Doors open for a moment. Tap the secret good deeds 🧹 🍪 💌 🛏️ 🧺 🙏! Don’t tap the 📣 (that’s sounding a trumpet so people will see).',
+   win:'So much good done in secret, and your Father which seeth in secret saw it all! 🚪✨',
+   home:'Tomorrow, let’s each do one secret good deed for someone in our family, and not tell!'},
+
+ { dn:'Question 7', icon:'💡', title:'Using My Voice for Truth', short:'Not supporting contrary teachings',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/what-contrary-is-and-isnt?lang=eng&cardid=f0e1efea-91b1-42e9-8359-519db76315fe',
+   iq:'Do you support or promote any teachings or practices that go against the teachings of the Church?',
+   sum:'This question does NOT mean staying away from people of other faiths. You can go to a friend’s religious celebration, and the Lord wants us to learn about other countries and cultures. It means standing up for the truth wherever your voice is heard, even online. It’s okay to still have questions while you keep your faith.',
+   parts:[
+    {v:'D&C 88:77-79', w:'diligently = carefully and hard · expedient = helpful · abroad = in other countries · perplexities = confusing problems',
+     q:'Besides the gospel, what else does the Lord want us to learn about?', o:['Countries and kingdoms, at home and abroad','Only our own town','Nothing else','Only things from long ago'], look:'Look again at verse 79.'},
+    {v:'Articles of Faith 1:11', w:'dictates of our own conscience = what our own heart tells us is right · privilege = a special right',
+     q:'What do we allow all people to do?', o:['Worship how, where, or what they may','Only worship like us','Never worship','Worship only on Sunday'], look:'Look again at Article of Faith 11.'},
+    {v:'Mosiah 27:8-10', w:'idolatrous = worshipping false gods · flattery = sweet-sounding words that aren’t true · hinderment = something that gets in the way · dissension = arguing and dividing · lead astray = lead the wrong way',
+     q:'Before he changed, how did Alma lead many people away?', o:['He was a man of many words and spoke much flattery','He built a big army','He hid the scriptures','He moved to another land'], look:'Look again at Mosiah 27:8.'},
+    {v:'Mosiah 27:32-36', w:'publishing = telling everyone · tribulation = hard times · consolation = comfort · exhorting = urging, encouraging · zealously = eagerly, with all their heart · injuries = harm they had caused · instruments = tools',
+     q:'After they changed, what were they zealously striving to do?', o:['Repair all the injuries they had done to the church','Become kings','Get rich','Hide from the people'], look:'Look again at Mosiah 27:35.'}],
+   lesson:'I can use my voice to support the truth, like Alma and the sons of Mosiah, and still be a kind friend who respects how others worship.', keyRef:'Mosiah 27:36', kv:'Mosiah 27:36', midL:{q:'Alma and the sons of Mosiah helped many people come to know whom?', o:['Their Redeemer, Jesus Christ','A famous king','A big army','Nobody'], look:'Think about the key verse.'},
+   key:['And thus they were instruments','in the hands of God','in bringing many','to the knowledge of the truth,','yea, to the knowledge','of their Redeemer.'],
+   askL:'Do you have a friend who goes to a different church? What do you like about them?',
+   askB:'Alma used his many words first to lead people away, then to bring them to the truth. Where is your voice heard (school, games, online)? How can you use it for good, even while you still have questions?',
+   mid:{q:'After the angel appeared, what did Alma and the sons of Mosiah publish to all the people?', o:['The things which they had heard and seen','Flattery','Secret plans','Nothing at all'], look:'Think about Mosiah 27:32.'},
+   motion:'pop', alt:['🙋','💔'], turnMap:{'🙋':'💡','💔':'💖'}, bad:'💬', badAlways:true, goal:16, walkers:'<span style="display:inline-block;transform:scaleX(-1)">🚶🚶🚶🚶🚶</span><small>Alma &amp; the sons of Mosiah</small>', ground:'🏘️ 🌾 🏘️ 🌳 🏘️', bg:'linear-gradient(#bfe6ff,#e9f6d8 55%,#cfe8a8)',
+   hint:'Travel the land like Alma and the sons of Mosiah! Tap the 🙋 people who want to hear, and the 💔 hurts to repair them. Don’t tap 💬 flattery!',
+   win:'Like Alma and the sons of Mosiah, you were an instrument in the hands of God, bringing many to the knowledge of the truth! 💡',
+   home:'Where is your voice heard (school, friends, online)? Think of one way to use it for good this week.'},
+
+ { dn:'Question 8', icon:'🍞', title:'The Sabbath Is a Delight', short:'Sabbath and sacrament',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/the-sabbath-home-centered-church-winning-combo?lang=eng&cardid=e63d9a00-9423-4833-bac3-7cd925ef4fbf',
+   iq:'Do you try to keep the Sabbath day holy at home and at church, go to your meetings, prepare to take the sacrament worthily, and live the gospel?',
+   sum:'Long ago, the law of Moses had very strict Sabbath rules. Jesus Christ fulfilled that law, but the Lord still asks us to keep the Sabbath holy, at home and at church. And He promises it can be a delight! When we take the sacrament, we promise again what we promised at baptism: to take upon us the name of Jesus Christ, always remember Him, and keep His commandments (D&C 20:77).',
+   parts:[
+    {v:'Numbers 15:32-35;Matthew 5:17', w:'congregation = all the people gathered · ward = a guarded place · declared = made known · without the camp = outside the camp · fulfil = complete',
+     q:'Jesus said He did not come to destroy the law. What did He come to do?', o:['To fulfil it','To make it stricter','To forget it','To write a new Bible'], look:'Look again at Matthew 5:17.'},
+    {v:'Isaiah 58:13-14', w:'delight = a joy · honourable = worthy of honor · heritage = blessings passed down in a family',
+     q:'What should we call the sabbath?', o:['A delight','A boring day','A work day','A sad day'], look:'Look again at verse 13.'},
+    {v:'D&C 59:9-10;D&C 59:16', w:'unspotted = clean, without stains · sacraments = sacrament offerings · devotions = worship · fowls = birds',
+     q:'What does the Lord promise to those who keep His day this way?', o:['The fulness of the earth is theirs','A bigger house','A day off school','Nothing'], look:'Look again at verse 16.'}],
+   lesson:'Keeping the Sabbath holy at home and at church, and taking the sacrament, makes the Lord’s day a delight.', keyRef:'Isaiah 58:13', kv:'Isaiah 58:13', midL:{q:'What should we call the Sabbath?', o:['A delight','A boring day','A work day','A sad day'], look:'Think about the key verse.'},
+   key:['and call the sabbath','a delight,','the holy of the LORD,','honourable;'],
+   askL:'What’s your favorite thing to do on Sunday that helps you feel close to Jesus?',
+   askB:'What’s something you can do to keep the Sabbath day more holy? How can you prepare during the week to take the sacrament?',
+   mid:{q:'Where does the Lord say to go on His holy day?', o:['To the house of prayer','To the store','To the beach','To work'], look:'Think about D&C 59:9.'},
+   motion:'wander', alt:['📖','🍞','🎵','💌','👪','🙏'], bad:'🛒', badAlways:true, goal:15, bg:'linear-gradient(#fff6d1,#ffe0b0 55%,#c9eab0)',
+   hint:'Tap the Sabbath delights 📖 🍞 🎵 💌 👪 🙏! Don’t tap the 🛒 shopping cart.',
+   win:'What a delightful Sabbath! You found so many ways to keep the Lord’s day holy. 🍞📖',
+   home:'Plan one Sabbath activity together for this Sunday that would make it a delight.'},
+
+ { dn:'Question 9', icon:'🛡️', title:'Honest in All Things', short:'Honesty',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/honesty-includes-not-lying-and-so-much-more?lang=eng&cardid=de54a1d5-ad3d-4bbd-b7e9-566b192fc817',
+   iq:'Do you try to be honest in everything you do?',
+   sum:'Honesty is more than not lying. It means giving back extra change, owning up when you break something, and not taking what isn’t yours (like illegal downloads). Living with integrity brings inner peace.',
+   parts:[
+    {v:'Articles of Faith 1:13', w:'chaste = keeping God’s laws about how we treat our bodies · benevolent = kind and giving · admonition = advice · praiseworthy = deserving praise',
+     q:'What is the first thing Article of Faith 13 says we believe in?', o:['Being honest','Being famous','Being fast','Being rich'], look:'Look again at Article of Faith 13.'},
+    {v:'Alma 53:20-21', w:'valiant = brave · entrusted = trusted to do · soberness = being serious and thoughtful · uprightly = doing right',
+     q:'When were the young men true?', o:['At all times, in whatever they were trusted to do','Only when their captain watched','Only on Sundays','Never'], look:'Look again at Alma 53:20.'}],
+   lesson:'Being honest in all things, even small things, brings peace and helps me stand with integrity before the Lord.', keyRef:'Articles of Faith 1:13', kv:'Articles of Faith 1:13', midL:{q:'In Article of Faith 13, what is the first thing we believe in being?', o:['Honest','Famous','Fast','Rich'], look:'Think about the key verse.'},
+   key:['We believe in being','honest, true, chaste,','benevolent, virtuous,','and in doing good','to all men'],
+   askL:'The young warriors were true at all times. How do you feel inside after telling the truth?',
+   askB:'Why does honesty matter? How can living honestly make your life more peaceful?',
+   mid:{q:'What had the young men been taught?', o:['To keep the commandments of God and walk uprightly','To be the fastest runners','To win every battle alone','To keep secrets from their parents'], look:'Think about Alma 53:21.'},
+   motion:'sort', goal:9, bg:'linear-gradient(#d9f2c9,#b9e19a)',
+   bins:[{e:'✅',t:'Honest'},{e:'❌',t:'Not honest'}],
+   cards:[{e:'🪙',t:'The cashier gives you too much change, so you give it back',a:0},{e:'🚗',t:'You scratch a car by accident and leave a note with your phone number',a:0},
+     {e:'👛',t:'You find a wallet and turn it in',a:0},{e:'💡',t:'You broke a lamp and say, “I did it”',a:0},
+     {e:'🎵',t:'You pay for the songs and games you play',a:0},{e:'📚',t:'You return a borrowed book on time',a:0},
+     {e:'🎬',t:'You download a movie illegally because it’s free',a:1},{e:'📝',t:'You say you finished your homework when you didn’t',a:1},
+     {e:'👀',t:'You copy a friend’s answers on a test',a:1},{e:'🍬',t:'The store gave you extra candy by mistake, so you keep it',a:1},
+     {e:'⚽',t:'You say you’re sick to skip practice when you aren’t',a:1},{e:'🏆',t:'You change the game score when no one is looking',a:1}],
+   hint:'Read each choice. Tap ✅ Honest or ❌ Not honest before it reaches the line!',
+   win:'Honest and true at all times, like the young warriors! 🌳',
+   home:'Share a time when being honest was hard, but felt good afterward.'},
+
+ { dn:'Question 10', icon:'🪟', title:'The Windows of Heaven', short:'Tithing',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/watch-the-windows-of-heaven-open?lang=eng&cardid=0dd6f126-494d-4bc3-876e-c72fa5708b4c',
+   iq:'Are you a full-tithe payer?',
+   sum:'Tithing isn’t new. Abraham paid it, the prophet Malachi taught it, and the Lord taught it again to Joseph Smith: one-tenth of what we earn. The Lord promises blessings. Some are big, and some are quiet but important.',
+   parts:[
+    {v:'Genesis 14:18-20', w:'Melchizedek = a great high priest and king · Salem = a city (later called Jerusalem) · tithes = one-tenth given to the Lord',
+     q:'What did Abram give to Melchizedek?', o:['Tithes of all','His sheep','His sword','Bread and wine'], look:'Look again at verse 20.'},
+    {v:'Malachi 3:8-12', w:'storehouse = where offerings were kept · prove me = test me · devourer = something that destroys crops · delightsome = beautiful, pleasant',
+     q:'If we bring our tithes, what does the Lord promise to open?', o:['The windows of heaven','The doors of a bank','The gates of the city','A treasure chest'], look:'Look again at verse 10.'},
+    {v:'D&C 119:3-4', w:'interest = what we earn, our increase · annually = every year · standing law = a law that lasts',
+     q:'How much does the Lord ask us to pay as tithing?', o:['One-tenth','One-half','All of it','Whatever we feel like'], look:'Look again at verse 4.'}],
+   lesson:'When I pay a full tithe, the Lord opens the windows of heaven. Some blessings are big, and some are quiet but important.', keyRef:'Malachi 3:10', kv:'Malachi 3:10', midL:{q:'If we pay tithing, what does the Lord promise to open?', o:['The windows of heaven','The doors of a bank','A treasure chest','The gates of a city'], look:'Think about the key verse.'},
+   key:['and prove me now herewith,','saith the LORD of hosts,','if I will not open you','the windows of heaven,','and pour you out a blessing'],
+   askL:'If you earned 10 coins, how many would you pay for tithing? (One!) Count it out with real coins.',
+   askB:'Ask a parent or leader how paying tithing has blessed their life. What might a quiet blessing look like?',
+   mid:{q:'What will the Lord rebuke for our sakes?', o:['The devourer','The storehouse','The windows','The nations'], look:'Think about Malachi 3:11.'},
+   motion:'tithe', goal:6, bg:'linear-gradient(#a9d4ff,#e6f3ff 60%,#d9efc2)',
+   hint:'Coins fall as you earn them. Every 10th coin glows gold ✨. Tap ONLY the glowing coins to pay tithing!',
+   win:'You paid a full tithe, and the windows of heaven poured out blessings! 🪟✨',
+   home:'Fill out a tithing slip together (or watch a parent do it). What blessings is our family grateful for?'},
+
+ { dn:'Question 11', icon:'🍎', title:'The Word of Wisdom', short:'Word of Wisdom',
+   url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/an-inspired-law-of-health?lang=eng&cardid=da234b1e-7b9f-431b-ac75-76b1cdc27254',
+   iq:'Do you understand and obey the Word of Wisdom?',
+   sum:'The Word of Wisdom is the Lord’s law of health, given by revelation to Joseph Smith. It isn’t a complete list of everything to avoid. For example, it doesn’t mention vaping, but Church leaders have taught that vaping goes against it. And it comes with a promise: those who keep it “shall run and not be weary, and shall walk and not faint” (D&C 89:20).',
+   parts:[
+    {v:'D&C 89:3-4', w:'principle with promise = a rule that comes with a blessing · capacity = ability · consequence = result · designs = secret plans · conspiring = plotting together · forewarn = warn ahead of time',
+     q:'Why did the Lord warn us by giving the Word of Wisdom?', o:['Because of evils and designs in the hearts of conspiring men in the last days','Because there was a famine','Because of the weather','Because the Saints asked for a new rule'], look:'Look again at verse 4.'},
+    {v:'D&C 89:5-9', w:'meet = right, fitting · strong drink = alcohol · belly = stomach · bruises = injuries · hot drinks = coffee and tea',
+     q:'What does the Lord say about tobacco?', o:['It is not for the body, and not good for man','It is good for breakfast','It is only for grown-ups','It makes us strong'], look:'Look again at verse 8.'},
+    {v:'D&C 89:10-13', w:'wholesome = good for health · ordained = set up by God · prudence = wisdom and care · flesh = meat · sparingly = only a little · famine = no food',
+     q:'How should meat be used?', o:['Sparingly (only a little)','At every meal','Never at all','Only on Sundays'], look:'Look again at verse 12.'}],
+   lesson:'The Word of Wisdom is the Lord’s law of health. He gave it to warn and protect me, and it is a principle with promise.', keyRef:'Doctrine and Covenants 89:4', kv:'D&C 89:4', midL:{q:'How did the Lord give us the Word of Wisdom?', o:['By revelation, to warn us','From a cookbook','From a newspaper','He didn’t'], look:'Think about the key verse.'},
+   key:['I have warned you,','and forewarn you,','by giving unto you','this word of wisdom','by revelation'],
+   askL:'Name three fruits or vegetables you like. Which one could you eat today?',
+   askB:'What’s one thing you can start doing to take better care of your body (sleep, food, exercise, screens)?',
+   mid:{q:'What does the Lord say about hot drinks?', o:['They are not for the body or belly','They are good every morning','They are only for winter','They make us run faster'], look:'Think about D&C 89:9.'},
+   motion:'lanes', scene:'track', runner:'🏃', alt:['🍎','🥕','🌾','🍇','🥦'], bad:['☕','🍺','🚬'], badAlways:true, goal:16, bg:'linear-gradient(#bfe3ff 0,#bfe3ff 18%,#d97a4a 18%,#c96a3c)',
+   hint:'Run and not be weary! Tap left or right to switch lanes. Grab 🍎 🥕 🌾 🍇 🥦 and dodge ☕ 🍺 🚬!',
+   win:'You ran and were not weary! 🏃💨 A healthy body is a gift from God.',
+   home:'Plan a healthy family snack or a walk together this week.'},
+ { dn:'Question 12', icon:'🕊️', title:'The Gift of Repentance', short:'Repentance',
+   url:'https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth/09-appendix?lang=eng',
+   iq:'Are there serious sins in your life that you need to talk with your bishop about, as part of repenting?',
+   sum:'Repentance is a gift from Jesus Christ. We repent of most mistakes with Heavenly Father in prayer. Some serious sins also need a bishop’s help, and he is there to help you, not to scare you. You can always talk with a parent first.',
+   parts:[
+    {v:'D&C 58:42-43', w:'repenteth = turns away from sin and back to God · confess = admit honestly · forsake = stop doing it and leave it behind',
+     q:'When someone repents, what does the Lord say about their sins?', o:['He remembers them no more','He reminds them every day','He tells everyone','He keeps a list forever'], look:'Look again at D&C 58:42.'},
+    {v:'Mosiah 26:29-30', w:'transgresseth = breaks God’s commandments · sincerity = really meaning it · trespasses = wrong things we have done',
+     q:'How often will the Lord forgive His people when they repent?', o:['As often as they repent','Only once','Never','Only on their birthday'], look:'Look again at Mosiah 26:30.'}],
+   lesson:'Because of Jesus Christ, I can repent and be forgiven again and again. My bishop is there to help me.', keyRef:'Doctrine and Covenants 58:42', kv:'D&C 58:42',
+   key:['Behold, he who has repented','of his sins,','the same is forgiven,','and I, the Lord,','remember them no more.'],
+   midL:{q:'When we repent, what does the Lord do with our sins?', o:['Remembers them no more','Remembers every one','Tells everyone','Writes them down'], look:'Think about the key verse.'},
+   askL:'How does it feel to say sorry and be forgiven? How do you think Heavenly Father feels when we repent?',
+   askB:'Why might the Lord ask a bishop to help with serious sins? How is the bishop like Alma in Mosiah 26?',
+   mid:{q:'When someone confesses and repents sincerely, what does the Lord tell Alma He will do?', o:['Forgive him also','Send him away','Forget his name','Make him wait forever'], look:'Think about Mosiah 26:29.'},
+   motion:'rise', alt:['🪨','🪨'], turn:'🕊️', bad:null, goal:16, bg:'linear-gradient(#ffe6c7,#ffd9e2 55%,#e3f1ff)',
+   hint:'Heavy stones 🪨 are coming up! Tap them, and repentance makes them light as doves. 🕊️',
+   win:'Every heavy stone is gone! When we repent, the Lord remembers our sins no more. 🕊️',
+   home:'Tonight, pray and ask Heavenly Father to help you with one thing you want to do better.'},
+
+ { dn:'Question 13', icon:'✨', title:'Worthy to Enter', short:'Worthy to enter the temple',
+   url:'https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth/09-appendix?lang=eng',
+   iq:'Do you feel worthy to enter the Lord’s house and take part in temple ordinances?',
+   sum:'This last question asks how you feel before the Lord. Being worthy doesn’t mean being perfect. It means coming unto Christ, striving to keep the commandments, and repenting along the way, and His grace is enough to help you.',
+   parts:[
+    {v:'Moroni 10:32', w:'perfected = made complete · ungodliness = anything not like God · grace = Jesus Christ’s help and power · sufficient = enough · in nowise = in no way',
+     q:'If we come unto Christ and love God with all our might, what is sufficient for us?', o:['His grace','Our own strength','Being the best at everything','Nothing'], look:'Look again at Moroni 10:32.'},
+    {v:'D&C 97:16', w:'presence = being there · pure in heart = people whose hearts are clean and good',
+     q:'Who will see God when they come into His house?', o:['The pure in heart','The richest people','The tallest people','Only grown-ups'], look:'Look again at D&C 97:16.'}],
+   lesson:'I can be worthy to enter the Lord’s house by coming unto Christ and striving each day. His grace is enough.', keyRef:'Moroni 10:32', kv:'Moroni 10:32',
+   key:['Yea, come unto Christ,','and be perfected in him,','and deny yourselves','of all ungodliness;'],
+   midL:{q:'Who should we come unto, so we can be perfected?', o:['Christ','A famous person','Nobody','Only ourselves'], look:'Think about the key verse.'},
+   askL:'What is one thing you do that helps you feel close to Jesus?',
+   askB:'What is the difference between being worthy and being perfect? How does Moroni 10:32 help with that?',
+   mid:{q:'Who does D&C 97:16 say will come into the Lord’s house?', o:['The Lord Himself','No one','Only angels','Only the bishop'], look:'Think about D&C 97:16.'},
+   motion:'sort', goal:9, bg:'linear-gradient(#fff3d6,#f3e6ff)',
+   bins:[{e:'✅',t:'True'},{e:'❌',t:'Not true'}],
+   cards:[{e:'💪',t:'Being worthy means I’m striving to keep the commandments',a:0},{e:'🙏',t:'When I repent, Jesus Christ’s grace helps me',a:0},
+     {e:'🏛️',t:'The pure in heart who come into His house shall see God',a:0},{e:'🗣️',t:'If I’m not sure, I can talk with a parent or my bishop',a:0},
+     {e:'🌱',t:'Coming unto Christ helps me become more like Him',a:0},
+     {e:'💯',t:'I have to be perfect before I can go to the temple',a:1},{e:'🚫',t:'If I made one mistake, I can never go',a:1},
+     {e:'👴',t:'Only grown-ups can be worthy to go to the temple',a:1},{e:'🕵️',t:'My bishop is trying to catch me doing something wrong',a:1}],
+   hint:'Read each card. Tap ✅ True or ❌ Not true before it reaches the line!',
+   win:'You know what it means to be worthy: coming unto Christ and striving every day. The temple is waiting for you! ✨',
+   home:'Look at a picture of a temple together. What are you most excited to do there?'}
+];
+/* Covenant path order (parent decision Dec 5): shared questions for everyone first, then the temple stretch */
+const ORDER=['1','2','3','4','6','8','9','10','A','B','C','5','7','11','12','13'];
+const SHARED=new Set(['1','2','3','4','6','8','9','10']);
+LEVELS.forEach(L=>{ L.id=L.step||L.dn.replace('Question ',''); L.shared=SHARED.has(L.id); if(L.prep) L.dn='Temple stretch · '+L.step; });
+LEVELS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+const VIS=()=>LEVELS.map((L,i)=>i).filter(i=>mode==='big'||LEVELS[i].shared);
+
+const EASY=new Set(['Matthew 3:17','Psalms 24:1','Psalms 24:3','D&C 42:41','Matthew 6:3','Matthew 6:4','D&C 89:7',
+  'D&C 119:3','D&C 89:9','1 Corinthians 12:19','1 Corinthians 12:20','1 Corinthians 12:27','D&C 58:42']);
+
+/* ---------- state ---------- */
+const KEY='covenant-path-v3';
+let mode='big', P={};
+try{ P=JSON.parse(localStorage.getItem(KEY)||'{}'); mode=localStorage.getItem(KEY+'-mode')||'big'; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); localStorage.setItem(KEY+'-mode',mode);}catch(e){} }
+function dp(i){ const k=LEVELS[i].id; return P[k]=P[k]||{read:0,verse:false}; }
+function pv(i){ return P[LEVELS[i].id]; }
+function unlocked(i){ const v=VIS(), k=v.indexOf(i); return P.all || k<=0 || !!(pv(v[k-1])&&pv(v[k-1]).verse); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); if(id==='home') renderHome(); window.scrollTo(0,0); }
+
+/* ---------- home ---------- */
+function renderHome(){
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
+  $('sub').textContent = mode==='little'
+    ? 'Get ready to be baptized and make a covenant with Heavenly Father! Learn what you’ll talk about, one question at a time. Read it. Learn it. Then play it.'
+    : 'Get ready for your temple recommend interview, one question at a time. Read it. Learn it. Then play it.';
+  const little=mode==='little';
+  document.querySelector('.pip').textContent=little?'🕊️':'🐝';
+  $('intro').innerHTML = little
+    ? '🕊️ <b>The covenant path starts at baptism!</b> When you are baptized, you make a covenant with Heavenly Father. You promise to take upon you the name of Jesus Christ, always remember Him, and keep His commandments, and He promises you may always have His Spirit to be with you (the sacrament prayer, <a href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/20?lang=eng&id=p77#p77" target="_blank" rel="noopener">D&amp;C 20:77</a>). We show we remember Jesus’ example when we bear one another’s burdens, mourn with those that mourn, and comfort those that stand in need of comfort (<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p8-p10#p8" target="_blank" rel="noopener">Mosiah 18:8–10</a>). The dove will guide you there.'
+    : '🕊️ <b>You’re on the covenant path!</b> It started at your baptism and leads to the temple. 🐝 <b>Bea</b> is your guide: bees work together like the Church, and they’re busy like the people who serve in the temple.';
+  const v=VIS(), d=document.getElementById('days'); d.innerHTML='';
+  const isDone=i=>!!(pv(i)&&pv(i).verse);
+  const doneN=v.filter(isDone).length, next=v.find(i=>!isDone(i));
+  const head=txt=>{ const h=document.createElement('div'); h.className='sect'; h.textContent=txt; d.appendChild(h); };
+  v.forEach((i,k)=>{
+    const L=LEVELS[i];
+    if(k===0) head(little?'🕊️ Getting ready for baptism':'🕊️ For everyone: what you learned getting ready for baptism');
+    if(!little && !L.shared && LEVELS[v[k-1]].shared) head('🏛️ Temple stretch: for kids getting ready for the temple');
+    const p=pv(i)||{}, ok=unlocked(i), b=document.createElement('div');
+    b.className='day'+(i===next?' next':'')+(ok?'':' locked')+(p.verse?' done':'');
+    b.innerHTML=`<div class="badges">${ok?'':'🔒'}${p.verse?'📓':''}${p.little?'🐣':''}${p.big?'🦅':''}</div>
+      <div class="dn">${L.dn}</div><div class="ic">${L.icon}</div><div class="t">${L.title}</div><div class="ref">${L.short}</div>`;
+    b.onclick=()=> ok ? openDay(i) : flash(b);
+    if(p.verse){
+      const r=document.createElement('div'); r.className='redo';
+      r.innerHTML='<button class="rr">📖 Read</button><button class="rp">🎮 Play</button>';
+      r.querySelector('.rr').onclick=e=>{e.stopPropagation(); p.read=0; p.readL=false; save(); openDay(i);};
+      r.querySelector('.rp').onclick=e=>{e.stopPropagation(); cur=i; startGame(i);};
+      b.appendChild(r);
+    }
+    d.appendChild(b);
+  });
+  document.getElementById('steps').innerHTML=v.map(i=>`<i class="${isDone(i)?'d':''}">${LEVELS[i].id}</i>`).join('');
+  const path=document.getElementById('pathline'), bea=document.getElementById('beaOnPath');
+  const half=LEVELS.filter(L=>L.shared).length/LEVELS.length;
+  try{ const len=path.getTotalLength();
+    const pt=path.getPointAtLength(len*(little?half:1)*doneN/v.length); bea.setAttribute('x',pt.x-11); bea.setAttribute('y',pt.y-4);
+    const q=path.getPointAtLength(len*half); $('dove').setAttribute('x',q.x-10); $('dove').setAttribute('y',q.y-14);
+    $('bapt').setAttribute('x',q.x-24); $('bapt').setAttribute('y',q.y-34); $('bapt').textContent=little?'Baptism':'Baptism ✓'; }catch(e){}
+  $('templeG').setAttribute('opacity',little?0.35:1); $('beaT').style.display=little?'none':''; $('someday').style.display=little?'':'none';
+  document.getElementById('doneAll').innerHTML = little
+    ? '🕊️ You’ve reached baptism on the covenant path! Talk with a parent about the covenant you will make: to take upon you the name of Jesus Christ, always remember Him, and keep His commandments (D&C 20:77). How can you show you remember Jesus’ example by bearing burdens, mourning with those that mourn, and comforting others (Mosiah 18:8–9)? Someday the path leads on to the temple.'
+    : '🏛️ You’ve reached the temple at the end of the path! You’ve studied every temple recommend question. Talk with a parent about which ones you feel ready for, and which you want to keep working on.';
+  document.getElementById('doneAll').style.display=doneN===v.length?'block':'none';
+  document.getElementById('journal').innerHTML=v.map(i=>{ const L=LEVELS[i]; return isDone(i)
+    ? `<div class="jl">${L.icon} <b>${L.dn}:</b> ${L.lesson} <span style="opacity:.6">(${L.keyRef})</span></div>`
+    : `<div class="jl no">🔒 ${L.dn}: finish the reading to collect this lesson</div>`; }).join('');
+}
+function flash(el){ el.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300}); }
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;save();renderHome();});
+function confirmBox(msg,fn){ const c=document.getElementById('confirmBox'); c.style.display='block';
+  c.innerHTML=`<b>${msg}</b><div class="row"><button class="ghost" id="cNo">Cancel</button><button class="play" style="margin:0;font-size:17px" id="cYes">Yes</button></div>`;
+  c.querySelector('#cNo').onclick=()=>c.style.display='none'; c.querySelector('#cYes').onclick=()=>{c.style.display='none';fn();}; c.scrollIntoView({behavior:'smooth'}); }
+document.getElementById('unlockAll').onclick=()=>confirmBox('Unlock every step? (Reading and the key verse are still required before each level.)',()=>{P.all=true;save();renderHome();});
+document.getElementById('reset').onclick=()=>confirmBox('Erase all progress and start the path over?',()=>{P={};save();renderHome();});
+
+/* ---------- level page ---------- */
+let cur=0;
+function openDay(i){ cur=i; const L=LEVELS[i];
+  document.getElementById('dTitle').textContent=`${L.icon} ${L.dn}: ${L.title}`;
+  const qlist = L.listAll ? '<ol style="margin:6px 0 0;padding-left:22px">'+LEVELS.filter(x=>!x.prep).map(x=>`<li style="margin:3px 0">${x.icon} ${x.iq}</li>`).join('')+'</ol>' : L.iq;
+  const head = L.iqh || (mode==='little'?'🕊️ Getting ready for baptism, think about this':'🏛️ In the interview, in simple words');
+  document.getElementById('dIQ').innerHTML=`<b class="h">${head}</b>${qlist}
+    <br><a class="gl" href="${L.url}" target="_blank" rel="noopener">${L.prep?'Read the Church’s page ↗':'Read the Church’s page on this question ↗'}</a>`;
+  document.getElementById('dSum').textContent=L.sum;
+  renderParts(); renderLesson(); renderPlay(); show('day'); }
+
+function askQ(box,Q,onRight){
+  box.innerHTML=`<div class="q">${Q.q}</div><div class="opts"></div><div class="look"></div>`;
+  const opts=box.querySelector('.opts'), look=box.querySelector('.look');
+  shuffle(Q.o.map((t,k)=>({t,right:k===0}))).forEach(o=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=o.t;
+    b.onclick=()=>{
+      if(o.right){ b.classList.add('yes'); opts.querySelectorAll('button').forEach(x=>x.disabled=true); setTimeout(onRight,500); }
+      else{ b.classList.add('no'); look.textContent='Not quite. '+Q.look+' Try again in a moment…';
+        opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+        setTimeout(()=>askQ(box,Q,onRight),3000); }
+    };
+    opts.appendChild(b);
+  });
+}
+/* Little Kids: only the indigo (easy) verses, read together once, no part questions */
+function easyGroups(L){ const out=[];
+  L.parts.forEach(pt=>groups(pt.v).forEach(g=>{ const vs=g.vs.filter(v=>EASY.has(`${g.book} ${g.ch}:${v}`));
+    if(vs.length) out.push({book:g.book,ch:g.ch,vs,w:pt.w}); })); return out; }
+function readDone(L,p){ return mode==='little' ? !!p.readL : p.read>=L.parts.length; }
+function renderPartsLittle(){
+  const L=LEVELS[cur], p=dp(cur), wrap=$('parts');
+  const kg=groups(L.kv), isKey=r=>kg.some(g=>g.vs.some(v=>`${g.book} ${g.ch}:${v}`===r));
+  const gs=easyGroups(L).map(g=>({...g,vs:g.vs.filter(v=>!isKey(`${g.book} ${g.ch}:${v}`))})).filter(g=>g.vs.length);
+  $('readHow').textContent='🐣 Little Kids: read the indigo verses, and a grown-up can read the key verse. Then build it in Step 2!';
+  const allW=L.parts.map(pt=>pt.w).join(' · ');
+  const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ');
+  let vs='', links='', words=[];
+  const addWords=txt=>allW.split(' · ').forEach(e=>{ const term=e.split(' = ')[0].split(',')[0].trim(); if(norm(' '+txt+' ').includes(' '+norm(term)+' ')&&!words.includes(e)) words.push(e); });
+  gs.forEach(g=>{ vs+=`<div class="bk">${SHOW[g.book]||g.book} ${g.ch}</div>`;
+    g.vs.forEach(v=>{ const txt=TEXT[`${g.book} ${g.ch}:${v}`]; vs+=`<p class="vs easy"><sup>${v}</sup> ${txt}</p>`; addWords(txt); });
+    links+=`<a class="gl" href="${glURL(g)}" target="_blank" rel="noopener">${SHOW[g.book]||g.book} ${g.ch} in Gospel Library ↗</a>`; });
+  vs+=`<div class="bk">🔑 Key verse · a grown-up can read this one</div>`;
+  kg.forEach(g=>{ g.vs.forEach(v=>{ const r=`${g.book} ${g.ch}:${v}`, txt=TEXT[r]; vs+=`<p class="vs${EASY.has(r)?' easy':''}"><sup>${SHOW[g.book]||g.book} ${g.ch}:${v}</sup> ${txt}</p>`; addWords(txt); });
+    if(!gs.some(x=>x.book===g.book&&x.ch===g.ch)) links+=`<a class="gl" href="${glURL(g)}" target="_blank" rel="noopener">${SHOW[g.book]||g.book} ${g.ch} in Gospel Library ↗</a>`; });
+  wrap.innerHTML=`<div class="part ${p.readL?'done':''}"><div class="pr">${p.readL?'✅':'📖'} ${gs.length?'Little readers’ verses + the key verse':'The key verse'}</div>
+    ${gs.length?'<div class="legend">🐣 <b>Indigo verses</b> are great for little readers!</div>':''}
+    <div class="scripture">${vs}</div>${words.length?`<div class="words">🔎 <b>Word help:</b> ${words.join(' · ')}</div>`:''}${links}<br>
+    ${p.readL?'':'<button class="btn">✋ We read it out loud!</button>'}</div>`;
+  const b=wrap.querySelector('.btn'); if(b) b.onclick=()=>{ p.readL=true; save(); renderParts(); renderLesson(); renderPlay(); };
+}
+function renderParts(){
+  if(mode==='little') return renderPartsLittle();
+  $('readHow').textContent='Short parts. Read each one out loud (take turns!), then answer Bea’s question to unlock the next part.';
+  const L=LEVELS[cur], p=dp(cur), wrap=document.getElementById('parts'); wrap.innerHTML='';
+  L.parts.forEach((pt,k)=>{
+    const div=document.createElement('div');
+    const done=k<p.read, active=k===p.read;
+    div.className='part'+(done?' done':active?'':' wait');
+    div.innerHTML=`<div class="pr">${done?'✅':active?'📖':'🔒'} Part ${k+1}: ${label(pt.v)}</div>`;
+    if(active){
+      const gs=groups(pt.v); let vs='', links='';
+      gs.forEach(g=>{
+        if(gs.length>1) vs+=`<div class="bk">${SHOW[g.book]||g.book} ${g.ch}</div>`;
+        g.vs.forEach(v=>{ const r=`${g.book} ${g.ch}:${v}`; vs+=`<p class="vs${EASY.has(r)?' easy':''}"><sup>${v}</sup> ${TEXT[r]}</p>`; });
+        links+=`<a class="gl" href="${glURL(g)}" target="_blank" rel="noopener">${SHOW[g.book]||g.book} ${g.ch} in Gospel Library ↗</a>`;
+      });
+      div.innerHTML+=`${vs.includes(' easy')?'<div class="legend">🐣 <b>Indigo verses</b> are great for little readers!</div>':''}<div class="scripture">${vs}</div>
+        <div class="words">🔎 <b>Word help:</b> ${pt.w}</div>${pt.note?`<div class="iq" style="font-size:15px">${pt.note}</div>`:''}${links}<br>
+        <button class="btn">✋ We read it out loud! Ask me</button><div class="qbox"></div>`;
+      div.querySelector('.btn').onclick=e=>{ e.target.remove(); askQ(div.querySelector('.qbox'),pt,()=>{ p.read++; save(); renderParts(); renderLesson(); renderPlay(); }); };
+    }
+    wrap.appendChild(div);
+  });
+}
+function renderLesson(){
+  const L=LEVELS[cur], p=dp(cur), box=document.getElementById('lessonBody'), panel=document.getElementById('lessonPanel');
+  if(!readDone(L,p)){ panel.classList.add('lock'); box.innerHTML='🔒 Finish the reading to unlock the lesson.'; return; }
+  panel.classList.remove('lock');
+  box.innerHTML=`<div class="lesson">${L.lesson}</div>
+    <div class="ask"><b>💬 Talk about it</b><p><span class="tag l">LITTLE</span>${L.askL}</p><p><span class="tag b">BIG</span>${L.askB}</p></div>
+    <p style="margin:12px 0 0;font-weight:800">🧩 Build the key verse: ${L.keyRef}</p>
+    <div style="font-size:14px;opacity:.75">Tap the pieces in the right order.</div>
+    <div class="vtarget"></div><div class="chips"></div><div class="vdone"></div>`;
+  const tgt=box.querySelector('.vtarget'), chips=box.querySelector('.chips');
+  if(p.verse){ tgt.textContent=L.key.join(' ')+' ✅'; tgt.classList.add('full'); chips.remove(); showDone(box); return; }
+  let n=0;
+  shuffle(L.key).forEach(t=>{
+    const c=document.createElement('button'); c.className='chip'; c.textContent=t;
+    c.onclick=()=>{
+      if(t===L.key[n]){ n++; c.remove(); tgt.textContent=L.key.slice(0,n).join(' ');
+        if(n===L.key.length){ tgt.textContent+=' ✅'; tgt.classList.add('full'); p.verse=true; save(); showDone(box); renderPlay(); } }
+      else{ c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); }
+    };
+    chips.appendChild(c);
+  });
+}
+function showDone(box){ const L=LEVELS[cur];
+  if(L.prep){ box.querySelector('.vdone').innerHTML=`<p style="color:var(--ok);font-weight:800;margin:10px 0">📓 Lesson added to your Covenant Path Journal!</p>`; return; }
+  box.querySelector('.vdone').innerHTML=`<p style="color:var(--ok);font-weight:800;margin:10px 0">📓 Lesson added to your Covenant Path Journal!</p>
+   <div class="iq"><b class="h">🗣️ Interview practice</b>${mode==='little'
+     ? `Have a parent ask you: “${L.iq}” Talk about it in your own words. What are you already doing that helps?`
+     : `Have a parent ask you: “${L.iq}” Answer out loud in your own words. It’s okay to say what you’re still working on!`}</div>`; }
+function renderPlay(){ const p=dp(cur), b=document.getElementById('playBtn'), panel=document.getElementById('playPanel');
+  b.disabled=!p.verse; panel.classList.toggle('lock',!p.verse); b.textContent=p.verse?'▶ Play Level':'🔒 Build the verse to unlock'; }
+document.getElementById('playBtn').onclick=()=>{ if(dp(cur).verse) startGame(cur); };
+document.getElementById('again').onclick=()=>startGame(cur);
+document.getElementById('quit').onclick=e=>{e.stopPropagation();stop();openDay(cur);};
+
+/* ---------- game ---------- */
+const $=id=>document.getElementById(id);
+const area=$('area'), game=$('game'), basket=$('basket'), village=$('village');
+let G=null, raf=0;
+const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>Array.isArray(a)?a[Math.floor(Math.random()*a.length)]:a;
+const LAYERS=['walkers','basket','village','pillar','bins','floorline','hold','lanes','doors','windows','jar','store'];
+
+function startGame(i){
+  stop(); show('game');
+  const L=LEVELS[i], big=mode==='big';
+  game.style.background=L.bg; area.innerHTML='';
+  LAYERS.forEach(id=>$(id).style.display='none');
+  const W=game.clientWidth,H=game.clientHeight;
+  G={L,big,W,H,score:0,miss:0,items:[],spawnT:0,
+     goal:big?Math.round(L.goal*1.6):L.goal, spawnEvery:big?0.7:1.05, speed:big?1.55:1.1,
+     timeLeft:big?70:Infinity, maxMiss:big?3:Infinity, bx:W/2, last:performance.now(),
+     over:false, paused:false, checked:false};
+  $('check').style.display='none';
+  const m=L.motion;
+  if(m==='fall'){ basket.style.display='block'; basket.textContent=L.catcher; basket.style.left=G.bx+'px'; }
+  if(L.ground){ village.style.display='block'; village.textContent=L.ground; }
+  if(L.walkers){ const w=$('walkers'); w.style.display='block'; w.innerHTML=L.walkers; }
+  if(m==='sort') setupSort();
+  if(m==='hold') setupHold();
+  if(m==='lanes') setupLanes();
+  if(m==='doors') setupDoors();
+  if(m==='tithe') setupTithe();
+  const hint=$('hint'); hint.textContent=L.hint; hint.style.opacity=1; setTimeout(()=>hint.style.opacity=0,4500);
+  hud(); raf=requestAnimationFrame(loop);
+}
+function stop(){ cancelAnimationFrame(raf); if(G) G.over=true; }
+function hud(){
+  $('score').textContent=`${G.score}/${G.goal}`;
+  document.querySelector('#prog i').style.width=Math.min(100,G.score/G.goal*100)+'%';
+  document.querySelector('#prog b').textContent=G.checked?'✅':'❓';
+  $('extra').textContent=G.big?'⏱'+Math.ceil(G.timeLeft)+' '+'💛'.repeat(Math.max(0,G.maxMiss-G.miss)):'🐣';
+}
+let toastT=0;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1300); }
+function redflash(){ const f=$('flashred'); f.classList.add('on'); setTimeout(()=>f.classList.remove('on'),60); }
+
+function spawn(){
+  const {L,W,H,big,speed}=G, isBad=L.bad&&(big||L.badAlways)&&Math.random()<0.3;
+  const el=document.createElement('div'); el.className='it'; el.textContent=isBad?pick(L.bad):pick(L.alt);
+  const it={el,bad:isBad,life:Infinity,x:0,y:0,vx:0,vy:0};
+  switch(L.motion){
+    case 'rise': it.x=rand(40,W-40); it.y=H+30; it.vy=-rand(60,100)*speed; it.vx=rand(-15,15); break;
+    case 'fall': it.x=rand(40,W-40); it.y=60; it.vy=rand(95,145)*speed; break;
+    case 'storm': it.x=rand(50,W-50); it.y=70; it.vy=rand(38,58)*speed; it.vx=rand(-10,10); break;
+    case 'wander': it.x=rand(50,W-50); it.y=rand(120,H-60); it.vx=rand(-70,70)*speed; it.vy=rand(-45,45)*speed; it.life=big?3.2:5; break;
+    case 'pop': it.x=rand(50,W-50); it.y=rand(130,H-(L.ground?150:60)); it.life=big?1.9:3.2; break;
+  }
+  place(it); el.addEventListener('pointerdown',e=>{e.stopPropagation();tapItem(it);});
+  area.appendChild(el); G.items.push(it);
+}
+const place=it=>{it.el.style.left=it.x+'px';it.el.style.top=it.y+'px';};
+const kill=it=>{it.dead=true;it.el.remove();};
+function fx(x,y,e,t){
+  if(e){const b=document.createElement('div');b.className='boom';b.textContent=e;b.style.left=x+'px';b.style.top=y+'px';area.appendChild(b);setTimeout(()=>b.remove(),700);}
+  if(t){const p=document.createElement('div');p.className='plus';p.textContent=t;p.style.left=x+'px';p.style.top=(y-30)+'px';area.appendChild(p);setTimeout(()=>p.remove(),700);}
+}
+/* score +1 at (x,y); returns true if game paused/ended */
+function gain(x,y,e){ G.score++; fx(x,y,e,'+1'); hud();
+  if(!G.checked && G.score>=Math.ceil(G.goal/2)){ checkpoint(); return true; }
+  if(G.score>=G.goal){ finish(true); return true; } return false; }
+function good(it,e){ kill(it); return gain(it.x,it.y,e||it.el.textContent); }
+function miss(x,y,msg){ fx(x,y,'💥'); redflash(); flash(game); if(msg) toast(msg);
+  if(G.big){G.miss++;G.score=Math.max(0,G.score-1);} hud(); if(G.miss>=G.maxMiss){ finish(false); return true;} return false; }
+function bad(it,msg){ kill(it); return miss(it.x,it.y,msg||'Oops! Not that one!'); }
+function tapItem(it){ if(G.over||G.paused||it.dead||G.L.motion==='fall') return;
+  if(it.bad) return bad(it, badMsg());
+  const m=G.L.motion; good(it, (G.L.turnMap&&G.L.turnMap[it.el.textContent]) || G.L.turn || (m==='wander'?'💛':null)); }
+function badMsg(){ const m=G.L.motion;
+  return m==='pop'&&G.L.bad==='💬'?'💬 That’s flattery! Alma stopped using his words that way.': m==='wander'?'Not the 🛒! Shopping can wait for another day.': m==='doors'?'📣 That’s sounding a trumpet to be seen!':'Oops! Avoid that one!'; }
+
+function checkpoint(){
+  G.paused=true; G.items.forEach(kill); G.items=[]; if(G.card){G.card.el.remove();G.card=null;}
+  const c=$('check'); c.style.display='flex'; $('chkTitle').textContent=mode==='little'?'🕊️ Quick question!':'🐝 Bea asks…';
+  const box=c.querySelector('.panel'); box.querySelectorAll('.qwrap').forEach(x=>x.remove());
+  const qb=document.createElement('div'); qb.className='qwrap'; box.appendChild(qb);
+  askQ(qb,(!G.big&&mode==='little'&&G.L.midL)?G.L.midL:G.L.mid,()=>{ c.style.display='none'; G.checked=true; G.paused=false; G.last=performance.now();
+    fx(G.W/2,G.H/2,'✅','Keep going!'); if(G.L.motion==='hold') holdStone(); hud(); raf=requestAnimationFrame(loop); });
+}
+
+/* ---- sort ---- */
+function setupSort(){
+  const bins=$('bins'); bins.style.display='flex'; bins.innerHTML='';
+  G.queue=[]; G.card=null; G.floor=G.H-150;
+  const fl=$('floorline'); fl.style.display='block'; fl.style.top=G.floor+'px';
+  G.L.bins.forEach((b,k)=>{ const btn=document.createElement('button'); btn.innerHTML=`<span class="e">${b.e}</span>${b.t}`;
+    btn.addEventListener('pointerdown',e=>{e.stopPropagation(); sortTap(k,btn);}); bins.appendChild(btn); });
+}
+function nextCard(){
+  if(!G.queue.length) G.queue=shuffle(G.L.cards);
+  const c=G.queue.pop(), el=document.createElement('div'); el.className='card';
+  el.innerHTML=`<span class="e">${c.e}</span>${c.t}`; area.appendChild(el);
+  G.card={el,c,y:160,vy:(G.big?30:18)}; el.style.top='160px';
+}
+function sortTap(k,btn){
+  if(!G||G.over||G.paused||!G.card) return;
+  const card=G.card, right=card.c.a===k, cx=G.W/2, cy=card.y+40;
+  if(right){ btn.classList.add('yes'); setTimeout(()=>btn.classList.remove('yes'),300);
+    card.el.remove(); G.card=null; gain(cx,cy,G.L.bins[k].e); }
+  else{ btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no');
+    card.el.classList.remove('no'); void card.el.offsetWidth; card.el.classList.add('no');
+    const ans=G.L.bins[card.c.a]; card.el.remove(); G.card=null;
+    miss(cx,cy,`Not quite! That one is ${ans.e} ${ans.t}.`); }
+}
+function sortStep(dt){
+  if(!G.card){ nextCard(); return; }
+  const c=G.card; c.y+=c.vy*dt; c.el.style.top=c.y+'px';
+  if(c.y+c.el.offsetHeight>G.floor){
+    const ans=G.L.bins[c.c.a]; c.el.remove(); G.card=null;
+    if(G.big) miss(G.W/2,G.floor,`Too slow! That one was ${ans.e} ${ans.t}.`);
+    else toast(`That one was ${ans.e} ${ans.t}. Try the next!`);
+  }
+}
+
+/* ---- hold (Moses on the hill) ---- */
+function setupHold(){
+  $('hold').style.display='block'; $('stone').style.display='none';
+  G.armL=1; G.armR=1; G.tick=0; G.lose=0; G.droop=G.big?0.34:0.2; G.stone=false;
+  const lift=(side,btn)=>{ if(G.over||G.paused) return; G[side]=Math.min(1,G[side]+0.3);
+    const r=btn.getBoundingClientRect(); fx(r.left+r.width/2,r.top,'💪'); };
+  $('hA').onpointerdown=e=>{e.stopPropagation();lift('armL',e.currentTarget);};
+  $('hH').onpointerdown=e=>{e.stopPropagation();lift('armR',e.currentTarget);};
+  drawHold();
+}
+function holdStone(){ G.stone=true; G.droop*=0.7; $('stone').style.display='block'; toast('Aaron and Hur put a stone under Moses! 🪨'); }
+function drawHold(){
+  const a=x=>180-150*x; /* 1 = straight up (180deg), 0 = hanging (30deg) */
+  document.querySelector('#moses .arm.l').style.transform=`rotate(${a(G.armL)}deg)`;
+  document.querySelector('#moses .arm.r').style.transform=`rotate(${-a(G.armR)}deg)`;
+  const f=G.score/G.goal, up=G.armL>0.5&&G.armR>0.5;
+  $('battle').querySelector('i').style.width=(f*100)+'%'; $('battle').querySelector('b').style.left=Math.max(4,Math.min(96,f*100))+'%';
+  $('sun').style.top=(70+f*(G.H*0.42))+'px';
+  game.style.background=`linear-gradient(hsl(${205-f*170},${70+f*20}%,${78-f*12}%),hsl(${45-f*20},85%,88%) 70%)`;
+  const s=$('holdStatus'); s.textContent=up?'🛡️ Israel prevails!':'⚠️ Amalek prevails! Lift his arms!'; s.style.background=up?'rgba(220,255,230,.95)':'rgba(255,225,215,.95)';
+}
+function holdStep(dt){
+  G.armL=Math.max(0,G.armL-G.droop*dt*rand(.8,1.2)); G.armR=Math.max(0,G.armR-G.droop*dt*rand(.8,1.2));
+  const up=G.armL>0.5&&G.armR>0.5;
+  if(up){ G.tick+=dt; G.lose=0; if(G.tick>=0.55){ G.tick=0; if(gain(G.W/2,G.H-140,'🛡️')) return; } }
+  else{ G.tick=0; G.lose+=dt; if(G.big&&G.lose>=1.4){ G.lose=0; G.score=Math.max(0,G.score-1); redflash(); hud(); } }
+  drawHold();
+}
+
+/* ---- lanes (runner) ---- */
+function setupLanes(){
+  const ln=$('lanes'); ln.style.display='block';
+  ln.innerHTML=`<div class="ln" style="left:35%"></div><div class="ln" style="left:65%"></div><div id="goalpic"></div><div id="runner">${G.L.runner}</div>`;
+  G.lane=1; G.scroll=0;
+  $('goalpic').innerHTML=G.L.scene==='hill'
+    ? `<svg width="120" height="80" viewBox="0 0 100 74"><rect x="8" y="40" width="84" height="34" fill="#fff" stroke="#cfc6b4"/><rect x="38" y="14" width="24" height="30" fill="#fff" stroke="#cfc6b4"/><polygon points="50,0 44,16 56,16" fill="#f2c94c"/><rect x="44" y="54" width="12" height="20" rx="6" fill="#d8c79c"/></svg>`
+    : `<div style="font-size:54px">🏁</div>`;
+  posRunner(); G.spawnEvery=G.big?0.55:0.8;
+}
+const laneX=k=>G.W*(k===0?0.18:k===1?0.5:0.82);
+function posRunner(){ const r=$('runner'); if(!r) return; r.style.left=laneX(G.lane)+'px'; r.style.top=(G.H-100)+'px'; }
+function laneMove(d){ if(!G||G.over||G.paused||G.L.motion!=='lanes') return; G.lane=Math.max(0,Math.min(2,G.lane+d)); posRunner(); }
+function lanesStep(dt){
+  const f=G.score/G.goal; G.scroll+=dt*(G.big?260:180);
+  $('lanes').style.backgroundPosition=`0 ${G.scroll}px`;
+  $('goalpic').style.transform=`translateX(-50%) scale(${0.9+f*1.0})`;
+  G.spawnT+=dt; if(G.spawnT>=G.spawnEvery){ G.spawnT=0;
+    const isBad=Math.random()<0.33, el=document.createElement('div'); el.className='it'; el.textContent=isBad?pick(G.L.bad):pick(G.L.alt);
+    const lane=Math.floor(Math.random()*3), it={el,bad:isBad,lane,x:laneX(lane),y:-30,vx:0,vy:(G.big?300:200)};
+    area.appendChild(el); place(it); G.items.push(it); }
+  const py=G.H-100;
+  for(const it of G.items){ if(it.dead) continue; it.y+=it.vy*dt; it.x=laneX(it.lane);
+    if(it.lane===G.lane&&Math.abs(it.y-py)<38){
+      if(it.bad){ if(bad(it, G.L.scene==='hill'?'Splat! Dodge the mud 🟫!':'Not for the body! Dodge it!')) return; }
+      else if(good(it)) return; continue; }
+    if(it.y>G.H+40){ kill(it); continue; } place(it); }
+  G.items=G.items.filter(i=>!i.dead);
+}
+
+/* ---- doors (secret good deeds) ---- */
+function setupDoors(){
+  const d=$('doors'); d.style.display='grid'; d.innerHTML=''; G.doors=[];
+  for(let k=0;k<9;k++){ const el=document.createElement('div'); el.className='door'; d.appendChild(el);
+    const o={el,open:0,what:null,bad:false}; G.doors.push(o);
+    el.addEventListener('pointerdown',e=>{e.stopPropagation(); doorTap(o);}); }
+  G.spawnEvery=G.big?0.6:0.9;
+}
+function doorTap(o){ if(G.over||G.paused||!o.open) return;
+  const r=o.el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+  const wasBad=o.bad; closeDoor(o);
+  if(wasBad){ o.el.classList.remove('no'); void o.el.offsetWidth; o.el.classList.add('no'); miss(x,y,'📣 That’s sounding a trumpet to be seen!'); }
+  else gain(x,y,'✨'); }
+function closeDoor(o){ o.open=0; o.el.classList.remove('open'); o.el.textContent=''; }
+function doorsStep(dt){
+  G.spawnT+=dt;
+  if(G.spawnT>=G.spawnEvery){ G.spawnT=0; const closed=G.doors.filter(o=>!o.open);
+    if(closed.length){ const o=pick(closed); o.bad=Math.random()<0.3; o.open=G.big?1.15:1.7;
+      o.el.textContent=o.bad?G.L.bad:pick(G.L.alt); o.el.classList.add('open'); } }
+  G.doors.forEach(o=>{ if(o.open){ o.open-=dt; if(o.open<=0) closeDoor(o); } });
+}
+
+/* ---- tithe (windows of heaven) ---- */
+function setupTithe(){
+  $('windows').style.display='flex'; $('windows').classList.remove('open'); $('jar').style.display='block'; $('store').style.display='block';
+  G.earned=0; G.jar=0; G.spawnEvery=G.big?0.34:0.45; $('jar').querySelector('b').textContent='0';
+}
+function titheStep(dt){
+  G.spawnT+=dt;
+  if(G.spawnT>=G.spawnEvery){ G.spawnT=0; G.earned++;
+    const isT=G.earned%10===0, el=document.createElement('div'); el.className='it coin'+(isT?' tithe':''); el.textContent='🪙';
+    const it={el,tithe:isT,x:rand(60,G.W-90),y:120,vx:0,vy:(G.big?120:85)*(isT?0.8:1)};
+    place(it); el.addEventListener('pointerdown',e=>{e.stopPropagation(); coinTap(it);}); area.appendChild(el); G.items.push(it); }
+  for(const it of G.items){ if(it.dead) continue; it.y+=it.vy*dt;
+    if(it.y>G.H-70){
+      if(it.tithe){ if(G.big){ kill(it); if(miss(it.x,G.H-80,'The tithe coin fell in your jar! Pay the 10th coin.')) return; continue; }
+        it.y=130; toast('Catch the glowing tithe coin! ✨'); }
+      else { kill(it); G.jar++; $('jar').querySelector('b').textContent=G.jar; continue; } }
+    place(it); }
+  G.items=G.items.filter(i=>!i.dead);
+}
+function coinTap(it){ if(G.over||G.paused||it.dead) return;
+  if(!it.tithe){ return bad(it,'That coin is yours to keep! Pay only the glowing 10th coin.'); }
+  const sr=$('store').getBoundingClientRect(); fx(sr.left+30,sr.top,'🪙');
+  $('windows').classList.add('open'); setTimeout(()=>$('windows').classList.remove('open'),1600);
+  ['✨','🌾','💛','🍎','✨','🌈'].forEach((e,k)=>setTimeout(()=>{ if(!G) return; const r=document.createElement('div'); r.className='rain'; r.textContent=e;
+    r.style.left=(G.W/2+rand(-120,120))+'px'; r.style.top='110px'; area.appendChild(r); setTimeout(()=>r.remove(),1700); },k*120));
+  good(it,'🌟');
+}
+
+function loop(now){
+  if(!G||G.over||G.paused) return;
+  const dt=Math.min(.05,(now-G.last)/1000); G.last=now;
+  if(G.big){ G.timeLeft-=dt; if(G.timeLeft<=0){ hud(); return finish(false);} }
+  const {W,H,L}=G, m=L.motion;
+  if(m==='sort') sortStep(dt);
+  else if(m==='hold') holdStep(dt);
+  else if(m==='lanes') lanesStep(dt);
+  else if(m==='doors') doorsStep(dt);
+  else if(m==='tithe') titheStep(dt);
+  else {
+    G.spawnT+=dt; if(G.spawnT>=G.spawnEvery){ G.spawnT=0; spawn(); }
+    for(const it of G.items){
+      if(it.dead) continue;
+      it.x+=it.vx*dt; it.y+=it.vy*dt;
+      if(m==='wander'){ if(it.x<40||it.x>W-40) it.vx*=-1; if(it.y<110||it.y>H-50) it.vy*=-1; }
+      if(it.life!==Infinity){ it.life-=dt; it.el.style.opacity=Math.min(1,it.life); if(it.life<=0){kill(it);continue;} }
+      if(m==='fall'&&it.y>H-95&&it.y<H-20&&Math.abs(it.x-G.bx)<60){ if(it.bad){ if(bad(it,'A wind of doctrine! Stay steady ⛵')) return; } else if(good(it)) return; continue; }
+      if(m==='storm'&&it.y>H-110){ kill(it); fx(it.x,H-110,'🌑'); village.classList.remove('hit'); void village.offsetWidth; village.classList.add('hit'); redflash();
+        if(G.big){G.miss++;hud(); if(G.miss>=G.maxMiss) return finish(false);} continue; }
+      if(it.y<-60||it.y>H+60||it.x<-60||it.x>W+60){kill(it);continue;}
+      place(it);
+    }
+    G.items=G.items.filter(i=>!i.dead);
+  }
+  if(G.over||G.paused) return;
+  hud(); raf=requestAnimationFrame(loop);
+}
+function onPointer(e){ if(!G||G.paused||G.over) return;
+  if(G.L.motion==='fall'){ G.bx=Math.max(40,Math.min(G.W-40,e.clientX)); basket.style.left=G.bx+'px'; } }
+game.addEventListener('pointermove',onPointer);
+game.addEventListener('pointerdown',e=>{ onPointer(e); if(G&&G.L.motion==='lanes') laneMove(e.clientX<G.W/2?-1:1); });
+window.addEventListener('keydown',e=>{ if(!G||!$('game').classList.contains('on')) return;
+  if(e.key==='ArrowLeft') laneMove(-1); if(e.key==='ArrowRight') laneMove(1); });
+window.addEventListener('resize',()=>{ if(G){G.W=game.clientWidth;G.H=game.clientHeight; if(G.L.motion==='lanes') posRunner();} });
+
+function finish(won){
+  if(G.over) return; stop(); const L=G.L;
+  if(won&&L.motion==='storm') $('pillar').style.display='block';
+  $('wIcon').textContent=won?L.icon:(mode==='little'?'🕊️':'🐝');
+  $('wTitle').textContent=won?'You did it!':'So close! Try again!';
+  let stars=0;
+  if(won){ stars=!G.big?3:(G.miss===0?3:G.miss===1?2:1); dp(cur)[mode]=true; save(); }
+  $('wStars').textContent=won?'⭐'.repeat(stars)+'☆'.repeat(3-stars):'💪';
+  $('wMsg').textContent=won?L.win:(mode==='little'?'You can do it! Keep trying.':'Bea believes in you! Keep trying.')+' Tap “Play again.”';
+  $('wLesson').textContent=`${L.lesson} (${L.keyRef})`;
+  $('wHome').textContent=L.home;
+  setTimeout(()=>show('win'),won&&L.motion==='storm'?900:300);
+}
+renderHome();
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){}); } catch (e) {} }
+</script>
+</body>
+</html>
