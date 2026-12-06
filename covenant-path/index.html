@@ -809,7 +809,7 @@ const LEVELS = [
 /* Covenant path order (parent decision Dec 5): shared questions for everyone first, then the temple stretch */
 const ORDER=['1','2','3','4','6','8','9','10','A','B','C','5','7','11','12','13'];
 const SHARED=new Set(['1','2','3','4','6','8','9','10']);
-LEVELS.forEach(L=>{ L.id=L.step||L.dn.replace('Question ',''); L.shared=SHARED.has(L.id); if(L.prep) L.dn='Temple stretch · '+L.step; });
+LEVELS.forEach(L=>{ L.id=L.step||L.dn.replace('Question ',''); L.shared=SHARED.has(L.id); L.dn=L.shared?'Baptism stretch':'Temple stretch'; }); /* no question numbers shown to kids (parent decision) */
 LEVELS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const VIS=()=>LEVELS.map((L,i)=>i).filter(i=>mode==='big'||LEVELS[i].shared);
 
@@ -844,7 +844,7 @@ function renderHome(){
   const head=txt=>{ const h=document.createElement('div'); h.className='sect'; h.textContent=txt; d.appendChild(h); };
   v.forEach((i,k)=>{
     const L=LEVELS[i];
-    if(k===0) head(little?'🕊️ Getting ready for baptism':'🕊️ For everyone: what you learned getting ready for baptism');
+    if(k===0) head(little?'🕊️ Baptism stretch':'🕊️ Baptism stretch: for everyone (a review for big kids)');
     if(!little && !L.shared && LEVELS[v[k-1]].shared) head('🏛️ Temple stretch: for kids getting ready for the temple');
     const p=pv(i)||{}, ok=unlocked(i), b=document.createElement('div');
     b.className='day'+(i===next?' next':'')+(ok?'':' locked')+(p.verse?' done':'');
@@ -860,7 +860,7 @@ function renderHome(){
     }
     d.appendChild(b);
   });
-  document.getElementById('steps').innerHTML=v.map(i=>`<i class="${isDone(i)?'d':''}">${LEVELS[i].id}</i>`).join('');
+  document.getElementById('steps').innerHTML=v.map(i=>`<i class="${isDone(i)?'d':''}">${isDone(i)?'✓':''}</i>`).join('');
   const path=document.getElementById('pathline'), bea=document.getElementById('beaOnPath');
   const half=LEVELS.filter(L=>L.shared).length/LEVELS.length;
   try{ const len=path.getTotalLength();
@@ -873,8 +873,8 @@ function renderHome(){
     : '🏛️ You’ve reached the temple at the end of the path! You’ve studied every temple recommend question. Talk with a parent about which ones you feel ready for, and which you want to keep working on.';
   document.getElementById('doneAll').style.display=doneN===v.length?'block':'none';
   document.getElementById('journal').innerHTML=v.map(i=>{ const L=LEVELS[i]; return isDone(i)
-    ? `<div class="jl">${L.icon} <b>${L.dn}:</b> ${L.lesson} <span style="opacity:.6">(${L.keyRef})</span></div>`
-    : `<div class="jl no">🔒 ${L.dn}: finish the reading to collect this lesson</div>`; }).join('');
+    ? `<div class="jl">${L.icon} <b>${L.title}:</b> ${L.lesson} <span style="opacity:.6">(${L.keyRef})</span></div>`
+      : `<div class="jl no">🔒 ${L.title}: finish the reading to collect this lesson</div>`; }).join('');
 }
 function flash(el){ el.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300}); }
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;save();renderHome();});
@@ -887,8 +887,8 @@ document.getElementById('reset').onclick=()=>confirmBox('Erase all progress and 
 /* ---------- level page ---------- */
 let cur=0;
 function openDay(i){ cur=i; const L=LEVELS[i];
-  document.getElementById('dTitle').textContent=`${L.icon} ${L.dn}: ${L.title}`;
-  const qlist = L.listAll ? '<ol style="margin:6px 0 0;padding-left:22px">'+LEVELS.filter(x=>!x.prep).map(x=>`<li style="margin:3px 0">${x.icon} ${x.iq}</li>`).join('')+'</ol>' : L.iq;
+  document.getElementById('dTitle').textContent=`${L.icon} ${L.title}`;
+  const qlist = L.listAll ? '<ul style="margin:6px 0 0;padding-left:22px;list-style:none">'+LEVELS.filter(x=>!x.prep).map(x=>`<li style="margin:3px 0">${x.icon} ${x.iq}</li>`).join('')+'</ul>' : L.iq;
   const head = L.iqh || (mode==='little'?'🕊️ Getting ready for baptism, think about this':'🏛️ In the interview, in simple words');
   document.getElementById('dIQ').innerHTML=`<b class="h">${head}</b>${qlist}
     <br><a class="gl" href="${L.url}" target="_blank" rel="noopener">${L.prep?'Read the Church’s page ↗':'Read the Church’s page on this question ↗'}</a>`;
