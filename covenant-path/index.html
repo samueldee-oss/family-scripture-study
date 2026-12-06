@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>The Covenant Path — Temple Recommend Prep</title>
+<meta name="theme-color" content="#f6f1fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Covenant Path">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
   :root{--ink:#3b2f4a;--card:#fff;--accent:#ff8a65;--accent2:#7c9cff;--gold:#ffc94d;--ok:#4caf7a;--r:22px;--sh:#e8dcf0}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1262,6 +1270,7 @@ function finish(won){
   setTimeout(()=>show('win'),won&&L.motion==='storm'?900:300);
 }
 renderHome();
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){}); } catch (e) {} }
 </script>
 </body>
 </html>

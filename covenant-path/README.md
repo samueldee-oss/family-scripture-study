@@ -12,6 +12,13 @@ app** (not in the hub's `WEEKS`, not in `sw.js`). Share it by its own link: this
 Every reading, why it was chosen, and every parent decision is in [`TRACKER.md`](TRACKER.md).
 Read it before changing anything: added readings need the parent's approval.
 
+## Home Screen app
+This folder is its own Home Screen app, separate from Scripture Trail: `manifest.webmanifest` (name
+"Covenant Path"), `icons/` (temple at the top of the path, dove at the start, Bea the bee), and `sw.js`
+(offline support for this folder only). To install on an iPhone or iPad: open this folder's link in
+**Safari**, tap **Share → Add to Home Screen**. Redraw the icon in `tools/icon.svg`, then run
+`node tools/make-icons.js` from this folder. Bump `VERSION` in `sw.js` when the page changes.
+
 ## Rebuilding
 Edit `tools/template.html`, then from this folder run:
 
