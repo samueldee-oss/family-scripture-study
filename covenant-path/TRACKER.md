@@ -77,6 +77,11 @@ D&C 89:7, 89:9.
   the "Covenant Path Journal."
 - Q12 stays temple-only (parent decision Dec 5). Baptism preparation for these children focuses on the
   covenant; the sacrament prayers (D&C 20:77, 79) are a good reference. They will learn repentance with time.
+- **Sacrament prayers are the reference for our promises (parent decision Dec 5).** Anywhere the baptism
+  preparation mentions what we promise, use the sacrament prayer's words (D&C 20:77): take upon us the name
+  of Jesus Christ, always remember Him, keep His commandments; God's promise: always have His Spirit to be
+  with us. Applied to: the Little Kids intro, the Little Kids "reached baptism" message, and Q8's set-up
+  (the sacrament renews these promises). No separate "Covenant I Make" level.
 
 ## 3. Current levels (built and approved)
 
