@@ -245,3 +245,6 @@ Notes:
 - Playwright run plays all 16 levels in both modes (reading → wrong-chip rejection → verse → game →
   checkpoint → win) with no page errors.
 - Progress is saved in the browser under `covenant-path-v3`, keyed by level id (one device only).
+- **Home Screen app (Dec 5):** its own `manifest.webmanifest` ("Covenant Path"), icons in `icons/`
+  (temple at the top of the path, dove at the start, Bea), and `sw.js` scoped to the folder — separate from
+  Scripture Trail. Live link after the PR is merged: the repo's site address + `/covenant-path/`.
