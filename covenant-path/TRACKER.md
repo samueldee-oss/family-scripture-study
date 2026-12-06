@@ -114,6 +114,20 @@ New indigo verses: Acts 8:15, 8:17; Moroni 10:5; Moroni 6:6. Path is now 11 card
 "🐝 From baptism to the temple. Bea is your guide: bees work together like the Church and serve busily, like
 temple workers."
 
+## 2d. Priesthood level reframed: service *and* authority (parent decisions Dec 6)
+
+Retitled "Priesthood: Leading the Lord's Way." Parent: priesthood authority is service-oriented, but rank and
+legitimacy must not be removed — it's key to women's role, through organizations. Leadership and service can be
+in tension, and both are true; the key ingredients are **service** and **leading by persuasion and revelation**.
+- Set-up now opens with the Handbook framing ("Priesthood power is God's power, which He uses to bless His
+  children," GH 3.6; keys = "the authority to direct the use of the priesthood on behalf of God's children,"
+  GH 3.4.1), keeps keys / offices / set-apart callings, and adds "never by force."
+- New reading: **D&C 121:36, 39, 41–42** (v.39 "unrighteous dominion" included per parent). New key verse:
+  **D&C 121:41**. Halfway question now asks about v.39.
+- Game: sort each leader's action (each names a real calling: bishop, deacons quorum president, age-group
+  president) into 🤝 Serving / 💬 Persuading with love / 🙏 Seeking revelation.
+- Gemini's leader quotes (McKay, Joseph F. Smith, Uchtdorf) not used: not verified against original sources.
+
 ## 3. Current levels (built and approved)
 
 Each level = interview question in simple words + link → **Read together** → **Lesson** (talk questions,
