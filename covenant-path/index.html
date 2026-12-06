@@ -306,6 +306,29 @@
 <script>
 /* Scripture text is inserted by build script from public-domain source files. TEXT['Book ch:v'] */
 const TEXT = {
+"D&C 20:77": "O God, the Eternal Father, we ask thee in the name of thy Son, Jesus Christ, to bless and sanctify this bread to the souls of all those who partake of it, that they may eat in remembrance of the body of thy Son, and witness unto thee, O God, the Eternal Father, that they are willing to take upon them the name of thy Son, and always remember him and keep his commandments which he has given them; that they may always have his Spirit to be with them. Amen.",
+"Matthew 3:13": "Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.",
+"Matthew 3:14": "But John forbad him, saying, I have need to be baptized of thee, and comest thou to me?",
+"Matthew 3:15": "And Jesus answering said unto him, Suffer it to be so now: for thus it becometh us to fulfil all righteousness. Then he suffered him.",
+"2 Nephi 31:7": "Know ye not that he was holy? But notwithstanding he being holy, he showeth unto the children of men that, according to the flesh he humbleth himself before the Father, and witnesseth unto the Father that he would be obedient unto him in keeping his commandments.",
+"2 Nephi 31:9": "And again, it showeth unto the children of men the straitness of the path, and the narrowness of the gate, by which they should enter, he having set the example before them.",
+"2 Nephi 31:10": "And he said unto the children of men: Follow thou me. Wherefore, my beloved brethren, can we follow Jesus save we shall be willing to keep the commandments of the Father?",
+"Mosiah 18:8": "And it came to pass that he said unto them: Behold, here are the waters of Mormon (for thus were they called) and now, as ye are desirous to come into the fold of God, and to be called his people, and are willing to bear one another's burdens, that they may be light;",
+"Mosiah 18:9": "Yea, and are willing to mourn with those that mourn; yea, and comfort those that stand in need of comfort, and to stand as witnesses of God at all times and in all things, and in all places that ye may be in, even until death, that ye may be redeemed of God, and be numbered with those of the first resurrection, that ye may have eternal life—",
+"Mosiah 18:10": "Now I say unto you, if this be the desire of your hearts, what have you against being baptized in the name of the Lord, as a witness before him that ye have entered into a covenant with him, that ye will serve him and keep his commandments, that he may pour out his Spirit more abundantly upon you?",
+"John 3:3": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+"John 3:4": "Nicodemus saith unto him, How can a man be born when he is old? can he enter the second time into his mother’s womb, and be born?",
+"John 3:5": "Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God.",
+"Acts 8:14": "Now when the apostles which were at Jerusalem heard that Samaria had received the word of God, they sent unto them Peter and John:",
+"Acts 8:15": "Who, when they were come down, prayed for them, that they might receive the Holy Ghost:",
+"Acts 8:16": "(For as yet he was fallen upon none of them: only they were baptized in the name of the Lord Jesus.)",
+"Acts 8:17": "Then laid they their hands on them, and they received the Holy Ghost.",
+"2 Nephi 32:5": "For behold, again I say unto you that if ye will enter in by the way, and receive the Holy Ghost, it will show unto you all things what ye should do.",
+"Moroni 10:5": "And by the power of the Holy Ghost ye may know the truth of all things.",
+"Mosiah 18:17": "And they were called the church of God, or the church of Christ, from that time forward. And it came to pass that whosoever was baptized by the power and authority of God was added to his church.",
+"Mosiah 18:21": "And he commanded them that there should be no contention one with another, but that they should look forward with one eye, having one faith and one baptism, having their hearts knit together in unity and in love one towards another.",
+"Moroni 6:5": "And the church did meet together oft, to fast and to pray, and to speak one with another concerning the welfare of their souls.",
+"Moroni 6:6": "And they did meet together oft to partake of bread and wine, in remembrance of the Lord Jesus.",
 "D&C 109:8": "Organize yourselves; prepare every needful thing, and establish a house, even a house of prayer, a house of fasting, a house of faith, a house of learning, a house of glory, a house of order, a house of God;",
 "Malachi 4:5": "Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the LORD:",
 "Malachi 4:6": "And he shall turn the heart of the fathers to the children, and the heart of the children to their fathers…",
@@ -426,7 +449,7 @@ const TEXT = {
 "D&C 97:16": "Yea, and my presence shall be there, for I will come into it, and all the pure in heart that shall come into it shall see God."
 };
 
-const GLPATH = {'Matthew':'nt/matt','1 Corinthians':'nt/1-cor','Moroni':'bofm/moro','John':'nt/john','Luke':'nt/luke','Mosiah':'bofm/mosiah','Ephesians':'nt/eph','Exodus':'ot/ex','Psalms':'ot/ps',
+const GLPATH = {'Matthew':'nt/matt','Acts':'nt/acts','1 Corinthians':'nt/1-cor','Moroni':'bofm/moro','John':'nt/john','Luke':'nt/luke','Mosiah':'bofm/mosiah','Ephesians':'nt/eph','Exodus':'ot/ex','Psalms':'ot/ps',
   '1 Samuel':'ot/1-sam','Isaiah':'ot/isa','Genesis':'ot/gen','Malachi':'ot/mal','Numbers':'ot/num','2 Nephi':'bofm/2-ne','Alma':'bofm/alma',
   'D&C':'dc-testament/dc','Joseph Smith—History':'pgp/js-h','Articles of Faith':'pgp/a-of-f'};
 const SHOW = {'Psalms':'Psalm','D&C':'Doctrine and Covenants'};
@@ -445,6 +468,78 @@ function glURL(g){ const a=g.vs[0], b=g.vs[g.vs.length-1];
 
 /* first option in each question is correct (shuffled on screen) */
 const LEVELS = [
+ { dn:'', step:'bA', prep:true, icon:'🤝', title:'Following Jesus: The Covenant I Make', short:'The baptismal covenant',
+   url:'https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/20?lang=eng&id=p77#p77',
+   iqh:'🕊️ Baptism stretch', iq:'What covenant do I make when I am baptized?',
+   sum:'Baptism is a covenant, a two-way promise with Heavenly Father. It isn’t a bath, and no one is baptized because they’ve been bad. Even Jesus, who never did anything wrong, was baptized to show us the way. Every week, the sacrament prayer helps us remember the promises we make.',
+   parts:[
+    {v:'D&C 20:77', w:'sanctify = make holy · partake = eat or drink · in remembrance = to remember · witness = show and promise · willing = ready and wanting to',
+     q:'What three things do we promise when we take the sacrament?', o:['To take upon us the name of Jesus Christ, always remember Him, and keep His commandments','To eat bread, drink water, and go home','To sing, pray, and leave early','Nothing at all'], look:'Look again at D&C 20:77.'},
+    {v:'Matthew 3:13-15', w:'Galilee, Jordan = places in the Holy Land · forbad = tried to stop · suffer it = allow it · becometh us = is right for us · fulfil all righteousness = do everything God asks',
+     q:'Why did Jesus say He should be baptized?', o:['To fulfil all righteousness','Because He had done something wrong','Because John made Him','To swim in the river'], look:'Look again at Matthew 3:15.'},
+    {v:'2 Nephi 31:7;2 Nephi 31:9-10', w:'notwithstanding = even though · humbleth = makes Himself humble · obedient = willing to obey · straitness = narrowness · set the example = showed the way',
+     q:'What did Jesus say to the children of men?', o:['Follow thou me','Go your own way','Wait until later','Stay home'], look:'Look again at 2 Nephi 31:10.'},
+    {v:'Mosiah 18:8-10', w:'fold = a safe place for sheep; God’s people · burdens = heavy or hard things · mourn = feel sad with someone · witnesses = people who tell what they know is true · redeemed = brought back to God · desirous = wanting',
+     q:'What are people who want to be baptized willing to do for each other?', o:['Bear one another’s burdens, mourn with those that mourn, and comfort those who need comfort','Keep everything for themselves','Only help their best friends','Nothing'], look:'Look again at Mosiah 18:8–9.'}],
+   lesson:'When I am baptized, I follow Jesus’ example and make a covenant with Heavenly Father: to take upon me the name of Jesus Christ, always remember Him, and keep His commandments. He promises that I may always have His Spirit to be with me.', keyRef:'Doctrine and Covenants 20:77', kv:'D&C 20:77',
+   key:['O God, the Eternal Father,','we ask thee in the name of thy Son, Jesus Christ,','to bless and sanctify this bread','to the souls of all those who partake of it,','that they may eat in remembrance','of the body of thy Son,','and witness unto thee,','O God, the Eternal Father,','that they are willing to take upon them','the name of thy Son,','and always remember him','and keep his commandments which he has given them;','that they may always have his Spirit','to be with them. Amen.'],
+   midL:{q:'In the sacrament prayer, what do we promise to always do?', o:['Remember Jesus','Win every game','Be first in line','Stay up late'], look:'Think about the key verse.'},
+   askL:'What can you do this week to always remember Jesus?',
+   askB:'Which part of the sacrament prayer do you think about most during the sacrament? Can you say the whole prayer from memory?',
+   mid:{q:'What did Jesus say we should do, in 2 Nephi 31:10?', o:['Follow thou me','Go your own way','Wait until later','Stay home'], look:'Think about 2 Nephi 31:10.'},
+   motion:'sort', goal:9, bg:'linear-gradient(#d8efff,#f3ecff)',
+   bins:[{e:'🙋',t:'I promise'},{e:'🤝',t:'I show I remember Jesus’ example'},{e:'🕊️',t:'Heavenly Father promises'}],
+   cards:[{e:'📛',t:'Take upon me the name of Jesus Christ',a:0},{e:'💭',t:'Always remember Him',a:0},{e:'📜',t:'Keep His commandments',a:0},{e:'🙏',t:'Serve Him',a:0},
+     {e:'🎒',t:'Help carry a friend’s heavy load',a:1},{e:'🫂',t:'Sit with someone who is sad',a:1},{e:'🤗',t:'Comfort someone who needs comfort',a:1},{e:'📣',t:'Tell others what I know is true about God',a:1},
+     {e:'🕊️',t:'His Spirit to be with me always',a:2},{e:'🌧️',t:'Pour out His Spirit more abundantly upon me',a:2}],
+   hint:'Read each card. Is it 🙋 my promise, 🤝 how I show I remember Jesus’ example, or 🕊️ Heavenly Father’s promise?',
+   win:'You know the covenant! Jesus said, “Follow thou me.” 🤝',
+   home:'At church this Sunday, listen closely to the sacrament prayer. Can you say it in your heart along with the priest?'},
+
+ { dn:'', step:'bB', prep:true, icon:'🧭', title:'Born of the Spirit: The Gift of the Holy Ghost', short:'The gift of the Holy Ghost',
+   url:'https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/32?lang=eng&id=p5#p5',
+   iqh:'🕊️ Baptism stretch', iq:'What is the gift of the Holy Ghost?',
+   sum:'After baptism comes confirmation. Someone with the priesthood lays hands on your head and says, “Receive the Holy Ghost.” Jesus said we must be born of water and of the Spirit: a new kind of life, with the Holy Ghost to guide us.',
+   parts:[
+    {v:'John 3:3-5', w:'verily = truly · born again = starting a new life · kingdom of God = where God lives and rules · womb = where a baby grows before it is born',
+     q:'Jesus said we must be born of water and of what?', o:['The Spirit','Fire','Gold','Bread'], look:'Look again at John 3:5.'},
+    {v:'Acts 8:14-17', w:'apostles = Jesus’ chosen leaders · Samaria = a land near Jerusalem · laid they their hands on them = they put their hands on their heads, as in confirmation',
+     q:'How did the people receive the Holy Ghost?', o:['Peter and John laid their hands on them','They went swimming','They ate bread','They climbed a mountain'], look:'Look again at Acts 8:17.'},
+    {v:'2 Nephi 32:5;Moroni 10:5', w:'enter in by the way = be baptized and follow Jesus · power = strength from God',
+     q:'What will the Holy Ghost show us?', o:['All things what we should do','Where treasure is hidden','How to fly','Nothing'], look:'Look again at 2 Nephi 32:5.'}],
+   lesson:'After I am baptized, I am confirmed and receive the gift of the Holy Ghost. He helps me know what is true and shows me what I should do.', keyRef:'2 Nephi 32:5', kv:'2 Nephi 32:5',
+   key:['if ye will enter in by the way,','and receive the Holy Ghost,','it will show unto you','all things','what ye should do.'],
+   midL:{q:'What will the Holy Ghost show you?', o:['What you should do','Where your toys are','How to win games','Nothing'], look:'Think about the key verse.'},
+   askL:'How does it feel when the Holy Ghost helps you? (Warm, peaceful, happy, sure.)',
+   askB:'When have you felt the Holy Ghost help you know what to do?',
+   mid:{q:'What did Peter and John pray that the people would receive?', o:['The Holy Ghost','Gold','A new house','A crown'], look:'Think about Acts 8:15.'},
+   motion:'fall', catcher:'🧒', alt:['🕊️','💡','🤗'], bad:null, goal:14, bg:'linear-gradient(#e0f0ff,#fff7e0)',
+   hint:'Slide 🧒 to catch the Holy Ghost’s gifts: 🕊️ peace, 💡 truth, and 🤗 comfort!',
+   win:'You caught His gifts of peace, truth, and comfort. The Holy Ghost will show you what to do! 🧭',
+   home:'Tonight, pray and then be quiet for a minute. What feelings or ideas come?'},
+
+ { dn:'', step:'bC', prep:true, icon:'🐑', title:'Belonging to the Church of Jesus Christ', short:'Membership in the Church',
+   url:'https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p17-p21#p17',
+   iqh:'🕊️ Baptism stretch', iq:'What does it mean to belong to the Church of Jesus Christ?',
+   sum:'When you are baptized and confirmed, you become a member of The Church of Jesus Christ of Latter-day Saints. You join a big family of people who help each other, comfort each other, and follow Jesus together.',
+   parts:[
+    {v:'Mosiah 18:17', w:'authority = the right to act for God',
+     q:'Who was added to the Lord’s church?', o:['Whosoever was baptized by the power and authority of God','Only the oldest people','Only the richest people','No one'], look:'Look again at Mosiah 18:17.'},
+    {v:'Mosiah 18:21', w:'contention = arguing · knit together = joined closely, like yarn · unity = being one',
+     q:'How should the hearts of Church members be knit together?', o:['In unity and in love','In anger','In a race','In secret'], look:'Look again at Mosiah 18:21.'},
+    {v:'Moroni 6:5-6', w:'oft = often · fast = go without food to grow closer to God · welfare = how someone is doing · partake = eat or drink',
+     q:'Why did the church meet together to partake of bread and wine?', o:['In remembrance of the Lord Jesus','For a party','To trade','To rest'], look:'Look again at Moroni 6:6.'}],
+   lesson:'When I am baptized and confirmed, I become a member of The Church of Jesus Christ of Latter-day Saints. We meet together, help each other, and remember Jesus together.', keyRef:'Mosiah 18:21', kv:'Mosiah 18:21',
+   key:['having their hearts','knit together','in unity','and in love','one towards another.'],
+   midL:{q:'How should our hearts be knit together?', o:['In unity and in love','In anger','In a hurry','Not at all'], look:'Think about the key verse.'},
+   askL:'Who in our ward helps you feel loved? How could you help someone else feel that way?',
+   askB:'Why is it better to follow Jesus together, as a church, than alone?',
+   mid:{q:'In Moroni 6:5, why did the church meet together often?', o:['To fast and to pray, and to speak one with another','To play games','To buy things','To argue'], look:'Think about Moroni 6:5.'},
+   motion:'wander', alt:['🐑','🐑'], bad:'🐺', goal:15, bg:'linear-gradient(#bfe8ff,#c9f0a8 45%,#9cd67a)',
+   hint:'Tap the sheep 🐑 to bring them into the fold! (Big kids: watch out for 🐺 wolves!)',
+   win:'Everyone is gathered into the fold, hearts knit together in unity and in love! 🐑',
+   home:'This week, thank someone in our ward who helps you follow Jesus.'},
+
  { dn:'Start here · A', step:'A', prep:true, icon:'🏛️', title:'What Is the Temple?', short:'The house of the Lord',
    url:'https://www.churchofjesuschrist.org/temples/what-is-proxy-baptism?lang=eng',
    iqh:'🏛️ Temple stretch', iq:'What is the temple, and what will I do there?',
@@ -807,14 +902,14 @@ const LEVELS = [
    home:'Look at a picture of a temple together. What are you most excited to do there?'}
 ];
 /* Covenant path order (parent decision Dec 5): shared questions for everyone first, then the temple stretch */
-const ORDER=['1','2','3','4','6','8','9','10','A','B','C','5','7','11','12','13'];
-const SHARED=new Set(['1','2','3','4','6','8','9','10']);
+const ORDER=['bA','bB','bC','1','2','3','4','6','8','9','10','A','B','C','5','7','11','12','13'];
+const SHARED=new Set(['bA','bB','bC','1','2','3','4','6','8','9','10']);
 LEVELS.forEach(L=>{ L.id=L.step||L.dn.replace('Question ',''); L.shared=SHARED.has(L.id); L.dn=L.shared?'Baptism stretch':'Temple stretch'; }); /* no question numbers shown to kids (parent decision) */
 LEVELS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const VIS=()=>LEVELS.map((L,i)=>i).filter(i=>mode==='big'||LEVELS[i].shared);
 
 const EASY=new Set(['Matthew 3:17','Psalms 24:1','Psalms 24:3','D&C 42:41','Matthew 6:3','Matthew 6:4','D&C 89:7',
-  'D&C 119:3','D&C 89:9','1 Corinthians 12:19','1 Corinthians 12:20','1 Corinthians 12:27','D&C 58:42']);
+  'D&C 119:3','D&C 89:9','1 Corinthians 12:19','1 Corinthians 12:20','1 Corinthians 12:27','D&C 58:42','Acts 8:15','Acts 8:17','Moroni 10:5','Moroni 6:6']);
 
 /* ---------- state ---------- */
 const KEY='covenant-path-v3';
@@ -831,12 +926,12 @@ function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.t
 function renderHome(){
   document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
   $('sub').textContent = mode==='little'
-    ? 'Get ready to be baptized and make a covenant with Heavenly Father! Learn what you’ll talk about, one question at a time. Read it. Learn it. Then play it.'
+    ? 'Read it. Learn it. Then play it.'
     : 'Get ready for your temple recommend interview, one question at a time. Read it. Learn it. Then play it.';
   const little=mode==='little';
   document.querySelector('.pip').textContent=little?'🕊️':'🐝';
   $('intro').innerHTML = little
-    ? '🕊️ <b>The covenant path starts at baptism!</b> When you are baptized, you make a covenant with Heavenly Father. You promise to take upon you the name of Jesus Christ, always remember Him, and keep His commandments, and He promises you may always have His Spirit to be with you (the sacrament prayer, <a href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/20?lang=eng&id=p77#p77" target="_blank" rel="noopener">D&amp;C 20:77</a>). We show we remember Jesus’ example when we bear one another’s burdens, mourn with those that mourn, and comfort those that stand in need of comfort (<a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p8-p10#p8" target="_blank" rel="noopener">Mosiah 18:8–10</a>). The dove will guide you there.'
+    ? '🕊️ <b>Baptism is a covenant with Heavenly Father.</b> The dove will guide you there.'
     : '🕊️ <b>You’re on the covenant path!</b> It started at your baptism and leads to the temple. 🐝 <b>Bea</b> is your guide: bees work together like the Church, and they’re busy like the people who serve in the temple.';
   const v=VIS(), d=document.getElementById('days'); d.innerHTML='';
   const isDone=i=>!!(pv(i)&&pv(i).verse);
