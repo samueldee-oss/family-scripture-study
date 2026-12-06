@@ -110,6 +110,9 @@ New indigo verses: Acts 8:15, 8:17; Moroni 10:5; Moroni 6:6. Path is now 11 card
 **Little Kids home text shortened (parent, Dec 6):** subtitle "Read it. Learn it. Then play it." and intro
 "🕊️ Baptism is a covenant with Heavenly Father. The dove will guide you there." The covenant's promises
 (D&C 20:77, Mosiah 18:8–10) are now taught in the "Covenant I Make" level instead of the intro.
+**Big Kids home text shortened to match (parent, Dec 6):** subtitle "Read it. Learn it. Then play it." and intro
+"🐝 From baptism to the temple. Bea is your guide: bees work together like the Church and serve busily, like
+temple workers."
 
 ## 3. Current levels (built and approved)
 

@@ -1,7 +1,7 @@
 // Offline support for The Covenant Path (its own scope: this folder only, separate from Scripture Trail).
 // Loads from the network when online and falls back to the saved copy when offline.
 // Bump VERSION when the page changes.
-const VERSION = 'covenant-path-v4';
+const VERSION = 'covenant-path-v5';
 const CORE = ['./', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

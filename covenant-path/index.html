@@ -927,12 +927,12 @@ function renderHome(){
   document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
   $('sub').textContent = mode==='little'
     ? 'Read it. Learn it. Then play it.'
-    : 'Get ready for your temple recommend interview, one question at a time. Read it. Learn it. Then play it.';
+    : 'Read it. Learn it. Then play it.';
   const little=mode==='little';
   document.querySelector('.pip').textContent=little?'🕊️':'🐝';
   $('intro').innerHTML = little
     ? '🕊️ <b>Baptism is a covenant with Heavenly Father.</b> The dove will guide you there.'
-    : '🕊️ <b>You’re on the covenant path!</b> It started at your baptism and leads to the temple. 🐝 <b>Bea</b> is your guide: bees work together like the Church, and they’re busy like the people who serve in the temple.';
+    : '🐝 <b>From baptism to the temple.</b> Bea is your guide: bees work together like the Church and serve busily, like temple workers.';
   const v=VIS(), d=document.getElementById('days'); d.innerHTML='';
   const isDone=i=>!!(pv(i)&&pv(i).verse);
   const doneN=v.filter(isDone).length, next=v.find(i=>!isDone(i));
