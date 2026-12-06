@@ -107,6 +107,10 @@ Not used (cleansing/remission wording): AoF 4, Moroni 6:4, D&C 20:37, Moroni 8:1
 Alma 7:14, Moroni 8:25–26. Romans 6:4 and Moses 6:60 were offered and declined (no big-kid-only verses).
 New indigo verses: Acts 8:15, 8:17; Moroni 10:5; Moroni 6:6. Path is now 11 cards for Little Kids, 19 for Big Kids.
 
+**Little Kids home text shortened (parent, Dec 6):** subtitle "Read it. Learn it. Then play it." and intro
+"🕊️ Baptism is a covenant with Heavenly Father. The dove will guide you there." The covenant's promises
+(D&C 20:77, Mosiah 18:8–10) are now taught in the "Covenant I Make" level instead of the intro.
+
 ## 3. Current levels (built and approved)
 
 Each level = interview question in simple words + link → **Read together** → **Lesson** (talk questions,
