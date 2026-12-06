@@ -84,8 +84,9 @@ D&C 89:7, 89:9.
   (the sacrament renews these promises). No separate "Covenant I Make" level.
 - **Mosiah 18:8–10 is also a reference for the baptismal covenant (parent decision Dec 5):** bear one another's
   burdens, mourn with those that mourn, comfort those that stand in need of comfort, stand as witnesses of God;
-  a covenant to serve Him and keep His commandments, and He pours out His Spirit. Added to the Little Kids intro
-  (with a Gospel Library link) and the Little Kids finish message. Q8 keeps only the sacrament prayer, since it's
+  a covenant to serve Him and keep His commandments, and He pours out His Spirit. Framed (parent's wording) as **things we do to show we remember Jesus' example**, after the
+  sacrament-prayer promises. Used in the Little Kids intro (with a Gospel Library link) and the Little Kids finish
+  message. Q8 keeps only the sacrament prayer, since it's
   about the sacrament.
 
 ## 3. Current levels (built and approved)
