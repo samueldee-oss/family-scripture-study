@@ -307,7 +307,7 @@
 /* Scripture text is inserted by build script from public-domain source files. TEXT['Book ch:v'] */
 const TEXT = __TEXT__;
 
-const GLPATH = {'Matthew':'nt/matt','Acts':'nt/acts','1 Corinthians':'nt/1-cor','Moroni':'bofm/moro','John':'nt/john','Luke':'nt/luke','Mosiah':'bofm/mosiah','Ephesians':'nt/eph','Exodus':'ot/ex','Psalms':'ot/ps',
+const GLPATH = {'Matthew':'nt/matt','Acts':'nt/acts','Micah':'ot/micah','1 Corinthians':'nt/1-cor','Moroni':'bofm/moro','John':'nt/john','Luke':'nt/luke','Mosiah':'bofm/mosiah','Ephesians':'nt/eph','Exodus':'ot/ex','Psalms':'ot/ps',
   '1 Samuel':'ot/1-sam','Isaiah':'ot/isa','Genesis':'ot/gen','Malachi':'ot/mal','Numbers':'ot/num','2 Nephi':'bofm/2-ne','Alma':'bofm/alma',
   'D&C':'dc-testament/dc','Joseph Smith—History':'pgp/js-h','Articles of Faith':'pgp/a-of-f'};
 const SHOW = {'Psalms':'Psalm','D&C':'Doctrine and Covenants'};
@@ -337,7 +337,7 @@ const LEVELS = [
      q:'Why did Jesus say He should be baptized?', o:['To fulfil all righteousness','Because He had done something wrong','Because John made Him','To swim in the river'], look:'Look again at Matthew 3:15.'},
     {v:'2 Nephi 31:7;2 Nephi 31:9-10', w:'notwithstanding = even though · humbleth = makes Himself humble · obedient = willing to obey · straitness = narrowness · set the example = showed the way',
      q:'What did Jesus say to the children of men?', o:['Follow thou me','Go your own way','Wait until later','Stay home'], look:'Look again at 2 Nephi 31:10.'},
-    {v:'Mosiah 18:8-10', w:'fold = a safe place for sheep; God’s people · burdens = heavy or hard things · mourn = feel sad with someone · witnesses = people who tell what they know is true · redeemed = brought back to God · desirous = wanting',
+    {v:'Mosiah 18:8-10;Matthew 25:35-36;Matthew 25:40', w:'fold = a safe place for sheep; God’s people · burdens = heavy or hard things · mourn = feel sad with someone · witnesses = people who tell what they know is true · redeemed = brought back to God · desirous = wanting · an hungred = hungry · meat = food · inasmuch = whenever · the least of these = people others forget or overlook',
      q:'What are people who want to be baptized willing to do for each other?', o:['Bear one another’s burdens, mourn with those that mourn, and comfort those who need comfort','Keep everything for themselves','Only help their best friends','Nothing'], look:'Look again at Mosiah 18:8–9.'}],
    lesson:'When I am baptized, I follow Jesus’ example and make a covenant with Heavenly Father: to take upon me the name of Jesus Christ, always remember Him, and keep His commandments. He promises that I may always have His Spirit to be with me.', keyRef:'Doctrine and Covenants 20:77', kv:'D&C 20:77',
    key:['O God, the Eternal Father,','we ask thee in the name of thy Son, Jesus Christ,','to bless and sanctify this bread','to the souls of all those who partake of it,','that they may eat in remembrance','of the body of thy Son,','and witness unto thee,','O God, the Eternal Father,','that they are willing to take upon them','the name of thy Son,','and always remember him','and keep his commandments which he has given them;','that they may always have his Spirit','to be with them. Amen.'],
@@ -357,7 +357,7 @@ const LEVELS = [
  { dn:'', step:'bB', prep:true, icon:'🧭', title:'Born of the Spirit: The Gift of the Holy Ghost', short:'The gift of the Holy Ghost',
    url:'https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/32?lang=eng&id=p5#p5',
    iqh:'🕊️ Baptism stretch', iq:'What is the gift of the Holy Ghost?',
-   sum:'After baptism comes confirmation. Someone with the priesthood lays hands on your head and says, “Receive the Holy Ghost.” Jesus said we must be born of water and of the Spirit: a new kind of life, with the Holy Ghost to guide us.',
+   sum:'After baptism comes confirmation. Someone with the priesthood lays hands on your head and says, “Receive the Holy Ghost.” Jesus said we must be born of water and of the Spirit: a new kind of life, with the Holy Ghost to guide us. If we keep our covenants, He can be our “constant companion” (D&C 121:46).',
    parts:[
     {v:'John 3:3-5', w:'verily = truly · born again = starting a new life · kingdom of God = where God lives and rules · womb = where a baby grows before it is born',
      q:'Jesus said we must be born of water and of what?', o:['The Spirit','Fire','Gold','Bread'], look:'Look again at John 3:5.'},
@@ -381,7 +381,7 @@ const LEVELS = [
    iqh:'🕊️ Baptism stretch', iq:'What does it mean to belong to the Church of Jesus Christ?',
    sum:'When you are baptized and confirmed, you become a member of The Church of Jesus Christ of Latter-day Saints. You join a big family of people who help each other, comfort each other, and follow Jesus together.',
    parts:[
-    {v:'Mosiah 18:17', w:'authority = the right to act for God',
+    {v:'Mosiah 18:17;D&C 1:30', w:'authority = the right to act for God · obscurity = being hidden or unknown · collectively = as a whole group',
      q:'Who was added to the Lord’s church?', o:['Whosoever was baptized by the power and authority of God','Only the oldest people','Only the richest people','No one'], look:'Look again at Mosiah 18:17.'},
     {v:'Mosiah 18:21', w:'contention = arguing · knit together = joined closely, like yarn · unity = being one',
      q:'How should the hearts of Church members be knit together?', o:['In unity and in love','In anger','In a race','In secret'], look:'Look again at Mosiah 18:21.'},
@@ -408,7 +408,9 @@ const LEVELS = [
     {v:'Malachi 4:5-6', w:'Elijah = an Old Testament prophet · dreadful = awesome and terrible',
      q:'Whose hearts will turn to their fathers?', o:['The children','The kings','The soldiers','The animals'], look:'Look again at Malachi 4:6.'},
     {v:'1 Corinthians 15:29;D&C 124:29-30', w:'baptized for the dead = baptized in place of someone who has died · font = a pool for baptisms · ordinance = a sacred act done with priesthood authority · belongeth = belongs · acceptable = accepted by God · poverty = being very poor',
-     q:'Where does the Lord say baptism for the dead belongs?', o:['In His house, the temple','In a river','In any building','At home'], look:'Look again at D&C 124:30.'}],
+     q:'Where does the Lord say baptism for the dead belongs?', o:['In His house, the temple','In a river','In any building','At home'], look:'Look again at D&C 124:30.'},
+    {v:'D&C 137:7-8', w:'tarry = stay longer on earth · heirs = people who receive what is promised · celestial kingdom = the highest kingdom of glory · henceforth = from now on',
+     q:'What about people who died without knowing the gospel, but would have received it?', o:['They shall be heirs of the celestial kingdom','They are forgotten','They can never learn it','Nothing happens'], look:'Look again at D&C 137:7.'}],
    lesson:'The temple is the house of the Lord. There I can be baptized for my ancestors and others who died without that chance, and my heart turns to my family.', keyRef:'Malachi 4:6', kv:'Malachi 4:6',
    key:['And he shall turn','the heart of the fathers','to the children,','and the heart of the children','to their fathers'],
    midL:{q:'Whose hearts will turn to their fathers?', o:['The children','The kings','The soldiers','The animals'], look:'Think about the key verse.'},
@@ -432,6 +434,8 @@ const LEVELS = [
      q:'What does D&C 20:59 say deacons should invite all to do?', o:['Come unto Christ','Come to a party','Stay home','Be quiet'], look:'Look again at D&C 20:59.'},
     {v:'D&C 121:36;D&C 121:39;D&C 121:41-42', w:'inseparably = so they can’t be pulled apart · principles of righteousness = God’s ways · disposition = what someone tends to do · unrighteous dominion = bossing or forcing people with your authority · persuasion = convincing gently · long-suffering = being patient a long time · meekness = gentle humility · unfeigned = real, not fake · guile = tricking',
      q:'How should priesthood power or influence be kept?', o:['By persuasion, long-suffering, gentleness, meekness, and love unfeigned','By being the loudest','By forcing people','By having the biggest title'], look:'Look again at D&C 121:41.'},
+    {v:'Matthew 25:34-40', w:'inherit = receive as a gift · an hungred = hungry · meat = food · inasmuch = whenever · the least of these = people others forget or overlook',
+     q:'When we serve “the least of these,” whom are we really serving?', o:['The Lord Himself','Only strangers','No one important','Ourselves'], look:'Look again at Matthew 25:40.'},
     {v:'D&C 84:33;D&C 84:38-40;D&C 84:44', w:'magnifying = doing your very best at · calling = a job in the Church · sanctified = made holy · oath = a solemn promise · covenant = a two-way promise with God · proceedeth = comes',
      q:'What does the Father promise to give those who receive Him?', o:['All that my Father hath','A big house','Nothing at all','Only a little'], look:'Look again at D&C 84:38.'}],
    lesson:'Priesthood is God’s power to bless His children. Leaders who are called and set apart have real authority, and they lead the Lord’s way: by serving, by persuading with love, and by seeking revelation.', keyRef:'Doctrine and Covenants 121:41', kv:'D&C 121:41',
@@ -475,7 +479,7 @@ const LEVELS = [
  { dn:'Question 1', icon:'🕊️', title:'Faith in the Godhead', short:'Faith in the Godhead',
    url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/faith-in-the-godhead-is-our-foundation?lang=eng&cardid=262a98dd-d731-4be5-b531-55fe85c3259d',
    iq:'Do you have faith in, and a testimony of, Heavenly Father, His Son Jesus Christ, and the Holy Ghost?',
-   sum:'This first question is the foundation for all the others. You don’t have to understand everything about the Godhead to have faith in Them. Choosing to believe is the first step!',
+   sum:'This first question is the foundation for all the others. You don’t have to understand everything about the Godhead to have faith in Them. Choosing to believe is the first step! When Joseph Smith prayed in the grove, he saw two Personages, Heavenly Father and His Son, Jesus Christ (Joseph Smith—History 1:17).',
    parts:[
     {v:'Matthew 3:16-17', w:'straightway = right away · lighting upon = landing on · beloved = dearly loved',
      q:'When Jesus was baptized, how did the Spirit of God come down?', o:['Like a dove','Like fire','Like rain','Like a falling star'], look:'Look again at Matthew 3:16.'},
@@ -524,7 +528,7 @@ const LEVELS = [
  { dn:'Question 3', icon:'🌲', title:'The Restoration', short:'The Restoration',
    url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/we-wouldnt-have-temples-without-the-restoration?lang=eng&cardid=d23a1bfe-0c49-45c0-b20f-4bb9ff140a12',
    iq:'Do you have a testimony of the Restoration of the gospel of Jesus Christ?',
-   sum:'Without the Restoration, we wouldn’t have temples! It began when 14-year-old Joseph Smith went into the woods to pray. Then came the Book of Mormon, the priesthood, and much more, and Jesus Christ still guides His Church today.',
+   sum:'Without the Restoration, we wouldn’t have temples! It began when 14-year-old Joseph Smith went into the woods to pray. Then came the Book of Mormon, the priesthood, and much more, and Jesus Christ still guides His Church today. The Restoration shows that God still speaks to His children.',
    parts:[
     {v:'Joseph Smith—History 1:11', w:'laboring = working hard · contests = arguments · parties of religionists = different church groups · Epistle = letter · lack = don’t have enough · liberally = generously · upbraideth not = doesn’t scold',
      q:'Which scripture was Joseph reading that told him to ask of God?', o:['James chapter 1, verse 5','Genesis chapter 1, verse 1','Psalm 23','John 3:16'], look:'Look again at verse 11.'},
@@ -545,7 +549,7 @@ const LEVELS = [
  { dn:'Question 4', icon:'🙌', title:'Sustaining Our Leaders', short:'Sustaining leaders',
    url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/know-the-temple-recommend-questions-question-4?lang=eng&cardid=57412a26-0a5f-4a18-ace4-aaaffad2ebae',
    iq:'Do you sustain the President of the Church as the prophet, seer, and revelator, the First Presidency and the Twelve Apostles, and your other Church leaders?',
-   sum:'Sustaining is more than raising your hand. It means supporting our leaders, listening to their counsel, and helping them when we can. Here’s a great Old Testament example of holding up a prophet’s hands!',
+   sum:'Sustaining is more than raising your hand. It means supporting our leaders, listening to their counsel, and helping them when we can. Here’s a great Old Testament example of holding up a prophet’s hands! When we raise our hands to sustain leaders, we take part in “common consent” (D&C 26:2), promising to support them.',
    parts:[
     {v:'Exodus 17:8-10', w:'rod of God = Moses’s staff · to morrow = tomorrow',
      q:'Where did Moses go during the battle?', o:['To the top of the hill','Into a tent','Down to the river','Back to Egypt'], look:'Look again at verses 9–10.'},
@@ -566,14 +570,16 @@ const LEVELS = [
  { dn:'Question 5', icon:'⛰️', title:'Clean Hands, a Pure Heart', short:'Moral cleanliness',
    url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/despite-what-the-world-says-chastity-brings-blessings?lang=eng&cardid=005fe707-f3fd-4d0c-9a2e-0be1b6a6ef60',
    iq:'Do you try to be morally clean in your thoughts and actions, and obey the law of chastity?',
-   sum:'The temple is the Lord’s holy house. He asks us to keep our thoughts and actions clean so we can go there, and it brings blessings, even when the world says otherwise. If you ever have questions about this, talk with a parent, a leader, or the bishop.',
+   sum:'The temple is the Lord’s holy house. He asks us to keep our thoughts and actions clean so we can go there, and it brings blessings, even when the world says otherwise. If you ever have questions about this, talk with a parent, a leader, or the bishop. Modest clothes and clean words show we respect our bodies as temples of the Holy Ghost.',
    parts:[
     {v:'Psalms 24:1-5', w:'fulness = everything in it · ascend = climb up · vanity = empty, worthless things · sworn deceitfully = made a promise to trick someone',
      q:'Who shall ascend into the hill of the LORD?', o:['He that hath clean hands, and a pure heart','He that is the strongest','He that is the richest','He that climbs the fastest'], look:'Look again at verses 3–4.'},
     {v:'D&C 121:45-46', w:'charity = the pure love of Christ · virtue = goodness and purity · garnish = decorate · unceasingly = all the time · wax strong = grow strong',
      q:'When virtue fills our thoughts, who shall be our constant companion?', o:['The Holy Ghost','A famous friend','No one','A pet'], look:'Look again at verse 46.'},
     {v:'D&C 42:40-41', w:'garments = clothes · plain = simple, modest · cleanliness = being clean',
-     q:'How should all things be done?', o:['In cleanliness before the Lord','As fast as possible','Only when people are watching','However we feel like'], look:'Look again at verse 41.'}],
+     q:'How should all things be done?', o:['In cleanliness before the Lord','As fast as possible','Only when people are watching','However we feel like'], look:'Look again at verse 41.'},
+    {v:'1 Corinthians 6:19-20', w:'temple of the Holy Ghost = a holy place where the Spirit can be · bought with a price = Jesus paid for us · glorify = honor',
+     q:'What does Paul say our body is?', o:['The temple of the Holy Ghost','Just a machine','Only ours to do whatever we want with','Not important'], look:'Look again at 1 Corinthians 6:19.'}],
    lesson:'Keeping my thoughts and actions clean prepares me to enter the Lord’s holy house, and invites the Holy Ghost to be with me.', keyRef:'Psalm 24:3–4', kv:'Psalms 24:3-4', midL:{q:'Who can go up into the Lord’s holy place?', o:['Those with clean hands and a pure heart','Only the strongest','Only the richest','Only the fastest climbers'], look:'Think about the key verse.'},
    key:['Who shall ascend','into the hill of the LORD?','or who shall stand in his holy place?','He that hath clean hands,','and a pure heart'],
    askL:'What can you do if a picture or show makes you feel yucky inside? (Look away, turn it off, tell a parent.)',
@@ -593,7 +599,7 @@ const LEVELS = [
      q:'When we give to the poor, what should our left hand not know?', o:['What our right hand doeth','Where we live','How much money we have','Our name'], look:'Look again at verse 3.'},
     {v:'Matthew 6:5-6', w:'closet = a small private room · openly = so it can be seen',
      q:'Where did Jesus say to go when we pray?', o:['Into our closet, with the door shut','The busy street corner','The top of a mountain','Wherever the most people are'], look:'Look again at verse 6.'},
-    {v:'1 Samuel 16:6-7', w:'anointed = chosen by the Lord · countenance = face, looks · stature = how tall someone is',
+    {v:'1 Samuel 16:6-7;Micah 6:8', w:'anointed = chosen by the Lord · countenance = face, looks · stature = how tall someone is · shewed = showed · require = ask of you · do justly = be fair · walk humbly = live humbly',
      q:'What does the LORD look on?', o:['The heart','The outward appearance','How tall we are','Our clothes'], look:'Look again at verse 7.'}],
    lesson:'I choose the right whether or not anyone is watching. Heavenly Father sees my heart.', keyRef:'1 Samuel 16:7', kv:'1 Samuel 16:7', midL:{q:'What does the Lord look at?', o:['The heart','Our clothes','How tall we are','Our hair'], look:'Think about the key verse.'},
    key:['for the LORD seeth not','as man seeth;','for man looketh','on the outward appearance,','but the LORD','looketh on the heart.'],
@@ -678,7 +684,7 @@ const LEVELS = [
  { dn:'Question 10', icon:'🪟', title:'The Windows of Heaven', short:'Tithing',
    url:'https://www.churchofjesuschrist.org/youth/childrenandyouth/discover/watch-the-windows-of-heaven-open?lang=eng&cardid=0dd6f126-494d-4bc3-876e-c72fa5708b4c',
    iq:'Are you a full-tithe payer?',
-   sum:'Tithing isn’t new. Abraham paid it, the prophet Malachi taught it, and the Lord taught it again to Joseph Smith: one-tenth of what we earn. The Lord promises blessings. Some are big, and some are quiet but important.',
+   sum:'Tithing isn’t new. Abraham paid it, the prophet Malachi taught it, and the Lord taught it again to Joseph Smith: one-tenth of what we earn. The Lord promises blessings. Some are big, and some are quiet but important. Your bishop and other local leaders serve without pay.',
    parts:[
     {v:'Genesis 14:18-20', w:'Melchizedek = a great high priest and king · Salem = a city (later called Jerusalem) · tithes = one-tenth given to the Lord',
      q:'What did Abram give to Melchizedek?', o:['Tithes of all','His sheep','His sword','Bread and wine'], look:'Look again at verse 20.'},

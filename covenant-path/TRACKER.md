@@ -128,6 +128,26 @@ in tension, and both are true; the key ingredients are **service** and **leading
   president) into 🤝 Serving / 💬 Persuading with love / 🙏 Seeking revelation.
 - Gemini's leader quotes (McKay, Joseph F. Smith, Uchtdorf) not used: not verified against original sources.
 
+## 2e. Doctrinal clarity review → tone-safe additions (parent approved Dec 6)
+
+Parent's design review: show how the restored gospel brings doctrinal clarity, without changing the game's
+positive tone (no naming other churches or creeds). Added only the "tone-safe" items:
+| Level | Added |
+|---|---|
+| Baptism A (Covenant) | Matthew 25:35–36, 40 alongside Mosiah 18:8–10 (serving "the least of these") |
+| Baptism B (Holy Ghost) | Set-up line: "constant companion" (D&C 121:46) |
+| Baptism C (Church) | D&C 1:30 ("the only true and living church") with Mosiah 18:17 |
+| Q1 Godhead | Set-up line: two Personages in the First Vision (JS–H 1:17) |
+| Q3 Restoration | Set-up line: "God still speaks to His children" |
+| Q4 Sustaining | Set-up line: common consent (D&C 26:2) |
+| Q5 Moral cleanliness | New part: 1 Corinthians 6:19–20 (body as temple of the Holy Ghost); modesty line in set-up |
+| Q6 Seen/unseen | Micah 6:8 (do justly, love mercy, walk humbly) with 1 Samuel 16 |
+| Q10 Tithing | Set-up line: bishop and local leaders serve without pay |
+| Temple A | New part: D&C 137:7–8 (those who died without the gospel) |
+| Temple B (Priesthood) | New part: Matthew 25:34–40 |
+Deliberately NOT added (would change tone): D&C 130:22, JS–H 1:19, Moroni 8 vs. infant baptism, naming creeds or
+churches, grace-vs-works debate, comparisons on confession, paid clergy, Sabbath day, food laws, women's ordination.
+
 ## 3. Current levels (built and approved)
 
 Each level = interview question in simple words + link → **Read together** → **Lesson** (talk questions,
