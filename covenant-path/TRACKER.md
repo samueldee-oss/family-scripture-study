@@ -89,6 +89,24 @@ D&C 89:7, 89:9.
   message. Q8 keeps only the sacrament prayer, since it's
   about the sacrament.
 
+## 2c. Baptism stretch opening levels (parent decisions Dec 6)
+
+The Baptism stretch opens with three levels on what children need to understand at baptism: (1) the covenant,
+(2) the gift of the Holy Ghost, (3) membership in the Church. Same readings for Little and Big Kids (no
+separate big-kid verses). Framing follows the parent's baptism talk: baptism is like being born, the start of
+a new life; "Even Jesus was baptized. He didn't need to be cleaned"; a promise and a team; the sacrament is a
+reminder, not a new baptism. No washing/cleansing language.
+
+| Level | Readings | Key verse | Game |
+|---|---|---|---|
+| Following Jesus: The Covenant I Make | D&C 20:77 (first, per parent); Matt 3:13–15; 2 Ne 31:7, 9–10 (starts at v.7 to skip v.5's "we, being unholy"); Mosiah 18:8–10 | **The whole of D&C 20:77** (parent: kids should have this long one well memorized), 14 pieces | Sort: 🙋 I promise / 🤝 I show I remember Jesus' example / 🕊️ Heavenly Father promises |
+| Born of the Spirit: The Gift of the Holy Ghost | John 3:3–5; Acts 8:14–17; 2 Ne 32:5 + Moroni 10:5 | 2 Ne 32:5 (part) | Catch the Holy Ghost's gifts 🕊️ 💡 🤗 |
+| Belonging to the Church of Jesus Christ | Mosiah 18:17; Mosiah 18:21; Moroni 6:5–6 | Mosiah 18:21 (part) | Gather sheep 🐑 into the fold, avoid 🐺 (big) |
+
+Not used (cleansing/remission wording): AoF 4, Moroni 6:4, D&C 20:37, Moroni 8:11, Moses 6:59, 2 Ne 31:17,
+Alma 7:14, Moroni 8:25–26. Romans 6:4 and Moses 6:60 were offered and declined (no big-kid-only verses).
+New indigo verses: Acts 8:15, 8:17; Moroni 10:5; Moroni 6:6. Path is now 11 cards for Little Kids, 19 for Big Kids.
+
 ## 3. Current levels (built and approved)
 
 Each level = interview question in simple words + link → **Read together** → **Lesson** (talk questions,
