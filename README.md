@@ -10,6 +10,9 @@ week's friend to play that week's game.
 | 🦉 Pip the Watchman — Ezekiel (Nov 2–8, 2026) | [`weeks/2026-11-02-pip-the-watchman/index.html`](weeks/2026-11-02-pip-the-watchman/index.html) | https://claude.ai/artifact/9qm8LcCZUq8rWqyZLm6Wcm |
 | 🦁 Sunny the Lion — Daniel 1–6 (Nov 9–15, 2026) | [`weeks/2026-11-09-sunny-the-lion/index.html`](weeks/2026-11-09-sunny-the-lion/index.html) | (repo only) |
 | 🕊️ Coo Comes Home — Hosea & Joel (Nov 16–22, 2026) | [`weeks/2026-11-16-coo-comes-home/index.html`](weeks/2026-11-16-coo-comes-home/index.html) | (live) |
+| 🐋 Wally the Whale — Amos, Obadiah, Jonah (Nov 23–29, 2026) | [`weeks/2026-11-23-wally-the-whale/index.html`](weeks/2026-11-23-wally-the-whale/index.html) | (live) |
+| 🦉 Mika the Owl — Micah, Nahum, Habakkuk, Zephaniah (Nov 30–Dec 6, 2026) | [`weeks/2026-11-30-mika-the-dove/index.html`](weeks/2026-11-30-mika-the-dove/index.html) | (live) |
+| 🫏 Dusty the Colt — Haggai & Zechariah (Dec 7–13, 2026) | [`weeks/2026-12-07-dusty-the-colt/index.html`](weeks/2026-12-07-dusty-the-colt/index.html) | https://claude.ai/artifact/4vQwgixsJ9pb42q3pVxf3W |
 
 ## Home Screen app
 - `manifest.webmanifest`: app name, colours, icons.
