@@ -110,6 +110,43 @@ New indigo verses: Acts 8:15, 8:17; Moroni 10:5; Moroni 6:6. Path is now 11 card
 **Little Kids home text shortened (parent, Dec 6):** subtitle "Read it. Learn it. Then play it." and intro
 "🕊️ Baptism is a covenant with Heavenly Father. The dove will guide you there." The covenant's promises
 (D&C 20:77, Mosiah 18:8–10) are now taught in the "Covenant I Make" level instead of the intro.
+**Big Kids home text shortened to match (parent, Dec 6):** subtitle "Read it. Learn it. Then play it." and intro
+"🐝 From baptism to the temple. Bea is your guide: bees work together like the Church and serve busily, like
+temple workers."
+
+## 2d. Priesthood level reframed: service *and* authority (parent decisions Dec 6)
+
+Retitled "Priesthood: Leading the Lord's Way." Parent: priesthood authority is service-oriented, but rank and
+legitimacy must not be removed — it's key to women's role, through organizations. Leadership and service can be
+in tension, and both are true; the key ingredients are **service** and **leading by persuasion and revelation**.
+- Set-up now opens with the Handbook framing ("Priesthood power is God's power, which He uses to bless His
+  children," GH 3.6; keys = "the authority to direct the use of the priesthood on behalf of God's children,"
+  GH 3.4.1), keeps keys / offices / set-apart callings, and adds "never by force."
+- New reading: **D&C 121:36, 39, 41–42** (v.39 "unrighteous dominion" included per parent). New key verse:
+  **D&C 121:41**. Halfway question now asks about v.39.
+- Game: sort each leader's action (each names a real calling: bishop, deacons quorum president, age-group
+  president) into 🤝 Serving / 💬 Persuading with love / 🙏 Seeking revelation.
+- Gemini's leader quotes (McKay, Joseph F. Smith, Uchtdorf) not used: not verified against original sources.
+
+## 2e. Doctrinal clarity review → tone-safe additions (parent approved Dec 6)
+
+Parent's design review: show how the restored gospel brings doctrinal clarity, without changing the game's
+positive tone (no naming other churches or creeds). Added only the "tone-safe" items:
+| Level | Added |
+|---|---|
+| Baptism A (Covenant) | Matthew 25:35–36, 40 alongside Mosiah 18:8–10 (serving "the least of these") |
+| Baptism B (Holy Ghost) | Set-up line: "constant companion" (D&C 121:46) |
+| Baptism C (Church) | D&C 1:30 ("the only true and living church") with Mosiah 18:17 |
+| Q1 Godhead | Set-up line: two Personages in the First Vision (JS–H 1:17) |
+| Q3 Restoration | Set-up line: "God still speaks to His children" |
+| Q4 Sustaining | Set-up line: common consent (D&C 26:2) |
+| Q5 Moral cleanliness | New part: 1 Corinthians 6:19–20 (body as temple of the Holy Ghost); modesty line in set-up |
+| Q6 Seen/unseen | Micah 6:8 (do justly, love mercy, walk humbly) with 1 Samuel 16 |
+| Q10 Tithing | Set-up line: bishop and local leaders serve without pay |
+| Temple A | New part: D&C 137:7–8 (those who died without the gospel) |
+| Temple B (Priesthood) | New part: Matthew 25:34–40 |
+Deliberately NOT added (would change tone): D&C 130:22, JS–H 1:19, Moroni 8 vs. infant baptism, naming creeds or
+churches, grace-vs-works debate, comparisons on confession, paid clergy, Sabbath day, food laws, women's ordination.
 
 ## 3. Current levels (built and approved)
 
