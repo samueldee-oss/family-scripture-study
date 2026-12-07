@@ -127,8 +127,28 @@ const WEEKS = [
     scene:'jonah', url:'weeks/2026-11-23-wally-the-whale/' },
   { start:'2026-11-30', end:'2026-12-06', dates:'Nov 30–Dec 6, 2026',
     title:'Mika the Owl', mascot:'🦉', ref:'Micah; Nahum; Habakkuk; Zephaniah',
-    scene:'mika', url:'weeks/2026-11-30-mika-the-dove/' }
+    scene:'mika', url:'weeks/2026-11-30-mika-the-dove/' },
+  { start:'2026-12-07', end:'2026-12-13', dates:'Dec 7–13, 2026',
+    title:'Dusty the Colt', mascot:'🫏', art:'colt', ref:'Haggai 1–2; Zechariah 1–4; 7–14',
+    scene:'zech', url:'weeks/2026-12-07-dusty-the-colt/' }
 ];
+/* Dusty is drawn (not an emoji) so he shows on every device. No human face, just a dot eye. */
+const COLT = `<path d="M13 24 Q4 30 7 42" stroke="#6f5d4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="17" y="31" width="5" height="17" rx="2.5" fill="#a8927a"/><rect x="24" y="32" width="5" height="17" rx="2.5" fill="#bba68d"/>
+ <rect x="35" y="32" width="5" height="17" rx="2.5" fill="#a8927a"/><rect x="42" y="31" width="5" height="17" rx="2.5" fill="#bba68d"/>
+ <rect x="17" y="45" width="5" height="4" rx="1.5" fill="#5a4a3a"/><rect x="24" y="46" width="5" height="4" rx="1.5" fill="#5a4a3a"/>
+ <rect x="35" y="46" width="5" height="4" rx="1.5" fill="#5a4a3a"/><rect x="42" y="45" width="5" height="4" rx="1.5" fill="#5a4a3a"/>
+ <ellipse cx="31" cy="27" rx="18" ry="10.5" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5"/>
+ <ellipse cx="31" cy="31" rx="12" ry="5" fill="#d9cbb7"/>
+ <path d="M41 25 L46 9 L54 10 L48 29 Z" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M44 24 Q45 15 49 8" stroke="#5a4a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="47" cy="3" rx="2.4" ry="6.5" transform="rotate(-18 47 3)" fill="#a8927a" stroke="#7d6a55" stroke-width="1.2"/>
+ <ellipse cx="51.5" cy="2.5" rx="2.4" ry="6.5" transform="rotate(12 51.5 2.5)" fill="#bba68d" stroke="#7d6a55" stroke-width="1.2"/>
+ <ellipse cx="54" cy="12.5" rx="9" ry="6" transform="rotate(22 54 12.5)" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5"/>
+ <ellipse cx="60" cy="16.5" rx="4.2" ry="3.6" fill="#e8dccb"/>
+ <circle cx="53" cy="10.5" r="1.7" fill="#2b2233"/>`;
+const ART = { colt:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${COLT}</g>` };
+const artIcon = w => w.art ? `<svg viewBox="0 0 66 52" width="44" height="35">${COLT}</svg>` : w.mascot;
 
 /* ===== landscape ===== */
 const SEG = 420, H = 340, GROUND = 250;
@@ -254,13 +274,29 @@ const SCENES = {
     <text x="${x+140}" y="${GROUND+2}" font-size="22">🌸</text>
     <text x="${x+170}" y="${GROUND+8}" font-size="20">🌸</text>
     <text x="${x+360}" y="${GROUND-6}" font-size="28">🌲</text>`,
+  zech: x => `
+    <!-- Jerusalem right here: the King arrives (Zechariah 9:9) -->
+    ${jerusalem(x, 380, 0.95)}
+    <!-- the LORD's house being rebuilt, with scaffolding (Haggai 1:8) -->
+    <rect x="${x+215}" y="${GROUND-66}" width="80" height="66" fill="#f4ecdc" stroke="#cdbb98" stroke-width="3"/>
+    <polygon points="${x+209},${GROUND-66} ${x+255},${GROUND-94} ${x+301},${GROUND-66}" fill="#e8dcc2" stroke="#cdbb98" stroke-width="3"/>
+    <path d="M${x+300} ${GROUND} V ${GROUND-80} M${x+318} ${GROUND} V ${GROUND-80} M${x+300} ${GROUND-26} H ${x+318} M${x+300} ${GROUND-54} H ${x+318}" stroke="#a07a4a" stroke-width="3"/>
+    <text x="${x+306}" y="${GROUND+18}" font-size="16">🪵</text>
+    <!-- golden candlestick between two olive trees (Zechariah 4) -->
+    <text x="${x+240}" y="${GROUND-28}" font-size="24">🕎</text>
+    <text x="${x+150}" y="${GROUND-4}" font-size="30">🌳</text><text x="${x+186}" y="${GROUND-4}" font-size="30">🌳</text>
+    <!-- branches strewn on the road -->
+    <text x="${x+40}" y="${GROUND+62}" font-size="20">🌿</text><text x="${x+120}" y="${GROUND+44}" font-size="20">🌿</text>
+    <text x="${x+200}" y="${GROUND+66}" font-size="20">🌿</text><text x="${x+330}" y="${GROUND+50}" font-size="20">🌿</text>
+    <!-- horse bells: HOLINESS UNTO THE LORD (Zechariah 14:20) -->
+    <text x="${x+20}" y="${GROUND-12}" font-size="22">🔔</text>`,
   generic: x => `
     ${jerusalem(x, 390, 0.5)}
     <text x="${x+60}" y="${GROUND-6}" font-size="44">🌳</text>
     <text x="${x+300}" y="${GROUND-2}" font-size="36">🌲</text>
     <text x="${x+200}" y="${GROUND+40}" font-size="22">🌼</text>`
 };
-const MASCOT_AT = { ezekiel:{dx:115,y:GROUND-118}, daniel:{dx:92,y:GROUND-100}, hosea:{dx:88,y:GROUND-82}, jonah:{dx:190,y:GROUND+28}, mika:{dx:300,y:GROUND-108} };
+const MASCOT_AT = { ezekiel:{dx:115,y:GROUND-118}, daniel:{dx:92,y:GROUND-100}, hosea:{dx:88,y:GROUND-82}, jonah:{dx:190,y:GROUND+28}, mika:{dx:300,y:GROUND-108}, zech:{dx:60,y:GROUND+44} };
 function mascotPos(w,i){ const m=MASCOT_AT[w.scene]||{dx:210,y:GROUND-60}; return {x:i*SEG+m.dx,y:m.y}; }
 
 function thisWeek(w){ const t=new Date(); t.setHours(12); return t>=new Date(w.start+'T00:00') && t<=new Date(w.end+'T23:59'); }
@@ -291,7 +327,7 @@ function draw(){
     const m = mascotPos(w,i);
     s += `<a href="${w.url}" class="stop" aria-label="${w.title}">
       <circle class="halo" cx="${m.x+22}" cy="${m.y-16}" r="40" fill="#fff6c7"/>
-      <text class="bob" x="${m.x}" y="${m.y}" font-size="48">${w.mascot}</text>
+      ${w.art ? `<g class="bob">${ART[w.art](m.x,m.y,62)}</g>` : `<text class="bob" x="${m.x}" y="${m.y}" font-size="48">${w.mascot}</text>`}
       <rect x="${i*SEG+130}" y="14" width="170" height="40" rx="12" fill="#fff" stroke="${thisWeek(w)?'#ffc94d':'#e9d6bf'}" stroke-width="${thisWeek(w)?4:2}"/>
       <text x="${i*SEG+215}" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#3b2f4a">${w.title}</text>
       <text x="${i*SEG+215}" y="47" text-anchor="middle" font-size="11" fill="#6b5d7a">${w.dates}</text></a>`;
@@ -311,7 +347,7 @@ function list(){
   const el=document.getElementById('weeks');
   el.innerHTML = WEEKS.slice().reverse().map(w=>`
     <a class="wk${thisWeek(w)?' now':''}" href="${w.url}">
-      <div class="ic">${w.mascot}</div>
+      <div class="ic">${artIcon(w)}</div>
       <div><div class="d">${w.dates}</div><div class="t">${w.title}</div><div class="r">${w.ref}</div></div>
     </a>`).join('') +
     `<div class="wk soon"><div class="ic">🪧</div><div><div class="d">Coming soon</div><div class="t">Next week’s game</div><div class="r">A new friend joins the trail</div></div></div>`;

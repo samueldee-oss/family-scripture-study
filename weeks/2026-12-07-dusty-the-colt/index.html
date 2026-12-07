@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#6ec6f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dusty the Colt">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<title>Dusty the Colt — Dec 7–13, 2026</title>
+<meta name="color-scheme" content="light dark">
+<style id="dmStyle">
+  #dmToggle{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;background:#fff;color:#3b2f4a;padding:6px 12px;border-radius:999px;font:800 13px "Nunito","Trebuchet MS",system-ui,sans-serif;box-shadow:0 2px 0 #c5e4f9;cursor:pointer;user-select:none}
+  #dmToggle input{width:18px;height:18px;margin:0;accent-color:#7c9cff;cursor:pointer}
+  body:has(#game.on) #dmToggle{display:none}
+  html.dark{color-scheme:dark;--ink:#ece6f5;--card:#2a2438;--sh:#15111d}
+  html.dark,html.dark body{background:#1b1726}
+  html.dark #dmToggle{background:#2a2438;color:#ece6f5;box-shadow:0 2px 0 #15111d}
+  html.dark .panel,html.dark .modes,html.dark .back,html.dark .ghost,html.dark .jl,html.dark .wk,html.dark .trailbtn,html.dark #hint{background:#2a2438;color:#ece6f5}
+  html.dark .trailbtn{box-shadow:0 2px 0 #15111d}
+  html.dark .part{border-color:#3e3552}
+  html.dark .part.done,html.dark .vtarget.full{background:#1f3328;border-color:#3f8a5f}
+  html.dark .scripture{background:#241f31;border-left-color:#a8884f;color:#f1ecf8}
+  html.dark .vs.easy,html.dark .legend b{color:#a9a4ff}
+  html.dark .vs sup{color:#e0b46a}
+  html.dark .words{background:#232a40;color:#dfe5ff}
+  html.dark .gl,html.dark .redo button,html.dark .chip{background:#2f3757;color:#c8d2ff;box-shadow:0 2px 0 #1a1f33}
+  html.dark .redo .rp,html.dark .tag.l{background:#4a2c22;color:#ffc2a8;box-shadow:0 2px 0 #2b1912}
+  html.dark .tag.b{background:#2b335a;color:#c3ceff}
+  html.dark .opt{background:#2f2840;border-color:#4a3f60;color:#ece6f5}
+  html.dark .opt.no,html.dark .chip.no{background:#55282a;border-color:#c0645a}
+  html.dark .opt.yes{background:#1f3d2c;border-color:#4caf7a}
+  html.dark .look{color:#ffab8a}
+  html.dark .step{color:#d8b07e}
+  html.dark .lesson{background:linear-gradient(90deg,#4a3f1e,#4a2d24);color:#fff3dc}
+  html.dark .vtarget{border-color:#6b5a45}
+  html.dark .play:disabled{background:#4a4150;box-shadow:0 5px 0 #2e2833;color:#a99fb3}
+  html.dark .wk.now::after,html.dark .day.today::after{color:#3b2f4a}
+  html.dark a{color:inherit}
+</style>
+<script>
+(function(){
+  var K='scripture-trail-dark', on=false;
+  try{ on=localStorage.getItem(K)==='1'; }catch(e){}
+  if(on) document.documentElement.classList.add('dark');
+  function setDark(v){ document.documentElement.classList.toggle('dark',v);
+    try{ localStorage.setItem(K,v?'1':'0'); }catch(e){}
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=v?'#1b1726':'#6ec6f5'; }
+  document.addEventListener('DOMContentLoaded',function(){
+    var l=document.createElement('label'); l.id='dmToggle';
+    l.innerHTML='<input type="checkbox" id="dmBox"> 🌙 Dark mode';
+    document.body.appendChild(l);
+    var b=l.querySelector('input'); b.checked=on; setDark(on);
+    b.addEventListener('change',function(){ setDark(b.checked); });
+  });
+})();
+</script>
+<style>
+  :root{--ink:#3b2f4a;--card:#fff;--accent:#ff8a65;--accent2:#0096c7;--gold:#ffc94d;--ok:#4caf7a;--r:22px;--sh:#b8e4f9}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e8f4fd}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .screen{display:none;min-height:100%;padding:18px 16px 32px;max-width:720px;margin:0 auto}
+  .screen.on{display:block}
+  .trailbtn{display:inline-block;background:#fff;padding:7px 14px;border-radius:999px;font-weight:800;text-decoration:none;color:#3b2f4a;box-shadow:0 2px 0 var(--sh);font-size:14px}
+  h1{font-size:30px;margin:6px 0 2px}
+  h2{font-size:24px;margin:4px 0 8px}
+  .hero{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .pip{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+  .modes{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;width:max-content;box-shadow:0 2px 0 var(--sh);margin:6px 0 16px}
+  .modes button{padding:8px 16px;border-radius:999px;background:transparent;font-weight:700}
+  .modes button.sel{background:var(--accent2);color:#fff}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .day{background:var(--card);border-radius:var(--r);padding:14px;text-align:left;box-shadow:0 4px 0 var(--sh);position:relative}
+  .day{cursor:pointer}.day:active{transform:translateY(3px)}
+  .day.today.done::after{bottom:auto;top:34px}
+  .redo{display:flex;gap:6px;margin-top:10px}
+  .redo button{flex:1;padding:7px 4px;border-radius:10px;font-weight:800;font-size:13px;background:#eef1ff;color:#3d4fb8;box-shadow:0 2px 0 #c9d3ff}
+  .redo .rp{background:#ffe7dc;color:#b04a24;box-shadow:0 2px 0 #ffc6ad}
+  .day.locked{opacity:.5}
+  .day .dn{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+  .day .ic{font-size:36px;margin:4px 0}
+  .day .t{font-weight:800;font-size:16px;line-height:1.2}
+  .day .ref{font-size:12.5px;opacity:.7;margin-top:4px}
+  .day .badges{position:absolute;top:10px;right:12px;font-size:16px}
+  .day.today{outline:4px solid var(--gold)}
+  .day.today::after{content:"Today";position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:800;background:var(--gold);padding:2px 8px;border-radius:99px}
+  .back{background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 2px 0 var(--sh)}
+  .panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 4px 0 var(--sh);margin-top:14px}
+  .panel h3{margin:0 0 8px;font-size:18px}
+  .panel.lock{opacity:.55}
+  .step{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#a0784d}
+  .part{border:2px solid #f3e6d6;border-radius:16px;padding:12px;margin-top:10px}
+  .part.done{border-color:#bfe6cf;background:#f3fbf6}
+  .part.wait{opacity:.45}
+  .part .pr{font-weight:800;font-size:17px}
+  .scripture{margin-top:10px;background:#fffdf7;border-left:5px solid #e7c98f;border-radius:10px;padding:6px 14px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+  .vs{margin:8px 0}.vs.easy{color:#3f37c9;font-weight:700}.legend{font-size:13.5px;margin-top:6px}.legend b{color:#3f37c9}.vs sup{font-family:inherit;font-weight:700;color:#b07a2a;font-size:12px}
+  .words{margin-top:8px;font-size:14px;background:#f2f6ff;border-radius:10px;padding:8px 10px;line-height:1.45}
+  .gl{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#eef1ff;color:#3d4fb8;text-decoration:none;font-weight:700;font-size:14px}
+  .btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:var(--accent2);color:#fff;font-weight:800;box-shadow:0 3px 0 #005f8a}
+  .q{margin-top:10px;font-weight:800;font-size:16.5px}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{background:#fff7ee;border:2px solid #f0dcc6;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700}
+  .opt.no{background:#ffe5e0;border-color:#ff9f8a;animation:shake .4s}
+  .opt.yes{background:#dcf5e6;border-color:var(--ok)}
+  .opt:disabled{opacity:.6}
+  .look{font-size:14px;color:#b04a24;font-weight:700;margin-top:6px}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lesson{font-size:20px;font-weight:900;background:linear-gradient(90deg,#c4f0ff,#d2f0ff);padding:12px 14px;border-radius:14px}
+  .vtarget{min-height:56px;border:2px dashed #d9c3a6;border-radius:14px;padding:10px;margin-top:10px;font-family:Georgia,serif;font-size:18px;line-height:1.5}
+  .vtarget.full{border:2px solid var(--ok);background:#f3fbf6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:#eef1ff;border-radius:12px;padding:8px 12px;font-family:Georgia,serif;font-size:16px;box-shadow:0 2px 0 #c9d3ff;cursor:pointer}
+  .chip.used{visibility:hidden}
+  .chip.no{background:#ffe5e0;animation:shake .4s;cursor:default}
+  .ask p{margin:6px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px}
+  .tag.l{background:#ffe2d6;color:#b04a24}.tag.b{background:#dfe6ff;color:#3346a8}
+  .play{display:block;width:100%;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--accent);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 #d9663f}
+  .play:disabled{background:#d6c8bb;box-shadow:0 5px 0 #bfae9e}
+  .journal{display:grid;gap:8px}
+  .jl{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 var(--sh);font-weight:700;font-size:15px}
+  .jl.no{opacity:.45}
+  .foot{font-size:12.5px;opacity:.6;margin-top:18px;text-align:center}
+  .tiny{background:none;text-decoration:underline;font-size:12.5px;opacity:.6}
+  /* game */
+  #game{padding:0;max-width:none;height:100vh;height:100dvh;position:relative;overflow:hidden;touch-action:none;user-select:none}
+  #bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:5}
+  #bar .pill,#quit{background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;font-weight:800;font-size:16px}
+  #prog{flex:1;height:14px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;position:relative}
+  #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  #prog b{position:absolute;left:50%;top:-3px;font-size:14px;transform:translateX(-50%)}
+  #area{position:absolute;inset:0}
+  .it{position:absolute;font-size:46px;line-height:1;transform:translate(-50%,-50%);padding:8px;pointer-events:none}
+  .boom,.plus{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:boom .7s ease-out forwards}
+  .boom{font-size:46px}.plus{font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+  @keyframes boom{to{transform:translate(-50%,-140%) scale(1.4);opacity:0}}
+  #hint{pointer-events:none;position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#fff;padding:10px 16px;border-radius:18px;font-weight:800;font-size:17px;text-align:center;max-width:88%;z-index:4;transition:opacity .6s}
+  #basket{position:absolute;bottom:18px;font-size:60px;transform:translateX(-50%);pointer-events:none;z-index:3;display:none}
+  #village{position:absolute;bottom:0;left:0;right:0;height:96px;display:none;z-index:2;background:linear-gradient(#5ec4ff,#0077b6);border-top:8px solid #005f8a;font-size:38px;text-align:center;padding-top:10px;letter-spacing:6px}
+  #village.hit{animation:shake .4s}
+  #wallpip{position:absolute;bottom:84px;left:12px;font-size:52px;z-index:3;display:none}
+  #river{position:absolute;left:0;right:0;top:30%;height:50%;background:linear-gradient(#7fd3ff,#3fa7e8);display:none;opacity:.85}
+  #check{position:absolute;inset:0;background:rgba(40,30,60,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  #check .panel{max-width:460px;width:100%}
+  .center{text-align:center}
+  .stars{font-size:54px;margin:8px 0}
+  .bigpip{font-size:96px;animation:bob 1.6s ease-in-out infinite}
+  .home q{display:block;font-size:20px;font-weight:800;margin:8px 0;quotes:none}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .row button{flex:1;padding:14px;border-radius:var(--r);font-weight:800;font-size:17px}
+  .ghost{background:#fff;box-shadow:0 4px 0 var(--sh)}
+  /* falling items */
+  .falling-item{position:absolute;font-size:2rem;cursor:pointer;z-index:3;user-select:none}
+  /* incremental */
+  .incr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px}
+  .word-counter{font-size:3rem;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .word-label{font-size:.8rem;color:rgba(255,255,255,.9);font-weight:700;text-align:center}
+  .progress-bar-wrap{width:100%;height:16px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+  .progress-bar-fill{height:100%;background:var(--gold);transition:width .2s;border-radius:99px}
+  .tap-btn{font-size:3.5rem;padding:16px;background:rgba(255,255,255,.95);border-radius:50%;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+  .tap-btn:active{transform:scale(.92)}
+  .upgrades-col{display:flex;flex-direction:column;gap:8px;width:100%}
+  .upg-btn{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.85rem;color:#fff;display:flex;justify-content:space-between;cursor:not-allowed;opacity:.6}
+  .upg-btn.unlocked{background:rgba(255,255,255,.85);color:#3b2f4a;border-color:#fff;cursor:pointer;opacity:1}
+  /* lane battle */
+  .lb-field{position:absolute;inset:0;display:flex;flex-direction:column}
+  .lb-lane{flex:1;position:relative;overflow:hidden;border-bottom:2px solid rgba(255,255,255,.2)}
+  .lb-line{position:absolute;top:0;bottom:0;width:5px;background:#ffd60a;z-index:3;transition:left .15s}
+  .lb-unit{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;z-index:2;user-select:none;pointer-events:none}
+  .lb-deploy-row{position:absolute;bottom:0;left:0;right:0;display:flex;gap:6px;padding:6px 8px;z-index:5;background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+  .lb-deploy-btn{flex:1;padding:8px 4px;border-radius:12px;font-size:1.2rem;font-weight:800;background:rgba(255,255,255,.88);color:#3b2f4a;border:0;cursor:pointer}
+  .lb-deploy-btn:active{transform:scale(.93)}
+  .lb-cd{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:#fff;pointer-events:none}
+  /* explore map */
+  .map-wrap{position:absolute;inset:0;display:flex;flex-direction:column}
+  .map-row{display:flex;flex:1;gap:4px;padding:4px}
+  .map-cell{flex:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.4rem;cursor:pointer;position:relative;transition:transform .15s}
+  .map-cell:active{transform:scale(.92)}
+  .map-cell.visited{opacity:.5}
+  .map-cell-label{font-size:.6rem;font-weight:800;color:#fff;opacity:.8;margin-top:2px}
+  .clue-pile{position:absolute;top:4px;right:4px;font-size:.9rem}
+  /* word-rule puzzle */
+  .puzzle-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:60px 10px 10px}
+  .rule-row{display:flex;gap:8px;align-items:center;justify-content:center}
+  .rule-block{min-width:70px;padding:10px 8px;border-radius:12px;font-weight:900;font-size:1rem;text-align:center;cursor:pointer;user-select:none;transition:transform .12s}
+  .rule-block:active{transform:scale(.92)}
+  .rule-block.noun{background:#fff4c2;border:3px solid #e6b800;color:#5a4200}
+  .rule-block.verb{background:#c2f0ff;border:3px solid #0096c7;color:#003f5a}
+  .rule-block.adj{background:#f4c2ff;border:3px solid #9b00cc;color:#3d0057}
+  .rule-block.fixed{cursor:default;opacity:.8}
+  .rule-block.selected{outline:3px solid #ff8a65;outline-offset:2px}
+  .puzzle-goal{font-size:.85rem;font-weight:800;color:#fff;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 12px;text-align:center}
+  .puzzle-world{width:100%;height:70px;border-radius:14px;overflow:hidden;position:relative;margin-top:4px}
+  /* ---- Dusty week additions ---- */
+  .mini svg,.q svg{vertical-align:-5px}
+  .hero .colt{width:84px;height:74px;animation:bob 2.4s ease-in-out infinite;flex:none}
+  .bigpip svg{width:110px;height:96px}
+  #game .stage{position:absolute;inset:0;overflow:hidden}
+  .fx{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:boom .8s ease-out forwards;z-index:9;white-space:nowrap}
+  .bad-flash{animation:redflash .45s}
+  @keyframes redflash{0%,100%{filter:none}40%{filter:drop-shadow(0 0 14px #ff2d2d) brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(6)}}
+  .shake{animation:shake .4s}
+  #fail{position:absolute;inset:0;background:rgba(40,30,60,.6);display:none;align-items:center;justify-content:center;z-index:12;padding:16px}
+  #fail .panel{max-width:420px;width:100%;text-align:center}
+  /* rhythm */
+  .road{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#e9cf9f,#d8b878)}
+  .roadline{position:absolute;left:0;right:0;bottom:14%;height:6px;background:repeating-linear-gradient(90deg,#fff7 0 30px,transparent 30px 70px)}
+  .zone{position:absolute;width:86px;height:86px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 4px #ffc94d;transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+  .zone.hit{box-shadow:0 0 0 10px #8ef0b4}
+  .zone.miss{border-color:#ff5a5a;box-shadow:0 0 0 10px #ff9f8a;animation:shake .35s}
+  .note{position:absolute;font-size:46px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  .crowd{position:absolute;font-size:30px;pointer-events:none}
+  .gate{position:absolute;right:4%;transform-origin:bottom right;pointer-events:none;transition:transform .4s}
+  .runner{position:absolute;z-index:6;pointer-events:none;transition:transform .12s}
+  .runner.hop{transform:translateY(-16px)}
+  .crown{position:absolute;font-size:30px;left:34px;top:-18px}
+  /* catch */
+  .bask{position:absolute;bottom:22px;font-size:64px;transform:translateX(-50%);z-index:6;pointer-events:none}
+  .drop{position:absolute;font-size:42px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  /* clean */
+  .spot{position:absolute;font-size:40px;transform:translate(-50%,-50%);z-index:6;cursor:pointer;padding:6px;animation:pop .25s ease-out}
+  @keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}}
+  /* lane */
+  .lane{position:absolute;left:0;right:0;border-bottom:3px dashed rgba(255,255,255,.35);cursor:pointer}
+  .lane .ghost-fire{position:absolute;right:20%;top:50%;transform:translateY(-50%);font-size:30px;opacity:.28;filter:grayscale(1)}
+  .lane .fire{position:absolute;right:20%;top:50%;transform:translateY(-50%);font-size:46px;animation:flick .3s infinite alternate}
+  @keyframes flick{to{transform:translateY(-50%) scale(1.12)}}
+  .threat{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:38px;pointer-events:none}
+  .city{position:absolute;right:0;top:56px;bottom:0;width:15%;background:linear-gradient(#f0d9b0,#e2c08a);border-left:5px solid #c9a77a;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:34px;z-index:3}
+  /* build */
+  .buildwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 14px 12px;gap:10px}
+  .house{width:100%;max-width:340px;height:34vh;min-height:170px}
+  #ch .house{height:auto;min-height:0}
+  .log{position:absolute;font-size:36px;pointer-events:none;z-index:8;transition:all .55s ease-in}
+  /* craft */
+  .craftwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 12px 12px;gap:12px}
+  .bench{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);border-radius:20px;padding:12px 14px}
+  .slot{width:78px;height:78px;border-radius:18px;border:3px dashed rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}
+  .slot.res{border-style:solid;background:rgba(255,255,255,.15)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;width:100%;max-width:520px}
+  .tile{background:rgba(255,255,255,.92);color:#3b2f4a;border-radius:16px;padding:8px 4px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .tile span{font-size:34px;line-height:1.1}
+  .tile.sel{outline:4px solid #ffc94d}
+  .tile.glow{animation:glow 1s infinite alternate}
+  @keyframes glow{to{box-shadow:0 0 0 6px #ffe680,0 3px 0 rgba(0,0,0,.2)}}
+  .book{width:100%;max-width:520px;background:rgba(0,0,0,.22);color:#fff;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.6}
+  .candle{font-size:70px;filter:grayscale(.8) brightness(.8);transition:all .6s}
+  .candle.lit{filter:drop-shadow(0 0 18px #ffe066) drop-shadow(0 0 40px #ffcc00)}
+  /* map */
+  .cell{position:absolute;border-radius:18px;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:42px;color:#fff;transition:transform .15s}
+  .cell small{font-size:11px;font-weight:800;opacity:.85;margin-top:2px}
+  .cell:active{transform:scale(.94)}
+  .cell.good{background:rgba(76,175,122,.65);border-color:#8ef0b4}
+  .cell.no{background:rgba(210,60,60,.55);border-color:#ff9f8a;animation:shake .4s}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen on">
+  <a class="trailbtn" href="../../">🏞️ All weeks</a>
+  <div class="hero">
+    <div class="colt" id="heroColt"></div>
+    <div><h1>Dusty the Colt</h1>
+      <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. About half a chapter each morning.</p></div>
+  </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px"><span class="mini"></span> Meet Dusty</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Dusty is a gentle little colt. In <strong>Zechariah 9:9</strong> the prophet saw the King coming to Jerusalem, <em>"lowly, and riding upon an ass, and upon a colt the foal of an ass."</em> The King didn't choose a war horse; He chose a humble little colt. That's where Dusty's name and job come from. This week Dusty walks the road to Jerusalem with you and learns how the Lord makes His people holy.</p>
+  </div>
+  <div class="modes" id="modes">
+    <button data-m="little">🐣 Little Kids</button>
+    <button data-m="big">🦅 Big Kids</button>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="panel">
+    <h3>📓 Dusty's Journal</h3>
+    <p style="margin:0 0 10px;opacity:.75;font-size:14px">Collect each day's lesson by reading and building the key verse.</p>
+    <div class="journal" id="journal"></div>
+  </div>
+  <p class="foot">Come, Follow Me · Dec 7–13 · Haggai 1–2; Zechariah 1–4; 7–14<br>
+    <button class="tiny" id="unlockAll">Parent: unlock all days</button> · <button class="tiny" id="reset">Reset progress</button></p>
+  <div id="confirmBox" class="panel" style="display:none"></div>
+</section>
+
+<section id="day" class="screen">
+  <button class="back" onclick="show('home')">← All days</button>
+  <h2 id="dTitle" style="margin-top:14px"></h2>
+  <p id="dSum" style="line-height:1.5;margin:4px 0 0"></p>
+  <div class="panel" id="readPanel">
+    <div class="step">Step 1</div>
+    <h3>📖 Read together</h3>
+    <div style="font-size:14px;opacity:.75">About half a chapter, in a few parts. Read each part out loud (take turns!), then answer Dusty's question to unlock the next part.</div>
+    <div id="parts"></div>
+  </div>
+  <div class="panel" id="lessonPanel">
+    <div class="step">Step 2</div>
+    <h3>💡 Today's lesson</h3>
+    <div id="lessonBody"></div>
+  </div>
+  <div class="panel" id="playPanel">
+    <div class="step">Step 3</div>
+    <h3>🎮 Play the level</h3>
+    <div style="font-size:14px;opacity:.75">There's a question checkpoint halfway through, so remember what you learned!</div>
+    <button class="play" id="playBtn">▶ Play Level</button>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div id="area"></div>
+  <div id="bar">
+    <button id="quit">✕</button>
+    <div id="prog"><i></i><b>❓</b></div>
+    <span class="pill" id="score">0/0</span>
+    <span class="pill" id="extra" style="display:none"></span>
+  </div>
+  <div id="hint"></div>
+  <div id="check"><div class="panel">
+    <div class="step">Dusty's checkpoint</div>
+    <h3><span class="mini"></span> Dusty asks…</h3>
+    <div class="q" id="cQ"></div><div class="opts" id="cO"></div><div class="look" id="cL"></div>
+  </div></div>
+  <div id="fail"><div class="panel">
+    <h3 id="fTitle">Almost!</h3>
+    <p id="fMsg" style="font-size:17px"></p>
+    <div class="row"><button class="ghost" onclick="show('home')">All days</button><button class="play" style="margin:0" id="fRetry">↻ Try again</button></div>
+  </div></div>
+</section>
+
+<section id="win" class="screen center">
+  <div class="bigpip" id="wIcon"></div>
+  <h2 id="wTitle"></h2>
+  <div class="stars" id="wStars"></div>
+  <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
+  <div class="panel" style="text-align:left"><div class="step">Today's lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="row">
+    <button class="ghost" id="again">↻ Play again</button>
+    <button class="play" style="margin:0" onclick="show('home')">All days</button>
+  </div>
+</section>
+
+<script>
+/* Dusty the colt: an original drawing (no human face; just a dot eye). */
+const COLT = `<path d="M13 24 Q4 30 7 42" stroke="#6f5d4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="17" y="31" width="5" height="17" rx="2.5" fill="#a8927a"/><rect x="24" y="32" width="5" height="17" rx="2.5" fill="#bba68d"/>
+ <rect x="35" y="32" width="5" height="17" rx="2.5" fill="#a8927a"/><rect x="42" y="31" width="5" height="17" rx="2.5" fill="#bba68d"/>
+ <rect x="17" y="45" width="5" height="4" rx="1.5" fill="#5a4a3a"/><rect x="24" y="46" width="5" height="4" rx="1.5" fill="#5a4a3a"/>
+ <rect x="35" y="46" width="5" height="4" rx="1.5" fill="#5a4a3a"/><rect x="42" y="45" width="5" height="4" rx="1.5" fill="#5a4a3a"/>
+ <ellipse cx="31" cy="27" rx="18" ry="10.5" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5"/>
+ <ellipse cx="31" cy="31" rx="12" ry="5" fill="#d9cbb7"/>
+ <path d="M41 25 L46 9 L54 10 L48 29 Z" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M44 24 Q45 15 49 8" stroke="#5a4a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="47" cy="3" rx="2.4" ry="6.5" transform="rotate(-18 47 3)" fill="#a8927a" stroke="#7d6a55" stroke-width="1.2"/>
+ <ellipse cx="51.5" cy="2.5" rx="2.4" ry="6.5" transform="rotate(12 51.5 2.5)" fill="#bba68d" stroke="#7d6a55" stroke-width="1.2"/>
+ <ellipse cx="54" cy="12.5" rx="9" ry="6" transform="rotate(22 54 12.5)" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5"/>
+ <ellipse cx="60" cy="16.5" rx="4.2" ry="3.6" fill="#e8dccb"/>
+ <circle cx="53" cy="10.5" r="1.7" fill="#2b2233"/>`;
+const coltSVG = (w=84) => `<svg viewBox="0 0 66 52" width="${w}" height="${Math.round(w*52/66)}" xmlns="http://www.w3.org/2000/svg" aria-label="Dusty the colt">${COLT}</svg>`;
+document.getElementById('heroColt').innerHTML = coltSVG(84);
+document.querySelectorAll('.mini').forEach(e=>e.innerHTML=coltSVG(26));
+
+/* GL helper: builds a Gospel Library URL */
+const GL = c => {
+  const [bk,...rest] = c.split(' ');
+  const slugs = { Haggai:'hag', Zechariah:'zech' };
+  return `https://www.churchofjesuschrist.org/study/scriptures/ot/${slugs[bk]||bk.toLowerCase()}/${rest.join(' ')}?lang=eng`;
+};
+
+/* KJV (public domain), pasted by script from the KJV JSON. TEXT['Book chapter'][verse] */
+const TEXT = {
+ "Zechariah 9":{9:"Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem: behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass, and upon a colt the foal of an ass.",10:"And I will cut off the chariot from Ephraim, and the horse from Jerusalem, and the battle bow shall be cut off: and he shall speak peace unto the heathen: and his dominion shall be from sea even to sea, and from the river even to the ends of the earth.",11:"As for thee also, by the blood of thy covenant I have sent forth thy prisoners out of the pit wherein is no water.",12:"Turn you to the strong hold, ye prisoners of hope: even to day do I declare that I will render double unto thee;",13:"When I have bent Judah for me, filled the bow with Ephraim, and raised up thy sons, O Zion, against thy sons, O Greece, and made thee as the sword of a mighty man.",14:"And the LORD shall be seen over them, and his arrow shall go forth as the lightning: and the Lord GOD shall blow the trumpet, and shall go with whirlwinds of the south.",15:"The LORD of hosts shall defend them; and they shall devour, and subdue with sling stones; and they shall drink, and make a noise as through wine; and they shall be filled like bowls, and as the corners of the altar.",16:"And the LORD their God shall save them in that day as the flock of his people: for they shall be as the stones of a crown, lifted up as an ensign upon his land.",17:"For how great is his goodness, and how great is his beauty! corn shall make the young men cheerful, and new wine the maids."},
+ "Haggai 1":{1:"In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the LORD by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying,",2:"Thus speaketh the LORD of hosts, saying, This people say, The time is not come, the time that the LORD’s house should be built.",3:"Then came the word of the LORD by Haggai the prophet, saying,",4:"Is it time for you, O ye, to dwell in your cieled houses, and this house lie waste?",5:"Now therefore thus saith the LORD of hosts; Consider your ways.",6:"Ye have sown much, and bring in little; ye eat, but ye have not enough; ye drink, but ye are not filled with drink; ye clothe you, but there is none warm; and he that earneth wages earneth wages to put it into a bag with holes.",7:"Thus saith the LORD of hosts; Consider your ways.",8:"Go up to the mountain, and bring wood, and build the house; and I will take pleasure in it, and I will be glorified, saith the LORD.",9:"Ye looked for much, and, lo, it came to little; and when ye brought it home, I did blow upon it. Why? saith the LORD of hosts. Because of mine house that is waste, and ye run every man unto his own house.",10:"Therefore the heaven over you is stayed from dew, and the earth is stayed from her fruit.",11:"And I called for a drought upon the land, and upon the mountains, and upon the corn, and upon the new wine, and upon the oil, and upon that which the ground bringeth forth, and upon men, and upon cattle, and upon all the labour of the hands.",12:"Then Zerubbabel the son of Shealtiel, and Joshua the son of Josedech, the high priest, with all the remnant of the people, obeyed the voice of the LORD their God, and the words of Haggai the prophet, as the LORD their God had sent him, and the people did fear before the LORD.",13:"Then spake Haggai the LORD’s messenger in the LORD’s message unto the people, saying, I am with you, saith the LORD.",14:"And the LORD stirred up the spirit of Zerubbabel the son of Shealtiel, governor of Judah, and the spirit of Joshua the son of Josedech, the high priest, and the spirit of all the remnant of the people; and they came and did work in the house of the LORD of hosts, their God,",15:"In the four and twentieth day of the sixth month, in the second year of Darius the king."},
+ "Haggai 2":{1:"In the seventh month, in the one and twentieth day of the month, came the word of the LORD by the prophet Haggai, saying,",2:"Speak now to Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, and to the residue of the people, saying,",3:"Who is left among you that saw this house in her first glory? and how do ye see it now? is it not in your eyes in comparison of it as nothing?",4:"Yet now be strong, O Zerubbabel, saith the LORD; and be strong, O Joshua, son of Josedech, the high priest; and be strong, all ye people of the land, saith the LORD, and work: for I am with you, saith the LORD of hosts:",5:"According to the word that I covenanted with you when ye came out of Egypt, so my spirit remaineth among you: fear ye not.",6:"For thus saith the LORD of hosts; Yet once, it is a little while, and I will shake the heavens, and the earth, and the sea, and the dry land;",7:"And I will shake all nations, and the desire of all nations shall come: and I will fill this house with glory, saith the LORD of hosts.",8:"The silver is mine, and the gold is mine, saith the LORD of hosts.",9:"The glory of this latter house shall be greater than of the former, saith the LORD of hosts: and in this place will I give peace, saith the LORD of hosts."},
+ "Zechariah 2":{1:"I lifted up mine eyes again, and looked, and behold a man with a measuring line in his hand.",2:"Then said I, Whither goest thou? And he said unto me, To measure Jerusalem, to see what is the breadth thereof, and what is the length thereof.",3:"And, behold, the angel that talked with me went forth, and another angel went out to meet him,",4:"And said unto him, Run, speak to this young man, saying, Jerusalem shall be inhabited as towns without walls for the multitude of men and cattle therein:",5:"For I, saith the LORD, will be unto her a wall of fire round about, and will be the glory in the midst of her.",6:"Ho, ho, come forth, and flee from the land of the north, saith the LORD: for I have spread you abroad as the four winds of the heaven, saith the LORD.",7:"Deliver thyself, O Zion, that dwellest with the daughter of Babylon.",8:"For thus saith the LORD of hosts; After the glory hath he sent me unto the nations which spoiled you: for he that toucheth you toucheth the apple of his eye.",9:"For, behold, I will shake mine hand upon them, and they shall be a spoil to their servants: and ye shall know that the LORD of hosts hath sent me.",10:"Sing and rejoice, O daughter of Zion: for, lo, I come, and I will dwell in the midst of thee, saith the LORD.",11:"And many nations shall be joined to the LORD in that day, and shall be my people: and I will dwell in the midst of thee, and thou shalt know that the LORD of hosts hath sent me unto thee.",12:"And the LORD shall inherit Judah his portion in the holy land, and shall choose Jerusalem again.",13:"Be silent, O all flesh, before the LORD: for he is raised up out of his holy habitation."},
+ "Zechariah 3":{1:"And he shewed me Joshua the high priest standing before the angel of the LORD, and Satan standing at his right hand to resist him.",2:"And the LORD said unto Satan, The LORD rebuke thee, O Satan; even the LORD that hath chosen Jerusalem rebuke thee: is not this a brand plucked out of the fire?",3:"Now Joshua was clothed with filthy garments, and stood before the angel.",4:"And he answered and spake unto those that stood before him, saying, Take away the filthy garments from him. And unto him he said, Behold, I have caused thine iniquity to pass from thee, and I will clothe thee with change of raiment.",5:"And I said, Let them set a fair mitre upon his head. So they set a fair mitre upon his head, and clothed him with garments. And the angel of the LORD stood by.",6:"And the angel of the LORD protested unto Joshua, saying,",7:"Thus saith the LORD of hosts; If thou wilt walk in my ways, and if thou wilt keep my charge, then thou shalt also judge my house, and shalt also keep my courts, and I will give thee places to walk among these that stand by.",8:"Hear now, O Joshua the high priest, thou, and thy fellows that sit before thee: for they are men wondered at: for, behold, I will bring forth my servant the BRANCH.",9:"For behold the stone that I have laid before Joshua; upon one stone shall be seven eyes: behold, I will engrave the graving thereof, saith the LORD of hosts, and I will remove the iniquity of that land in one day.",10:"In that day, saith the LORD of hosts, shall ye call every man his neighbour under the vine and under the fig tree."},
+ "Zechariah 4":{1:"And the angel that talked with me came again, and waked me, as a man that is wakened out of his sleep,",2:"And said unto me, What seest thou? And I said, I have looked, and behold a candlestick all of gold, with a bowl upon the top of it, and his seven lamps thereon, and seven pipes to the seven lamps, which are upon the top thereof:",3:"And two olive trees by it, one upon the right side of the bowl, and the other upon the left side thereof.",4:"So I answered and spake to the angel that talked with me, saying, What are these, my lord?",5:"Then the angel that talked with me answered and said unto me, Knowest thou not what these be? And I said, No, my lord.",6:"Then he answered and spake unto me, saying, This is the word of the LORD unto Zerubbabel, saying, Not by might, nor by power, but by my spirit, saith the LORD of hosts.",7:"Who art thou, O great mountain? before Zerubbabel thou shalt become a plain: and he shall bring forth the headstone thereof with shoutings, crying, Grace, grace unto it.",8:"Moreover the word of the LORD came unto me, saying,",9:"The hands of Zerubbabel have laid the foundation of this house; his hands shall also finish it; and thou shalt know that the LORD of hosts hath sent me unto you.",10:"For who hath despised the day of small things? for they shall rejoice, and shall see the plummet in the hand of Zerubbabel with those seven; they are the eyes of the LORD, which run to and fro through the whole earth. shall rejoice",11:"Then answered I, and said unto him, What are these two olive trees upon the right side of the candlestick and upon the left side thereof?",12:"And I answered again, and said unto him, What be these two olive branches which through the two golden pipes empty the golden oil out of themselves?",13:"And he answered me and said, Knowest thou not what these be? And I said, No, my lord.",14:"Then said he, These are the two anointed ones, that stand by the Lord of the whole earth."},
+ "Zechariah 8":{3:"Thus saith the LORD; I am returned unto Zion, and will dwell in the midst of Jerusalem: and Jerusalem shall be called a city of truth; and the mountain of the LORD of hosts the holy mountain.",4:"Thus saith the LORD of hosts; There shall yet old men and old women dwell in the streets of Jerusalem, and every man with his staff in his hand for very age.",5:"And the streets of the city shall be full of boys and girls playing in the streets thereof.",6:"Thus saith the LORD of hosts; If it be marvellous in the eyes of the remnant of this people in these days, should it also be marvellous in mine eyes? saith the LORD of hosts.",7:"Thus saith the LORD of hosts; Behold, I will save my people from the east country, and from the west country;",8:"And I will bring them, and they shall dwell in the midst of Jerusalem: and they shall be my people, and I will be their God, in truth and in righteousness.",12:"For the seed shall be prosperous; the vine shall give her fruit, and the ground shall give her increase, and the heavens shall give their dew; and I will cause the remnant of this people to possess all these things.",13:"And it shall come to pass, that as ye were a curse among the heathen, O house of Judah, and house of Israel; so will I save you, and ye shall be a blessing: fear not, but let your hands be strong.",14:"For thus saith the LORD of hosts; As I thought to punish you, when your fathers provoked me to wrath, saith the LORD of hosts, and I repented not:",15:"So again have I thought in these days to do well unto Jerusalem and to the house of Judah: fear ye not.",16:"These are the things that ye shall do; Speak ye every man the truth to his neighbour; execute the judgment of truth and peace in your gates:",17:"And let none of you imagine evil in your hearts against his neighbour; and love no false oath: for all these are things that I hate, saith the LORD."},
+ "Zechariah 14":{20:"In that day shall there be upon the bells of the horses, HOLINESS UNTO THE LORD; and the pots in the LORD’s house shall be like the bowls before the altar.",21:"Yea, every pot in Jerusalem and in Judah shall be holiness unto the LORD of hosts: and all they that sacrifice shall come and take of them, and seethe therein: and in that day there shall be no more the Canaanite in the house of the LORD of hosts."}
+};
+
+/* Easy verses for little readers (strict rule: short, sight words, no hard words or long names) */
+const EASY = new Set(['Haggai 1:5','Haggai 1:7','Haggai 2:8','Zechariah 2:1','Zechariah 3:3','Zechariah 8:5']);
+
+/* ─────────────── LEVELS (Monday-first) ─────────────── */
+/* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
+const LEVELS = [
+ /* 0 — Monday Dec 7 ⭐ rhythm runner */
+ { dn:'Monday', icon:'👑', title:'Behold, Thy King Cometh', ref:'Zechariah 9:9–17', star:true,
+   sum:'Zechariah saw a King coming to Jerusalem. He wasn\'t riding a war horse. He came gentle and lowly, on a young colt. Hundreds of years later, Jesus rode into Jerusalem just this way. He is the promised King who brings peace and salvation.',
+   parts:[
+    { ch:'Zechariah 9', a:9, b:11,
+      wh:[{w:'lowly',d:'humble and gentle'},{w:'a colt the foal of an ass',d:'a young baby donkey'},{w:'heathen',d:'people who do not know God yet'},{w:'dominion',d:'all the land a king rules'},{w:'pit wherein is no water',d:'a deep, dry hole'}],
+      q:'What was the King riding when he came?', o:['A colt, the foal of an ass','The horse from Jerusalem','A chariot from Ephraim','He was walking'], look:'Look again at verse 9.' },
+    { ch:'Zechariah 9', a:12, b:14,
+      wh:[{w:'strong hold',d:'a strong, safe place'},{w:'prisoners of hope',d:'people waiting and hoping to be set free'},{w:'render double',d:'give back twice as much'},{w:'whirlwinds',d:'strong spinning winds'}],
+      q:'What does the LORD call the prisoners in verse 12?', o:['Prisoners of hope','Prisoners of the pit','Sons of Greece','Mighty men'], look:'Look again at verse 12.' },
+    { ch:'Zechariah 9', a:15, b:17,
+      wh:[{w:'defend',d:'protect'},{w:'subdue',d:'win over'},{w:'flock',d:'a group of sheep that a shepherd cares for'},{w:'ensign',d:'a flag lifted up high'}],
+      q:'How will the LORD save His people in that day?', o:['As the flock of his people','With sling stones only','As bowls on the altar','With corn and new wine'], look:'Look again at verse 16.' }],
+   lesson:'Jesus Christ is the promised King. He came lowly and gentle to bring me peace.', keyRef:'Zechariah 9:9',
+   key:['Rejoice greatly, O daughter of Zion;','shout, O daughter of Jerusalem:','behold, thy King cometh unto thee:','he is just, and having salvation;','lowly, and riding upon an ass,','and upon a colt the foal of an ass.'],
+   askL:'The King rode a little colt, not a big war horse. How can you be gentle and lowly like the King today?',
+   askB:'Zechariah says the King comes "lowly" and "having salvation." Who is this King? Why do you think He came gently instead of with chariots?',
+   mid:{ q:'How did the King come to Jerusalem?', o:['Lowly, riding upon a colt','With a chariot and a battle bow','Hidden in the pit','With whirlwinds of the south'], look:'Look again at Zechariah 9:9.' },
+   motion:'rhythm', note:'🌿', goal:16,
+   bg:'linear-gradient(#8fd0ff,#ffe9c2 70%)',
+   hint:'Carry the King to Jerusalem! Tap when a 🌿 branch reaches the gold circle.',
+   win:'"Rejoice greatly… behold, thy King cometh unto thee." Dusty carried the King all the way to Jerusalem! 👑',
+   home:'How can our family "rejoice greatly" this week because our King came to us, lowly and gentle? Pick one way to do it together.' },
+
+ /* 1 — Tuesday Dec 8 */
+ { dn:'Tuesday', icon:'🪵', title:'Consider Your Ways', ref:'Haggai 1:1–15',
+   sum:'The people had come home to Jerusalem. They built nice houses for themselves but left the LORD\'s house lying waste. Through the prophet Haggai, the LORD said, "Consider your ways." He wanted them to think about where they were putting their time and work.',
+   parts:[
+    { ch:'Haggai 1', a:1, b:4,
+      wh:[{w:'Darius',d:'the king at that time'},{w:'governor',d:'a leader over a land'},{w:'cieled houses',d:'fancy houses with wood-covered walls'},{w:'lie waste',d:'sit empty and broken'}],
+      q:'What did the people say about building the LORD\'s house?', o:['The time is not come','Let us build it today','It is already finished','We do not know how'], look:'Look again at verse 2.' },
+    { ch:'Haggai 1', a:5, b:11,
+      wh:[{w:'Consider your ways',d:'think carefully about what you are doing'},{w:'earneth wages',d:'gets paid for work'},{w:'a bag with holes',d:'the money slips out and is gone'},{w:'stayed from dew',d:'held back, so no dew comes'},{w:'drought',d:'a long time with no rain'},{w:'labour',d:'hard work'}],
+      q:'What did the LORD tell the people to do in verse 8?', o:['Go up to the mountain, bring wood, and build the house','Run every man unto his own house','Sow much and bring in little','Put their wages in a bag'], look:'Look again at verse 8.' },
+    { ch:'Haggai 1', a:12, b:15,
+      wh:[{w:'remnant',d:'the people who were left'},{w:'obeyed',d:'did what they were asked'},{w:'messenger',d:'someone who brings a message'},{w:'stirred up',d:'woke up and made eager'}],
+      q:'What did the LORD tell the people after they obeyed?', o:['I am with you','You must wait longer','The time is not come','Build your own houses first'], look:'Look again at verse 13.' }],
+   lesson:'When I consider my ways and put the Lord first, He is with me and helps me.', keyRef:'Haggai 1:8',
+   key:['Go up to the mountain,','and bring wood,','and build the house;','and I will take pleasure in it,','and I will be glorified, saith the LORD.'],
+   askL:'The people built their own houses but forgot the LORD\'s house. What is one way you can put the LORD first today?',
+   askB:'"Consider your ways." If you thought carefully about how you spend your time, what would you change to put the LORD first?',
+   mid:{ q:'When the people obeyed, what did the LORD do?', o:['Stirred up their spirit, and they came and did work','Called for a drought','Let the house lie waste','Blew upon what they brought home'], look:'Look again at Haggai 1:14.' },
+   motion:'build', tapItem:'🪵', goal:40,
+   bg:'linear-gradient(#3f8fc4,#5aa86a 75%)',
+   upgrades:[
+    {name:'⛰️ Go up to the mountain', cost:8, rate:1.5},
+    {name:'🤝 All the people work', cost:18, rate:3},
+    {name:'💨 The LORD stirred up their spirit', cost:28, rate:6}],
+   hint:'Tap the 🪵 to bring wood and build the LORD\'s house! Unlock helpers as you go.',
+   win:'"Go up to the mountain, and bring wood, and build the house." They came and did work in the house of the LORD! 🏛️',
+   home:'What is one thing our family can do this week to put the LORD\'s house first?' },
+
+ /* 2 — Wednesday Dec 9 */
+ { dn:'Wednesday', icon:'🪙', title:'Be Strong, and Work', ref:'Haggai 2:1–9',
+   sum:'The new house looked small next to the first, beautiful one. Some people felt it was "as nothing." But the LORD told them to be strong and work, because He was with them. He promised to fill the house with glory and peace.',
+   parts:[
+    { ch:'Haggai 2', a:1, b:3,
+      wh:[{w:'residue',d:'the rest of the people'},{w:'glory',d:'great beauty and brightness'},{w:'in comparison',d:'when you look at them side by side'}],
+      q:'How did the new house look to the people next to the first one?', o:['As nothing','Bigger and better','Just the same','Full of gold'], look:'Look again at verse 3.' },
+    { ch:'Haggai 2', a:4, b:5,
+      wh:[{w:'covenanted',d:'made a sacred promise'},{w:'remaineth',d:'stays'}],
+      q:'What did the LORD tell all the people of the land to do?', o:['Be strong, and work','Be sad, and rest','Go back to Egypt','Wait for someone else'], look:'Look again at verse 4.' },
+    { ch:'Haggai 2', a:6, b:9,
+      wh:[{w:'shake',d:'move strongly'},{w:'desire of all nations',d:'what all people long for'},{w:'latter',d:'later, newer'},{w:'former',d:'earlier, first'}],
+      q:'Whose are the silver and the gold?', o:['The LORD\'s','The king\'s','The people\'s','All nations\''], look:'Look again at verse 8.' }],
+   lesson:'Even when my work feels small, I can be strong and keep going. The Lord is with me.', keyRef:'Haggai 2:4',
+   key:['Yet now be strong…','be strong, all ye people of the land,','saith the LORD, and work:','for I am with you,','saith the LORD of hosts'],
+   askL:'The LORD said "fear ye not." What helps you be brave when something is hard?',
+   askB:'Some people thought the new house was "as nothing." When have you felt like your effort was too small? What does the LORD say about that?',
+   mid:{ q:'What did the LORD promise to fill the house with?', o:['Glory','The dry land','The sea','Nothing'], look:'Look again at Haggai 2:7.' },
+   motion:'catch', alt:['🪙','✨'], bad:'🪨', basket:'🧺', goal:16,
+   bg:'linear-gradient(#ffe6a8,#ffd27a 55%,#e9b45a)',
+   hint:'Slide the 🧺 to catch 🪙 gold and ✨ glory for the LORD\'s house. Dodge the 🪨 rocks!',
+   win:'"The silver is mine, and the gold is mine, saith the LORD of hosts." He will fill this house with glory! ✨',
+   home:'The LORD said "be strong… and work: for I am with you." What work can each of us do this week, knowing He is with us?' },
+
+ /* 3 — Thursday Dec 10 */
+ { dn:'Thursday', icon:'🔥', title:'A Wall of Fire Round About', ref:'Zechariah 2:1–13',
+   sum:'Zechariah saw a man measuring Jerusalem. An angel said the city would be so full of people that it would have no walls. But the LORD Himself would be a wall of fire around it. His people are as precious to Him as "the apple of his eye."',
+   parts:[
+    { ch:'Zechariah 2', a:1, b:5,
+      wh:[{w:'measuring line',d:'a long rope for measuring how big something is'},{w:'breadth',d:'how wide something is'},{w:'inhabited',d:'lived in'},{w:'multitude',d:'a huge crowd'}],
+      q:'What did the LORD say He would be around Jerusalem?', o:['A wall of fire','A measuring line','Towns without walls','Another angel'], look:'Look again at verse 5.' },
+    { ch:'Zechariah 2', a:6, b:9,
+      wh:[{w:'flee',d:'run away quickly'},{w:'four winds of the heaven',d:'every direction'},{w:'spoiled',d:'robbed'},{w:'apple of his eye',d:'someone very precious that He protects'}],
+      q:'What does the LORD say His people are to Him?', o:['The apple of his eye','A spoil to their servants','The four winds','The land of the north'], look:'Look again at verse 8.' },
+    { ch:'Zechariah 2', a:10, b:13,
+      wh:[{w:'dwell',d:'live'},{w:'in the midst',d:'right in the middle'},{w:'inherit',d:'receive as His own'},{w:'habitation',d:'home'}],
+      q:'Why should the daughter of Zion sing and rejoice?', o:['The LORD will come and dwell in the midst of her','She will inherit Judah','All flesh will be silent','Many nations will go away'], look:'Look again at verse 10.' }],
+   lesson:'The Lord protects His people and wants to dwell with me. I am precious to Him.', keyRef:'Zechariah 2:10',
+   key:['Sing and rejoice,','O daughter of Zion:','for, lo, I come,','and I will dwell in the midst of thee,','saith the LORD.'],
+   askL:'The LORD called His people "the apple of his eye." That means very precious! How does it feel to know you are precious to Him?',
+   askB:'A city with no walls, but with a wall of fire from the LORD. What are ways the Lord protects our family today?',
+   mid:{ q:'What did the LORD say He would be "in the midst" of Jerusalem?', o:['The glory','A measuring line','The four winds','A man with a line'], look:'Look again at Zechariah 2:5.' },
+   motion:'lane', threats:['⚔️','🏹'], goal:14,
+   bg:'linear-gradient(#3b2f6b,#6a4fa3 50%,#c69ad8)',
+   hint:'Tap a lane to put a 🔥 wall of fire there. Stop the ⚔️ and 🏹 before they reach the city 🏘️!',
+   win:'"I… will be unto her a wall of fire round about." The city is safe! 🔥',
+   home:'The LORD says He will "dwell in the midst" of His people. What can our family do to invite Him into our home this week?' },
+
+ /* 4 — Friday Dec 11 */
+ { dn:'Friday', icon:'🤍', title:'Clean Garments', ref:'Zechariah 3:1–10',
+   sum:'In a vision, Joshua the high priest stood in dirty clothes. The LORD had the filthy garments taken away and gave him clean ones. It is a picture of how He takes away our sins. Then the LORD invited Joshua to walk in His ways and keep His charge.',
+   parts:[
+    { ch:'Zechariah 3', a:1, b:3,
+      wh:[{w:'resist',d:'fight against'},{w:'rebuke',d:'firmly say "stop!"'},{w:'a brand plucked out of the fire',d:'a stick pulled out of a fire just in time, saved'},{w:'filthy garments',d:'very dirty clothes'}],
+      q:'What was Joshua clothed with?', o:['Filthy garments','A fair mitre','Change of raiment','Fire'], look:'Look again at verse 3.' },
+    { ch:'Zechariah 3', a:4, b:7,
+      wh:[{w:'iniquity',d:'sins'},{w:'raiment',d:'clothing'},{w:'mitre',d:'a priest\'s special hat'},{w:'protested',d:'spoke very seriously'},{w:'keep my charge',d:'do the job I give you'}],
+      q:'What did the LORD cause to pass from Joshua?', o:['His iniquity','His mitre','His courts','His house'], look:'Look again at verse 4.' },
+    { ch:'Zechariah 3', a:8, b:10,
+      wh:[{w:'fellows',d:'friends who work with you'},{w:'BRANCH',d:'a name for the promised One who would come'},{w:'graving',d:'carving'},{w:'neighbour',d:'someone near you'}],
+      q:'In that day, where will every man call his neighbour?', o:['Under the vine and under the fig tree','Upon the stone','Before the angel','Into the courts'], look:'Look again at verse 10.' }],
+   lesson:'When I make and keep covenants, the Lord takes away my sins and helps me become clean and holy.', keyRef:'Zechariah 3:4',
+   key:['Behold,','I have caused thine iniquity','to pass from thee,','and I will clothe thee','with change of raiment.'],
+   askL:'The LORD gave Joshua clean new clothes! How do we feel when we say sorry and are forgiven?',
+   askB:'The LORD said, "If thou wilt walk in my ways, and if thou wilt keep my charge…" What does He promise us when we walk in His ways?',
+   mid:{ q:'What did they set upon Joshua\'s head?', o:['A fair mitre','Filthy garments','A brand from the fire','Nothing at all'], look:'Look again at Zechariah 3:5.' },
+   motion:'clean', spot:'🟤', bad:'🔥', goal:16,
+   bg:'linear-gradient(#d7ecff,#f6efff 60%,#fff)',
+   hint:'Tap the 🟤 dirty spots to make Joshua\'s garments clean. Don\'t tap the 🔥 fire!',
+   win:'"I have caused thine iniquity to pass from thee." Clean garments and a fair mitre! 🤍',
+   home:'The LORD asked Joshua to "walk in my ways." What is one of His ways our family can walk in this week?' },
+
+ /* 5 — Saturday Dec 12 */
+ { dn:'Saturday', icon:'🕎', title:'Not by Might, but by My Spirit', ref:'Zechariah 4:1–14',
+   sum:'An angel woke Zechariah and showed him a golden candlestick with seven lamps. Two olive trees gave oil for its lamps. The message: the LORD\'s work is done "not by might, nor by power, but by my spirit." Even small beginnings matter to Him.',
+   parts:[
+    { ch:'Zechariah 4', a:1, b:5,
+      wh:[{w:'waked',d:'woke up'},{w:'candlestick',d:'a lampstand that holds lamps'},{w:'bowl',d:'a round dish that holds oil'},{w:'pipes',d:'tubes that carry oil to each lamp'}],
+      q:'What did Zechariah see that was all of gold?', o:['A candlestick with seven lamps','Two olive trees','A great mountain','A plummet'], look:'Look again at verse 2.' },
+    { ch:'Zechariah 4', a:6, b:10,
+      wh:[{w:'might',d:'strength'},{w:'headstone',d:'the last, top stone of a building'},{w:'foundation',d:'the bottom part a building stands on'},{w:'despised',d:'looked down on'},{w:'plummet',d:'a weight on a string to check that a wall is straight'}],
+      q:'How does the LORD say His work is done?', o:['Not by might, nor by power, but by my spirit','By the great mountain','By the plummet alone','By shoutings'], look:'Look again at verse 6.' },
+    { ch:'Zechariah 4', a:11, b:14,
+      wh:[{w:'golden oil',d:'shining oil for the lamps'},{w:'anointed ones',d:'people chosen and blessed to do God\'s work'}],
+      q:'What came out of the two olive branches?', o:['The golden oil','Seven lamps','A headstone','A plummet'], look:'Look again at verse 12.' }],
+   lesson:'The Lord\'s work happens by His Spirit, and small things matter to Him.', keyRef:'Zechariah 4:6',
+   key:['This is the word of the LORD','unto Zerubbabel, saying,','Not by might,','nor by power,','but by my spirit,','saith the LORD of hosts.'],
+   askL:'The angel said "Not by might." That means not by being the biggest or strongest. Who helps us do hard things?',
+   askB:'"Who hath despised the day of small things?" What small things can we do that the LORD can make great?',
+   mid:{ q:'Whose hands would finish the house, says verse 9?', o:['The hands of Zerubbabel','The two olive trees','The great mountain','The seven lamps'], look:'Look again at Zechariah 4:9.' },
+   motion:'craft', goal:5,
+   bg:'linear-gradient(#2b2350,#4b3a7a 55%,#7a5aa8)',
+   hint:'Tap two things to put them together! Make 🛢️ golden oil and light the 🕎 candlestick.',
+   win:'"Not by might, nor by power, but by my spirit, saith the LORD of hosts." The candlestick shines! 🕎',
+   home:'What is one "small thing" each of us can do this week to help with the LORD\'s work?' },
+
+ /* 6 — Sunday Dec 13 */
+ { dn:'Sunday', icon:'🔔', title:'Holiness unto the Lord', ref:'Zechariah 8:3–8, 12–17; 14:20–21',
+   sum:'Zechariah saw a happy future for Jerusalem: old men and women in the streets, boys and girls playing, and people speaking truth to each other. One day even the bells on the horses will say "HOLINESS UNTO THE LORD." The Lord can make His people, and everything they do, holy.',
+   parts:[
+    { ch:'Zechariah 8', a:3, b:8,
+      wh:[{w:'a city of truth',d:'a city where people are honest'},{w:'staff',d:'a walking stick'},{w:'for very age',d:'because they are so old'},{w:'marvellous',d:'amazing'},{w:'righteousness',d:'doing what is right'}],
+      q:'Who will be playing in the streets of the city?', o:['Boys and girls','Only the old men','Only the remnant','Nobody'], look:'Look again at verse 5.' },
+    { ch:'Zechariah 8', a:12, b:17,
+      wh:[{w:'prosperous',d:'growing well'},{w:'increase',d:'a good harvest'},{w:'heathen',d:'people who do not know God'},{w:'provoked me to wrath',d:'made me very angry'},{w:'judgment of truth',d:'fair and honest decisions'},{w:'false oath',d:'a promise that is a lie'}],
+      q:'What is one of the things the LORD says "ye shall do"?', o:['Speak every man the truth to his neighbour','Love a false oath','Imagine evil in your hearts','Be a curse among the heathen'], look:'Look again at verse 16.' },
+    { ch:'Zechariah 14', a:20, b:21,
+      wh:[{w:'HOLINESS UNTO THE LORD',d:'belonging to God and set apart for Him'},{w:'bowls before the altar',d:'special dishes used in the LORD\'s house'},{w:'seethe',d:'boil, cook'}],
+      q:'What will be written upon the bells of the horses?', o:['HOLINESS UNTO THE LORD','The name of Jerusalem','Every pot','Nothing at all'], look:'Look again at verse 20.' }],
+   lesson:'The Lord can make me holy and help me make my everyday life holy too.', keyRef:'Zechariah 14:20',
+   key:['In that day','shall there be','upon the bells of the horses,','HOLINESS UNTO THE LORD;'],
+   askL:'Even the horses\' bells will say "Holiness unto the Lord"! What everyday thing could you do in a holy way today?',
+   askB:'In Zechariah 8 the LORD says "ye shall be a blessing: fear not." How can speaking truth and thinking kindly of others make our home a holy place?',
+   mid:{ q:'What does the LORD say about His people in Zechariah 8:8?', o:['They shall be my people, and I will be their God','They shall be a curse','They shall dwell in the east country','They shall be old and alone'], look:'Look again at Zechariah 8:8.' },
+   motion:'map', goal:6,
+   targets:[
+    {em:'👧',name:'boys and girls playing'},
+    {em:'👴',name:'an old man with his staff'},
+    {em:'🍇',name:'the vine giving her fruit'},
+    {em:'🤝',name:'neighbours speaking truth'},
+    {em:'🔔',name:'the bells of the horses'},
+    {em:'🍲',name:'a pot that is holiness unto the LORD'}],
+   decoys:['🏠','🌳','🧱','🌾','🪨','⛲','🏡','🌤️'],
+   bg:'linear-gradient(#f4d8a8,#e7bf7d 60%,#c99a5a)',
+   hint:'Walk the streets of Jerusalem! Find each thing Zechariah saw.',
+   win:'"HOLINESS UNTO THE LORD." Even the bells of the horses! You found it all. 🔔',
+   home:'Pick one ordinary thing our family does every day (meals, chores, getting ready). How can we do it as "holiness unto the LORD" this week?' }
+];
+
+/* ═══════════ STATE ═══════════ */
+const KEY='dusty-2026-12-07';
+let mode='little', P={};
+try{ P=JSON.parse(localStorage.getItem(KEY)||'{}'); mode=localStorage.getItem('pipMode')||'little'; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); localStorage.setItem('pipMode',mode); }catch(e){} }
+function dp(i){ return P[i]=P[i]||{read:0,verse:false,won:{}}; }
+function unlocked(i){ return P.all || i===0 || (P[i-1]&&P[i-1].verse); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ endGame(); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); if(id==='home') renderHome(); window.scrollTo(0,0); }
+
+/* Monday-first "Today": getDay() is Sunday-first (0=Sun), so shift it. */
+function todayIdx(){ return (new Date().getDay()+6)%7; }
+
+/* ═══════════ HOME ═══════════ */
+function renderHome(){
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
+  const tod=todayIdx();
+  const grid=document.getElementById('days'); grid.innerHTML='';
+  LEVELS.forEach((L,i)=>{
+    const d=dp(i), lock=!unlocked(i), done=d.verse;
+    const b=document.createElement('div');
+    b.className='day'+(lock?' locked':'')+(i===tod?' today':'')+(done?' done':'');
+    const badges=(done?'📓':'')+(d.won&&d.won.little?'🐣':'')+(d.won&&d.won.big?'🦅':'');
+    b.innerHTML=`<div class="badges">${badges}</div>
+      <div class="dn">${L.dn}${L.star?' ⭐':''}</div><div class="ic">${L.icon}</div>
+      <div class="t">${L.title}</div><div class="ref">${L.ref}</div>`+
+      (done?`<div class="redo"><button class="rr">📖 Read</button><button class="rp">🎮 Play</button></div>`:'');
+    if(!lock) b.onclick=e=>{ if(e.target.closest('.redo')) return; openDay(i); };
+    if(done){
+      b.querySelector('.rr').onclick=()=>{ dp(i).read=0; save(); openDay(i); };
+      b.querySelector('.rp').onclick=()=>{ cur=i; startGame(i); };
+    }
+    grid.appendChild(b);
+  });
+  document.getElementById('journal').innerHTML=LEVELS.map((L,i)=>{
+    const d=dp(i); return `<div class="jl${d.verse?'':' no'}">${d.verse?'✅ ':'🔒 '}<b>${L.dn}:</b> ${L.lesson}</div>`;
+  }).join('');
+  document.getElementById('unlockAll').onclick=()=>confirmAction('unlockAll');
+  document.getElementById('reset').onclick=()=>confirmAction('reset');
+}
+function confirmAction(type){
+  const box=document.getElementById('confirmBox'); box.style.display='';
+  const cancel=`<button class="ghost" onclick="document.getElementById('confirmBox').style.display='none'">Cancel</button>`;
+  box.innerHTML = type==='unlockAll'
+    ? `<p><b>Unlock all days?</b> This lets everyone explore ahead.</p><div class="row" style="margin-top:10px">${cancel}
+       <button class="play" style="margin:0;padding:12px" onclick="P.all=true;save();renderHome();document.getElementById('confirmBox').style.display='none'">Unlock all</button></div>`
+    : `<p><b>Reset all progress?</b> This cannot be undone.</p><div class="row" style="margin-top:10px">${cancel}
+       <button class="play" style="margin:0;padding:12px;background:#e63946" onclick="P={};save();renderHome();document.getElementById('confirmBox').style.display='none'">Reset</button></div>`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.modes button').forEach(b=>{ b.onclick=()=>{ mode=b.dataset.m; save(); renderHome(); }; });
+
+/* ═══════════ DAY SCREEN ═══════════ */
+let cur=0;
+function openDay(i){
+  cur=i; const L=LEVELS[i], d=dp(i);
+  document.getElementById('dTitle').textContent=`${L.icon} ${L.title}`;
+  document.getElementById('dSum').textContent=L.sum;
+  renderParts(); renderLesson();
+  const pb=document.getElementById('playBtn'); pb.disabled=!d.verse; pb.onclick=()=>startGame(i);
+  show('day');
+}
+function renderParts(){
+  const L=LEVELS[cur], d=dp(cur);
+  const box=document.getElementById('parts'); box.innerHTML='';
+  L.parts.forEach((pt,k)=>{
+    const done=k<d.read, wait=k>d.read;
+    const div=document.createElement('div');
+    div.className='part'+(done?' done':'')+(wait?' wait':'');
+    const label=`${pt.ch}:${pt.a}${pt.b!==pt.a?'–'+pt.b:''}`;
+    let vh='', anyEasy=false;
+    for(let v=pt.a;v<=pt.b;v++){
+      const t=(TEXT[pt.ch]||{})[v]; if(!t) continue;
+      const easy=EASY.has(`${pt.ch}:${v}`); if(easy) anyEasy=true;
+      vh+=`<div class="vs${easy?' easy':''}"><sup>${v}</sup> ${t}</div>`;
+    }
+    div.innerHTML=`<div class="pr">${done?'✅ ':''}Part ${k+1}: ${label}</div>`+
+      (wait?`<p style="margin:6px 0 0;font-size:14px">🔒 Answer the question above to unlock.</p>`:
+      `<div class="scripture">${vh}</div>`+
+      (anyEasy?`<div class="legend">🐣 <b>Bold blue verses</b> are great for little readers!</div>`:'')+
+      `<div class="words">📚 <b>Word help:</b> ${pt.wh.map(e=>`<b>${e.w}</b> = ${e.d}`).join(' · ')}</div>
+      <a class="gl" href="${GL(pt.ch)}" target="_blank" rel="noopener">📖 ${pt.ch} in Gospel Library</a>`);
+    if(!done&&!wait){
+      const btn=document.createElement('button'); btn.className='btn'; btn.textContent='🙋 We read it out loud! Ask me';
+      btn.onclick=()=>{ btn.remove(); askQ(div,pt,()=>{ d.read=k+1; save(); renderParts(); renderLesson(); }); };
+      div.appendChild(btn);
+    }
+    box.appendChild(div);
+  });
+}
+function askQ(box,pt,onRight){
+  const q=document.createElement('div');
+  q.innerHTML=`<p class="q">${coltSVG(26)} ${pt.q}</p><div class="opts"></div><div class="look"></div>`;
+  box.appendChild(q);
+  const opts=q.querySelector('.opts'), look=q.querySelector('.look');
+  function draw(){
+    opts.innerHTML='';
+    shuffle(pt.o).forEach(o=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(o===pt.o[0]){ b.classList.add('yes'); opts.querySelectorAll('.opt').forEach(x=>x.disabled=true); setTimeout(onRight,500); }
+        else { b.classList.add('no'); look.textContent='👀 '+pt.look+' (try again in a moment)';
+          opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          setTimeout(()=>{ look.textContent='👀 '+pt.look; draw(); },3000); }
+      };
+      opts.appendChild(b);
+    });
+  }
+  draw();
+}
+
+/* ═══════════ LESSON PANEL ═══════════ */
+function renderLesson(){
+  const L=LEVELS[cur], d=dp(cur), allRead=d.read>=L.parts.length;
+  document.getElementById('lessonPanel').classList.toggle('lock',!allRead);
+  const lb=document.getElementById('lessonBody');
+  if(!allRead){ lb.innerHTML='<p style="opacity:.6">Finish all the reading parts to unlock.</p>'; return; }
+  lb.innerHTML=`<div class="lesson">${L.lesson}</div>
+    <p style="font-weight:800;margin:14px 0 4px">Build the key verse (${L.keyRef}):</p>
+    <div class="vtarget" id="vtgt"></div><div class="chips" id="kchips"></div>
+    <p style="font-size:14px;opacity:.7;margin-top:6px">Tap the chips in the right order!</p>
+    <div class="ask" style="margin-top:14px"><b>💬 Talk about it</b>
+      <p><span class="tag l">LITTLE</span>${L.askL}</p>
+      <p><span class="tag b">BIG</span>${L.askB}</p>
+    </div>`;
+  const chips=document.getElementById('kchips'), tgt=document.getElementById('vtgt');
+  if(d.verse){ tgt.innerHTML=L.key.join(' ')+' <span style="color:var(--ok);font-weight:900">✅</span>'; tgt.classList.add('full'); document.getElementById('playBtn').disabled=false; return; }
+  let placed=0;
+  shuffle(L.key).forEach(w=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=w; chips.appendChild(c); });
+  chips.onclick=e=>{
+    const c=e.target.closest('.chip'); if(!c||c.classList.contains('used')) return;
+    if(c.textContent===L.key[placed]){
+      c.classList.add('used'); placed++; tgt.textContent=L.key.slice(0,placed).join(' ');
+      if(placed===L.key.length){ tgt.classList.add('full'); tgt.innerHTML+=' <span style="color:var(--ok);font-weight:900">✅</span>';
+        d.verse=true; save(); document.getElementById('playBtn').disabled=false; }
+    } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); setTimeout(()=>c.classList.remove('no'),450); }
+  };
+}
+
+/* ═══════════ GAME FRAMEWORK ═══════════ */
+const G={on:false,paused:false,timers:[],raf:0,lives:3,time:70};
+const big=()=>mode==='big';
+function endGame(){ G.on=false; G.timers.forEach(clearInterval); G.timers=[]; cancelAnimationFrame(G.raf);
+  const c=document.getElementById('check'); if(c) c.style.display='none'; const f=document.getElementById('fail'); if(f) f.style.display='none'; }
+function every(ms,fn){ const t=setInterval(()=>{ if(G.on&&!G.paused) fn(); },ms); G.timers.push(t); return t; }
+function loop(fn){ let last=performance.now(); const step=ts=>{ if(!G.on) return; const dt=Math.min(.05,(ts-last)/1000); last=ts; if(!G.paused) fn(dt); G.raf=requestAnimationFrame(step); }; G.raf=requestAnimationFrame(step); }
+function startGame(i){
+  cur=i; const m=LEVELS[i].motion;
+  ({rhythm:gRhythm,build:gBuild,catch:gCatch,lane:gLane,clean:gClean,craft:gCraft,map:gMap})[m](i);
+}
+/* opts: {timer:bool, lives:bool} */
+function setupGame(i,opts={}){
+  endGame();
+  const L=LEVELS[i], area=document.getElementById('area');
+  area.innerHTML=''; area.style.cssText=''; area.style.background=L.bg;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='game'));
+  G.on=true; G.paused=false; G.lives=3; G.time=70; G.opts=opts;
+  const h=document.getElementById('hint'); h.textContent=L.hint; h.style.opacity='1';
+  G.keepHint=false; setTimeout(()=>{ if(G.on&&!G.keepHint) h.style.opacity='0'; },4500);
+  document.getElementById('prog').querySelector('i').style.width='0%';
+  document.getElementById('prog').querySelector('b').textContent='❓';
+  document.getElementById('quit').onclick=()=>show('home');
+  document.getElementById('fRetry').onclick=()=>startGame(i);
+  updExtra();
+  if(big()&&opts.timer) every(1000,()=>{ G.time--; updExtra(); if(G.time<=0) fail('Time\'s up! Try again. You can do it!'); });
+  return area;
+}
+function updExtra(){
+  const x=document.getElementById('extra'), o=G.opts||{};
+  if(!big()||(!o.timer&&!o.lives)){ x.style.display='none'; return; }
+  x.style.display=''; x.textContent=(o.lives?'❤️'.repeat(Math.max(0,G.lives))+'🤍'.repeat(3-Math.max(0,G.lives))+' ':'')+(o.timer?'⏱'+G.time:'');
+}
+function loseLife(){ // Big Kids only lose hearts. Little Kids still see the red feedback, with no penalty.
+  if(!big()||!G.opts.lives) return;
+  G.lives--; updExtra(); const x=document.getElementById('extra'); x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake');
+  if(G.lives<=0) fail('Out of hearts! Try again. You can do it!');
+}
+function fail(msg){ G.on=false; G.timers.forEach(clearInterval); G.timers=[]; cancelAnimationFrame(G.raf);
+  document.getElementById('fMsg').textContent=msg; document.getElementById('fail').style.display='flex'; }
+function goalFor(i,mult=1.6){ const g=LEVELS[i].goal; return big()?Math.ceil(g*mult):g; }
+function setScore(s,g){ document.getElementById('score').textContent=`${Math.floor(s)}/${g}`;
+  document.getElementById('prog').querySelector('i').style.width=Math.min(100,s/g*100)+'%';
+  if(s>=g/2) document.getElementById('prog').querySelector('b').textContent='✅'; }
+function fx(parent,x,y,txt,color){ const e=document.createElement('div'); e.className='fx'; e.textContent=txt; if(color) e.style.color=color;
+  e.style.left=x+'px'; e.style.top=y+'px'; parent.appendChild(e); setTimeout(()=>e.remove(),800); }
+function flashBad(el){ el.classList.remove('bad-flash'); void el.offsetWidth; el.classList.add('bad-flash'); }
+/* progress helper: call each time the score changes. Pauses for the checkpoint at 50%, then wins at 100%. */
+function progress(i,s,g,st){
+  setScore(s,g);
+  if(!st.mid&&s>=g/2){ st.mid=true; checkpoint(i,()=>{}); }
+  if(s>=g&&!st.won){ st.won=true; setTimeout(()=>win(i),500); G.paused=true; }
+}
+function checkpoint(i,cb){
+  const L=LEVELS[i], m=L.mid; G.paused=true;
+  const c=document.getElementById('check'); c.style.display='flex';
+  document.getElementById('cQ').textContent=m.q; const cL=document.getElementById('cL'); cL.textContent='';
+  const cO=document.getElementById('cO');
+  function draw(){
+    cO.innerHTML='';
+    shuffle(m.o).forEach(o=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(o===m.o[0]){ b.classList.add('yes'); cO.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          setTimeout(()=>{ c.style.display='none'; G.paused=false; cb(); },600); }
+        else { b.classList.add('no'); cO.querySelectorAll('.opt').forEach(x=>x.disabled=true); cL.textContent='👀 '+m.look;
+          setTimeout(draw,3000); }
+      }; cO.appendChild(b); });
+  }
+  draw();
+}
+function win(i){
+  const L=LEVELS[i]; endGame();
+  const d=dp(i); d.won=d.won||{}; d.won[mode]=true; d.verse=true; save();
+  document.getElementById('wIcon').innerHTML=i===0?coltSVG(110)+'<div style="font-size:40px;margin-top:-10px">👑</div>':L.icon;
+  document.getElementById('wTitle').textContent=L.title;
+  document.getElementById('wStars').textContent=big()?'🦅 ⭐⭐⭐':'🐣 ⭐⭐⭐';
+  document.getElementById('wMsg').textContent=L.win;
+  document.getElementById('wLesson').textContent=L.lesson;
+  document.getElementById('wHome').textContent=L.home;
+  document.getElementById('again').onclick=()=>startGame(i);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='win')); window.scrollTo(0,0);
+}
+let AC=null; function beep(f=660,d=.09){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain();
+  o.frequency.value=f; o.type='triangle'; g.gain.value=.08; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d); }catch(e){} }
+
+/* ══════ ⭐ MONDAY: RHYTHM RUNNER (the colt carries the King to Jerusalem) ══════ */
+function gRhythm(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight, roadTop=H*0.7;
+  area.innerHTML=`<div class="stage">
+    <div class="gate" id="rgate" style="bottom:${H*0.3-4}px">
+      <svg viewBox="0 0 120 110" width="120"><rect x="0" y="30" width="120" height="80" fill="#e8d2a6" stroke="#a88b62" stroke-width="4"/>
+      ${[0,1,2,3,4].map(k=>`<rect x="${k*26}" y="16" width="16" height="16" fill="#e8d2a6" stroke="#a88b62" stroke-width="3"/>`).join('')}
+      <path d="M42 110 V70 Q60 50 78 70 V110 Z" fill="#7a5a3a"/><text x="60" y="12" text-anchor="middle" font-size="16">✦</text></svg></div>
+    <div class="road"></div><div class="roadline" id="rline"></div>
+    <div class="runner" id="runner"><span class="crown">👑</span>${coltSVG(110)}</div>
+    <div class="zone" id="zone"></div></div>`;
+  const stage=area.firstChild, gate=area.querySelector('#rgate'), runner=area.querySelector('#runner'), zone=area.querySelector('#zone'), line=area.querySelector('#rline');
+  const rx=W*0.12, zx=Math.max(rx+150,W*0.42), zy=roadTop-60;
+  runner.style.left=rx+'px'; runner.style.top=(roadTop-82)+'px';
+  zone.style.left=zx+'px'; zone.style.top=zy+'px';
+  const crowdEm=['🌿','🙌','🌿','🙌🏽','🌿','🙌🏻'];
+  const crowd=[]; for(let k=0;k<7;k++){ const c=document.createElement('div'); c.className='crowd'; c.textContent=crowdEm[k%crowdEm.length];
+    c.style.top=(roadTop+H*0.17)+'px'; stage.appendChild(c); crowd.push({el:c,x:k*(W/6)}); }
+  let score=0, notes=[], off=0;
+  const speed=big()?W*0.42:W*0.3;
+  setScore(0,goal);
+  every(big()?620:860,()=>{ if(Math.random()<.2) return;
+    const n=document.createElement('div'); n.className='note'; n.textContent=L.note; stage.appendChild(n);
+    notes.push({el:n,x:W+30,y:zy,hit:false}); });
+  loop(dt=>{
+    off=(off+speed*dt)%70; line.style.backgroundPosition=(-off)+'px 0';
+    crowd.forEach(c=>{ c.x-=speed*0.6*dt; if(c.x<-40) c.x+=W+80; c.el.style.left=c.x+'px'; });
+    notes=notes.filter(n=>{ n.x-=speed*dt; n.el.style.left=n.x+'px'; n.el.style.top=n.y+'px';
+      if(n.x<zx-60){ n.el.style.opacity='.35'; }
+      if(n.x<zx-70&&!n.missed){ n.missed=true; if(big()){ zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); loseLife(); } }
+      if(n.x<-40){ n.el.remove(); return false; } return true; });
+    gate.style.transform=`scale(${0.5+0.9*Math.min(1,score/goal)})`;
+  });
+  stage.addEventListener('pointerdown',()=>{
+    if(!G.on||G.paused) return;
+    let best=null; notes.forEach(n=>{ if(!n.missed&&Math.abs(n.x-zx)<52&&(!best||Math.abs(n.x-zx)<Math.abs(best.x-zx))) best=n; });
+    if(best){
+      best.el.remove(); notes=notes.filter(n=>n!==best); score++; beep(520+score*12);
+      zone.classList.add('hit'); setTimeout(()=>zone.classList.remove('hit'),180);
+      runner.classList.add('hop'); setTimeout(()=>runner.classList.remove('hop'),130);
+      fx(stage,zx,zy-60,['Rejoice!','Shout!','Behold!'][score%3]);
+      progress(i,score,goal,st);
+    } else { zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); fx(stage,zx,zy-60,'Wait for the 🌿','#ffd2c4'); beep(180,.12); }
+  });
+}
+
+/* ══════ TUESDAY: BUILD-UP CLICKER (bring wood, build the LORD's house) ══════ */
+function houseSVG(f){ // f = 0..1 how much is built
+  const lay=n=>f>=n; const glow=f>=1;
+  return `<svg class="house" viewBox="0 0 300 190">
+   <path d="M0 150 L60 40 L110 110 L150 60 L210 150 Z" fill="#9cc79a" opacity=".55"/><text x="54" y="58" font-size="20">🌲</text><text x="140" y="80" font-size="18">🌲</text>
+   <rect x="20" y="168" width="260" height="22" fill="#cfa86c"/>
+   ${lay(.08)?'<rect x="60" y="158" width="180" height="12" fill="#bfa27a" stroke="#8f7652" stroke-width="2"/>':'<rect x="60" y="158" width="180" height="12" fill="none" stroke="#8f7652" stroke-dasharray="6 5" stroke-width="2"/>'}
+   ${[0,1,2,3,4,5].map(k=>lay(.12+k*.1)?`<rect x="70" y="${144-k*14}" width="160" height="14" fill="${k%2?'#e6cfa0':'#dcc08c'}" stroke="#a88b62" stroke-width="2"/>`:'').join('')}
+   ${lay(.75)?'<rect x="134" y="118" width="32" height="40" rx="16" fill="#7a5a3a"/>':''}
+   ${lay(.85)?'<polygon points="60,74 150,34 240,74" fill="#e8dcc2" stroke="#a88b62" stroke-width="3"/>':''}
+   ${glow?'<circle cx="150" cy="60" r="70" fill="#fff6b0" opacity=".35"/><text x="150" y="30" text-anchor="middle" font-size="22">✨</text>':''}
+  </svg>`;
+}
+function gBuild(i){
+  const L=LEVELS[i], area=setupGame(i), goal=goalFor(i,1.4), st={};
+  const ups=L.upgrades.map(u=>({...u,bought:false}));
+  area.innerHTML=`<div class="buildwrap"><div id="bh">${houseSVG(0)}</div>
+    <div class="word-counter" id="bc">0</div><div class="word-label">pieces of wood brought to the LORD's house</div><div class="word-label" id="bw"></div>
+    <button class="tap-btn" id="bt">${L.tapItem}</button><div class="upgrades-col" id="bu"></div></div>`;
+  const bw=area.querySelector('#bw'), bh=area.querySelector('#bh'), bc=area.querySelector('#bc'), bt=area.querySelector('#bt'), bu=area.querySelector('#bu');
+  let count=0, wallet=0, rate=0, lastStage=-1;
+  const btns=ups.map(u=>{ const b=document.createElement('button'); b.className='upg-btn'; b.innerHTML=`<span>${u.name}</span><span>🪵${u.cost}</span>`;
+    b.onclick=()=>{ if(u.bought) return; if(wallet<u.cost){ flashBad(b); fx(area,innerWidth/2,b.getBoundingClientRect().top,'Need more 🪵','#ffd2c4'); return; }
+      wallet-=u.cost; u.bought=true; rate+=u.rate; b.innerHTML=`<span>${u.name}</span><span>✅</span>`; upd(); };
+    bu.appendChild(b); return b; });
+  function upd(){
+    bc.textContent=Math.floor(count); bw.textContent='🪵 '+Math.floor(wallet)+' to spend on helpers';
+    const stage=Math.floor(Math.min(1,count/goal)*20); if(stage!==lastStage){ lastStage=stage; bh.innerHTML=houseSVG(Math.min(1,count/goal)); }
+    ups.forEach((u,k)=>{ btns[k].classList.toggle('unlocked',!u.bought&&wallet>=u.cost); });
+    progress(i,count,goal,st);
+  }
+  bt.onclick=e=>{ if(!G.on||G.paused) return; count++; wallet++; beep(300+Math.random()*80,.05);
+    const r=bt.getBoundingClientRect(), hr=bh.getBoundingClientRect();
+    const log=document.createElement('div'); log.className='log'; log.textContent='🪵'; log.style.left=(r.left+r.width/2-18)+'px'; log.style.top=(r.top)+'px';
+    area.appendChild(log); requestAnimationFrame(()=>{ log.style.left=(hr.left+hr.width/2-18)+'px'; log.style.top=(hr.top+hr.height*0.6)+'px'; log.style.opacity='.2'; });
+    setTimeout(()=>log.remove(),600); upd(); };
+  loop(dt=>{ if(rate>0){ count+=rate*dt; wallet+=rate*dt; upd(); } });
+  setScore(0,goal);
+}
+
+/* ══════ WEDNESDAY: CATCH (silver, gold and glory for the house) ══════ */
+function gCatch(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight;
+  area.innerHTML=`<div class="stage"><div style="position:absolute;left:8px;bottom:8px;width:150px;opacity:.9" id="ch">${houseSVG(0)}</div>
+    <div class="bask" id="bk">${L.basket}</div></div>`;
+  const stage=area.firstChild, bk=area.querySelector('#bk'), ch=area.querySelector('#ch');
+  let bx=W/2, score=0, drops=[];
+  bk.style.left=bx+'px';
+  const move=e=>{ if(!G.on) return; bx=Math.max(40,Math.min(W-40,e.clientX)); bk.style.left=bx+'px'; };
+  stage.addEventListener('pointermove',move); stage.addEventListener('pointerdown',move);
+  every(big()?560:780,()=>{
+    const bad=Math.random()<(big()?.3:.22);
+    const el=document.createElement('div'); el.className='drop'; el.textContent=bad?L.bad:L.alt[Math.floor(Math.random()*L.alt.length)];
+    stage.appendChild(el); drops.push({el,x:30+Math.random()*(W-60),y:60,v:(big()?170:115)+Math.random()*60,bad}); });
+  loop(dt=>{
+    drops=drops.filter(d=>{ d.y+=d.v*dt; d.el.style.left=d.x+'px'; d.el.style.top=d.y+'px';
+      if(d.y>H-70&&d.y<H-20&&Math.abs(d.x-bx)<52){
+        d.el.remove();
+        if(d.bad){ flashBad(bk); bk.classList.remove('shake'); void bk.offsetWidth; bk.classList.add('shake'); fx(stage,bx,H-110,'Oops! A rock','#ffd2c4'); beep(150,.15); loseLife(); }
+        else { score++; beep(700); fx(stage,bx,H-110,'+1 '+d.el.textContent); ch.innerHTML=houseSVG(Math.min(1,score/goal)); progress(i,score,goal,st); }
+        return false; }
+      if(d.y>H+40){ d.el.remove(); return false; } return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ THURSDAY: LANE DEFENSE (the LORD a wall of fire round about) ══════ */
+function gLane(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight, n=big()?4:3, top=56, lh=(H-top)/n, cityX=W*0.85, fireX=W*0.8-23;
+  area.innerHTML=`<div class="stage"><div class="city" id="city">${Array(n).fill('🏘️').join('')}</div></div>`;
+  const stage=area.firstChild, city=area.querySelector('#city');
+  const lanes=[...Array(n)].map((_,k)=>{ const el=document.createElement('div'); el.className='lane'; el.style.top=(top+k*lh)+'px'; el.style.height=lh+'px';
+    el.innerHTML='<span class="ghost-fire">🔥</span>'; stage.appendChild(el); const ln={el,fire:0,fireEl:null};
+    el.addEventListener('pointerdown',()=>{ if(!G.on||G.paused) return;
+      if(ln.fire>0){ fx(stage,fireX+20,top+k*lh+lh/2-30,'Already burning!','#ffe7a0'); return; }
+      ln.fire=big()?2.6:3.6; ln.fireEl=document.createElement('span'); ln.fireEl.className='fire'; ln.fireEl.textContent='🔥'; el.appendChild(ln.fireEl); beep(420); });
+    return ln; });
+  let score=0, th=[];
+  every(big()?900:1350,()=>{ const k=Math.floor(Math.random()*n); const el=document.createElement('div'); el.className='threat';
+    el.textContent=L.threats[Math.floor(Math.random()*L.threats.length)]; lanes[k].el.appendChild(el);
+    th.push({el,k,x:-20,v:(big()?W*0.16:W*0.1)+Math.random()*30}); });
+  loop(dt=>{
+    lanes.forEach(ln=>{ if(ln.fire>0){ ln.fire-=dt; if(ln.fire<=0&&ln.fireEl){ ln.fireEl.remove(); ln.fireEl=null; } } });
+    th=th.filter(t=>{ t.x+=t.v*dt; t.el.style.left=t.x+'px'; const ln=lanes[t.k];
+      if(ln.fire>0&&t.x>=fireX-10){ t.el.remove(); score++; beep(760); fx(stage,fireX,top+t.k*lh+lh/2-20,'Stopped!'); progress(i,score,goal,st); return false; }
+      if(t.x>=cityX){ t.el.remove(); flashBad(city); city.classList.remove('shake'); void city.offsetWidth; city.classList.add('shake');
+        fx(stage,cityX-30,top+t.k*lh+lh/2-20,'Put a 🔥 in that lane!','#ffd2c4'); beep(150,.15); loseLife(); return false; }
+      return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ FRIDAY: CLEAN GARMENTS (tap away the filthy spots) ══════ */
+function priestSVG(f,mitre){ // f = 0..1 how clean
+  const mix=(a,b)=>Math.round(a+(b-a)*f), col=`rgb(${mix(122,252)},${mix(98,250)},${mix(70,244)})`;
+  return `<svg viewBox="0 0 200 300" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+   ${f>=1?'<ellipse cx="100" cy="150" rx="95" ry="140" fill="#fff6c0" opacity=".5"/>':''}
+   <path d="M60 90 Q100 70 140 90 L170 290 L30 290 Z" fill="${col}" stroke="#8a7a66" stroke-width="3"/>
+   <path d="M60 95 L25 190 L40 195 L72 120 Z M140 95 L175 190 L160 195 L128 120 Z" fill="${col}" stroke="#8a7a66" stroke-width="3"/>
+   <circle cx="100" cy="62" r="26" fill="#e0b48a" stroke="#a87e57" stroke-width="2"/>
+   <path d="M73 64 Q72 32 100 32 Q128 32 127 64 Q122 48 100 47 Q78 48 73 64 Z" fill="#5a4030"/>
+   ${mitre?'<path d="M74 44 Q100 0 126 44 Z" fill="#fff" stroke="#c9a54a" stroke-width="3"/><rect x="74" y="40" width="52" height="8" fill="#e8c94a"/>':''}
+  </svg>`;
+}
+function gClean(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight;
+  area.innerHTML=`<div class="stage"><div id="pr" style="position:absolute;left:50%;top:64px;bottom:10px;width:min(80vw,320px);transform:translateX(-50%)">${priestSVG(0,false)}</div>
+    <div style="position:absolute;right:6%;bottom:12%;font-size:50px">👼</div></div>`;
+  const stage=area.firstChild, pr=area.querySelector('#pr');
+  let score=0, spots=[];
+  function box(){ return pr.getBoundingClientRect(); }
+  every(big()?620:820,()=>{
+    if(spots.filter(s=>!s.bad).length>=(big()?6:5)) return;
+    const r=box(), bad=Math.random()<(big()?.25:.18);
+    const x=bad?(Math.random()<.5?r.left-10+Math.random()*40:r.right-30+Math.random()*40):r.left+r.width*(.25+Math.random()*.5);
+    const y=r.top+r.height*(.35+Math.random()*.55);
+    const el=document.createElement('div'); el.className='spot'; el.textContent=bad?L.bad:L.spot; el.style.left=x+'px'; el.style.top=y+'px';
+    stage.appendChild(el); const s={el,bad,life:bad?2.2:(big()?3.2:99)}; spots.push(s);
+    el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused) return;
+      spots=spots.filter(o=>o!==s);
+      if(bad){ flashBad(el); el.classList.add('shake'); fx(stage,x,y-40,'Not the fire!','#ffd2c4'); beep(150,.15); setTimeout(()=>el.remove(),350); loseLife(); }
+      else { el.remove(); score++; beep(760); fx(stage,x,y-30,'✨'); pr.innerHTML=priestSVG(Math.min(1,score/goal),score>=goal); progress(i,score,goal,st); }
+    });
+  });
+  loop(dt=>{ spots=spots.filter(s=>{ s.life-=dt; if(s.life<=0){ s.el.remove(); return false; } return true; }); });
+  setScore(0,goal);
+}
+
+/* ══════ SATURDAY: CRAFTING (combine to light the golden candlestick) ══════ */
+function gCraft(i){
+  const L=LEVELS[i], area=setupGame(i), goal=L.goal, st={};
+  const T={olive:['🫒','Olive'],tree:['🌳','Tree'],gold:['🪙','Gold'],fire:['🔥','Fire'],might:['💪','Might'],
+    branch:['🌿','Olive branch'],bowl:['🥣','Golden bowl'],oil:['🛢️','Golden oil'],stick:['🕎','Candlestick'],lit:['✨','Seven lamps shine']};
+  const R=[['tree','olive','branch'],['gold','fire','bowl'],['branch','bowl','oil'],['gold','bowl','stick'],['stick','oil','lit']];
+  let have=['olive','tree','gold','fire','might'], sel=null, found=0, idle=0;
+  area.innerHTML=`<div class="craftwrap"><div class="candle" id="cd">🕎</div>
+    <div class="bench"><div class="slot" id="s1"></div><b style="color:#fff;font-size:26px">+</b><div class="slot" id="s2"></div><b style="color:#fff;font-size:26px">=</b><div class="slot res" id="s3">?</div></div>
+    <div class="tiles" id="tl"></div><div class="book" id="bk"></div></div>`;
+  const tl=area.querySelector('#tl'), s1=area.querySelector('#s1'), s2=area.querySelector('#s2'), s3=area.querySelector('#s3'), bk=area.querySelector('#bk'), cd=area.querySelector('#cd');
+  function book(){ bk.innerHTML='📜 Discoveries: '+R.map(r=>have.includes(r[2])?`${T[r[2]][0]} ${T[r[2]][1]}`:'❔').join(' · '); }
+  function nextPair(){ return R.find(r=>!have.includes(r[2])); }
+  function draw(){
+    tl.innerHTML=''; const np=nextPair();
+    have.forEach(k=>{ const b=document.createElement('button'); b.className='tile'+(sel===k?' sel':''); b.innerHTML=`<span>${T[k][0]}</span>${T[k][1]}`;
+      if(!big()&&idle>6&&np&&(k===np[0]||k===np[1])) b.classList.add('glow');
+      b.onclick=()=>pick(k,b); tl.appendChild(b); });
+    book();
+  }
+  function pick(k,b){
+    if(!G.on||G.paused) return; idle=0;
+    if(k==='might'){ flashBad(b); b.classList.add('shake'); s3.textContent='❌'; fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,'Not by might!','#ffd2c4'); beep(150,.15); sel=null; s1.textContent=''; setTimeout(draw,400); return; }
+    if(!sel){ sel=k; s1.textContent=T[k][0]; s2.textContent=''; s3.textContent='?'; draw(); return; }
+    if(sel===k){ sel=null; s1.textContent=''; draw(); return; }
+    s2.textContent=T[k][0];
+    const r=R.find(r=>(r[0]===sel&&r[1]===k)||(r[0]===k&&r[1]===sel));
+    if(r&&!have.includes(r[2])){
+      have.push(r[2]); found++; s3.textContent=T[r[2]][0]; beep(600+found*80,.15);
+      fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,'New: '+T[r[2]][1]+'!');
+      if(r[2]==='lit') cd.classList.add('lit');
+      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },900);
+      progress(i,found,goal,st);
+    } else {
+      s3.textContent=r?'✅':'❌'; const bench=area.querySelector('.bench'); flashBad(bench); bench.classList.remove('shake'); void bench.offsetWidth; bench.classList.add('shake');
+      fx(area,innerWidth/2,bench.getBoundingClientRect().top,r?'Already found that one':'Hmm, try another pair','#ffd2c4'); beep(220,.1);
+      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },700);
+    }
+  }
+  every(1000,()=>{ idle++; if(idle===7) draw(); });
+  draw(); setScore(0,goal);
+}
+
+/* ══════ SUNDAY: EXPLORE THE CITY (find what Zechariah saw) ══════ */
+function gMap(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true}), goal=goalFor(i,1.25), st={};
+  const W=innerWidth, H=innerHeight, hint=document.getElementById('hint'); G.keepHint=true;
+  const streets=['Gate Street','Well Lane','Olive Row','Market Way','Temple Road','Vine Lane','Potters\' Row','Horse Gate','Water Street'];
+  let found=0, order=shuffle(L.targets);
+  function round(){
+    if(!G.on) return;
+    const t=order[found%order.length];
+    hint.textContent=`Find: ${t.em} ${t.name}`; hint.style.opacity='1';
+    area.innerHTML=''; const stage=document.createElement('div'); stage.className='stage'; area.appendChild(stage);
+    const cw=(W-24)/3, chh=(H-150)/3, gi=Math.floor(Math.random()*9), dec=shuffle(L.decoys), sts=shuffle(streets);
+    for(let k=0;k<9;k++){
+      const c=document.createElement('div'); c.className='cell'; c.style.left=(12+(k%3)*cw)+'px'; c.style.top=(130+Math.floor(k/3)*chh)+'px';
+      c.style.width=(cw-8)+'px'; c.style.height=(chh-8)+'px'; c.innerHTML=`🚪<small>${sts[k]}</small>`;
+      const good=k===gi, em=good?t.em:dec[k%dec.length];
+      c.onclick=()=>{ if(!G.on||G.paused||c.classList.contains('good')) return;
+        c.innerHTML=`${em}<small>${sts[k]}</small>`;
+        if(good){ c.classList.add('good'); found++; beep(760); fx(stage,parseFloat(c.style.left)+cw/2,parseFloat(c.style.top)+10,'Found it!');
+          progress(i,found,goal,st); if(found<goal) setTimeout(()=>{ if(G.on) round(); },800); }
+        else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); fx(stage,parseFloat(c.style.left)+cw/2,parseFloat(c.style.top)+10,'Not here','#ffd2c4'); beep(180,.12);
+          setTimeout(()=>{ c.classList.remove('no'); c.innerHTML=`🚪<small>${sts[k]}</small>`; },650); }
+      };
+      stage.appendChild(c);
+    }
+  }
+  round(); setScore(0,goal);
+}
+
+/* ═══════════ SERVICE WORKER ═══════════ */
+renderHome();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>
