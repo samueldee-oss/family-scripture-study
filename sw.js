@@ -1,7 +1,7 @@
 // Offline support. Pages load from the network when online (so new weeks show up
 // right away) and fall back to the saved copy when offline.
 // When you add a week, add its folder to PAGES and bump VERSION.
-const VERSION = 'trail-v7';
+const VERSION = 'trail-v8';
 const PAGES = [
   './',
   'weeks/2026-11-02-pip-the-watchman/',
