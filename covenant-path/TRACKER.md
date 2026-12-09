@@ -311,3 +311,8 @@ Notes:
 - **Home Screen app (Dec 5):** its own `manifest.webmanifest` ("Covenant Path"), icons in `icons/`
   (temple at the top of the path, dove at the start, Bea), and `sw.js` scoped to the folder — separate from
   Scripture Trail. Live link after the PR is merged: the repo's site address + `/covenant-path/`.
+
+## Dark mode (Dec 9, 2026)
+- Same as the Scripture Trail weekly games: a "🌙 Dark mode" switch at the top right, off by default, hidden during play.
+- Uses the same saved setting (`scripture-trail-dark`), so turning it on in either app turns it on in both (same site).
+- Extra dark colors added for Covenant Path parts (day cards, temple banner, intro, steps, game cards and bins).
