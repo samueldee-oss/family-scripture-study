@@ -420,7 +420,7 @@ const TEXT = {
 };
 
 /* Easy verses for little readers (strict rule: short, sight words, no hard words or long names) */
-const EASY = new Set(['Malachi 3:9','Malachi 4:5']);
+const EASY = new Set(['Malachi 4:5']);
 
 /* ─────────────── LEVELS (Monday-first) ─────────────── */
 /* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
@@ -463,7 +463,7 @@ const LEVELS = [
       wh:[{w:'for nought',d:'for nothing, without being paid'},{w:'kindle',d:'light a fire'},{w:'Gentiles',d:'people from other nations'},{w:'incense',d:'sweet-smelling smoke offered to God'},{w:'pure',d:'clean, with nothing bad mixed in'},{w:'heathen',d:'people who do not know God yet'}],
       q:'What kind of offering will be given to the LORD\'s name in every place?', o:['A pure offering','A polluted offering','A lame offering','No offering'], look:'Look again at verse 11.' }],
    lesson:'The Lord asks me to give Him my best: a pure offering from my heart.', keyRef:'Malachi 1:11',
-   key:['in every place','incense shall be offered','unto my name,','and a pure offering:'],
+   key:['…in every place','incense shall be offered','unto my name,','and a pure offering:'],
    askL:'The people gave the LORD the animals they didn\'t want. What is something good you can give Heavenly Father today, like your best try or a kind heart?',
    askB:'The LORD asked, "offer it now unto thy governor; will he be pleased with thee?" Why does the LORD want our best and not our leftovers? What could a "pure offering" look like for you this week?',
    mid:{ q:'What did the LORD say about offering the blind and the lame?', o:['Is it not evil?','It is very good','It is a pure offering','The governor will be pleased'], look:'Look again at Malachi 1:8.' },
@@ -490,7 +490,7 @@ const LEVELS = [
    key:['The law of truth','was in his mouth,','…he walked with me','in peace and equity,','and did turn many','away from iniquity.'],
    askL:'Levi said true and kind words. What kind words can you say to someone in our family today?',
    askB:'Verse 10 asks, "Have we not all one father? hath not one God created us?" How should that change the way we treat our brothers and sisters, and everyone else?',
-   mid:{ q:'Who created us, says Malachi 2:10?', o:['One God','The priests','Levi','Jacob'], look:'Look again at Malachi 2:10.' },
+   mid:{ q:'Who created us, says Malachi 2:10?', o:['One God','The priests','Levi','The messenger'], look:'Look again at Malachi 2:10.' },
    motion:'talk', goal:3,
    people:['🧑‍🌾','👩','👨‍🦳','🧒','👵','🧔'],
    lines:[
@@ -524,13 +524,13 @@ const LEVELS = [
    askB:'Silver gets purer in the refiner\'s fire. How can hard things help us grow closer to the Lord? Why does it help to know He says "I change not"?',
    mid:{ q:'Who shall suddenly come to his temple?', o:['The Lord, whom ye seek','The sorcerers','The hireling','The stranger'], look:'Look again at Malachi 3:1.' },
    motion:'craft', goal:4,
-   items:{ore:['🪨','Rough ore'],fire:['🔥','Refiner\'s fire'],soap:['🧼','Fullers\' soap'],heart:['🤍','A willing heart'],words:['🗯️','Wearied words'],
-     silver:['🪙','Pure silver'],gold:['👑','Gold'],clean:['🫧','Clean heart'],offer:['🎁','An offering in righteousness']},
-   recipes:[['ore','fire','silver'],['silver','fire','gold'],['heart','soap','clean'],['gold','clean','offer']],
-   start:['ore','fire','soap','heart','words'], decoy:'words', decoyMsg:'Those words weary the LORD!', final:'offer', glow:'🏛️',
+   items:{ore:['🪨','Silver ore'],fire:['🔥','Refiner\'s fire'],soap:['🧼','Fullers\' soap'],nugget:['🟡','Gold ore'],cloth:['🧶','Wool cloth'],words:['🗯️','Wearied words'],
+     silver:['🪙','Pure silver'],gold:['👑','Pure gold'],clean:['🤍','Washed white'],offer:['🎁','An offering in righteousness']},
+   recipes:[['ore','fire','silver'],['nugget','fire','gold'],['cloth','soap','clean'],['gold','silver','offer']],
+   start:['ore','nugget','fire','soap','cloth','words'], decoy:'words', decoyMsg:'Those words weary the LORD!', final:'offer', glow:'🏛️',
    bg:'linear-gradient(#3a2418,#7a3b1f 55%,#c9682e)',
-   hint:'Tap two things to put them together! Use the 🔥 refiner\'s fire to make 🪙 pure silver, then an 🎁 offering for the LORD.',
-   win:'"Then shall the offering of Judah and Jerusalem be pleasant unto the LORD." Pure silver and gold, and a clean heart! 🪙',
+   hint:'Tap two things to put them together! Use the 🔥 refiner\'s fire to make 🪙 pure silver and 👑 pure gold, then an 🎁 offering for the LORD.',
+   win:'"Then shall the offering of Judah and Jerusalem be pleasant unto the LORD." Pure silver and pure gold, an offering in righteousness! 🪙',
    home:'The LORD says "I change not." How does it help our family to know He will always be the same?' },
 
  /* 4 — Friday Dec 18 ⭐ fetch adventure (tithes to the storehouse) */
