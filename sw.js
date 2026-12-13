@@ -1,7 +1,7 @@
 // Offline support. Pages load from the network when online (so new weeks show up
 // right away) and fall back to the saved copy when offline.
 // When you add a week, add its folder to PAGES and bump VERSION.
-const VERSION = 'trail-v8';
+const VERSION = 'trail-v9';
 const PAGES = [
   './',
   'weeks/2026-11-02-pip-the-watchman/',
@@ -10,6 +10,7 @@ const PAGES = [
   'weeks/2026-11-23-wally-the-whale/',
   'weeks/2026-11-30-mika-the-dove/',
   'weeks/2026-12-07-dusty-the-colt/',
+  'weeks/2026-12-14-clover-the-calf/',
 ];
 const CORE = [...PAGES, 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 

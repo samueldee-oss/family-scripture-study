@@ -130,7 +130,10 @@ const WEEKS = [
     scene:'mika', url:'weeks/2026-11-30-mika-the-dove/' },
   { start:'2026-12-07', end:'2026-12-13', dates:'Dec 7–13, 2026',
     title:'Dusty the Colt', mascot:'🫏', art:'colt', ref:'Haggai 1–2; Zechariah 1–4; 7–14',
-    scene:'zech', url:'weeks/2026-12-07-dusty-the-colt/' }
+    scene:'zech', url:'weeks/2026-12-07-dusty-the-colt/' },
+  { start:'2026-12-14', end:'2026-12-20', dates:'Dec 14–20, 2026',
+    title:'Clover the Calf', mascot:'🐄', art:'calf', ref:'Malachi',
+    scene:'malachi', url:'weeks/2026-12-14-clover-the-calf/' }
 ];
 /* Dusty is drawn (not an emoji) so he shows on every device. No human face, just a dot eye. */
 const COLT = `<path d="M13 24 Q4 30 7 42" stroke="#6f5d4a" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -147,8 +150,26 @@ const COLT = `<path d="M13 24 Q4 30 7 42" stroke="#6f5d4a" stroke-width="4" fill
  <ellipse cx="54" cy="12.5" rx="9" ry="6" transform="rotate(22 54 12.5)" fill="#bba68d" stroke="#7d6a55" stroke-width="1.5"/>
  <ellipse cx="60" cy="16.5" rx="4.2" ry="3.6" fill="#e8dccb"/>
  <circle cx="53" cy="10.5" r="1.7" fill="#2b2233"/>`;
-const ART = { colt:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${COLT}</g>` };
-const artIcon = w => w.art ? `<svg viewBox="0 0 66 52" width="44" height="35">${COLT}</svg>` : w.mascot;
+/* Clover is drawn too (no human face, just a dot eye). */
+const CALF = `<path d="M13 24 Q5 28 7 38" stroke="#8a6a4a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="7" cy="39" r="2.6" fill="#8a5a3a"/>
+ <rect x="17" y="31" width="5" height="16" rx="2.5" fill="#efe8dc" stroke="#9c8a74" stroke-width="1"/><rect x="24" y="32" width="5" height="16" rx="2.5" fill="#fbf8f2" stroke="#9c8a74" stroke-width="1"/>
+ <rect x="35" y="32" width="5" height="16" rx="2.5" fill="#efe8dc" stroke="#9c8a74" stroke-width="1"/><rect x="42" y="31" width="5" height="16" rx="2.5" fill="#fbf8f2" stroke="#9c8a74" stroke-width="1"/>
+ <rect x="17" y="44" width="5" height="4" rx="1.5" fill="#4a3a2e"/><rect x="24" y="45" width="5" height="4" rx="1.5" fill="#4a3a2e"/>
+ <rect x="35" y="45" width="5" height="4" rx="1.5" fill="#4a3a2e"/><rect x="42" y="44" width="5" height="4" rx="1.5" fill="#4a3a2e"/>
+ <ellipse cx="31" cy="27" rx="18" ry="10.5" fill="#fbf8f2" stroke="#9c8a74" stroke-width="1.5"/>
+ <ellipse cx="25" cy="24" rx="6" ry="4.5" fill="#9a6440"/><ellipse cx="37" cy="30" rx="4.5" ry="3.2" fill="#9a6440"/><ellipse cx="18" cy="30" rx="2.6" ry="2" fill="#9a6440"/>
+ <path d="M41 25 L46 13 L54 15 L48 30 Z" fill="#fbf8f2" stroke="#9c8a74" stroke-width="1.5" stroke-linejoin="round"/>
+ <ellipse cx="47" cy="10.5" rx="5.5" ry="2.4" transform="rotate(-18 47 10.5)" fill="#9a6440" stroke="#7a4e30" stroke-width="1"/>
+ <ellipse cx="50.5" cy="7" rx="1.5" ry="2.2" fill="#e9dcb8"/><ellipse cx="54.5" cy="6.8" rx="1.5" ry="2.2" fill="#e9dcb8"/>
+ <ellipse cx="54" cy="13.5" rx="8.6" ry="6.8" fill="#fbf8f2" stroke="#9c8a74" stroke-width="1.5"/>
+ <ellipse cx="52" cy="11" rx="3.2" ry="2.4" fill="#9a6440"/>
+ <ellipse cx="60.5" cy="17" rx="4.6" ry="3.8" fill="#f4b9ad" stroke="#c98d82" stroke-width="1"/>
+ <circle cx="61.3" cy="16.4" r=".8" fill="#a0605a"/>
+ <circle cx="56" cy="11.6" r="1.7" fill="#2b2233"/>`;
+const ARTSVG = { colt:COLT, calf:CALF };
+const ART = { colt:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${COLT}</g>`,
+              calf:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${CALF}</g>` };
+const artIcon = w => w.art ? `<svg viewBox="0 0 66 52" width="44" height="35">${ARTSVG[w.art]}</svg>` : w.mascot;
 
 /* ===== landscape ===== */
 const SEG = 420, H = 340, GROUND = 250;
@@ -290,13 +311,29 @@ const SCENES = {
     <text x="${x+200}" y="${GROUND+66}" font-size="20">🌿</text><text x="${x+330}" y="${GROUND+50}" font-size="20">🌿</text>
     <!-- horse bells: HOLINESS UNTO THE LORD (Zechariah 14:20) -->
     <text x="${x+20}" y="${GROUND-12}" font-size="22">🔔</text>`,
+  malachi: x => `
+    <!-- Jerusalem, and the windows of heaven open above it (Malachi 3:10) -->
+    ${jerusalem(x, 390, 0.9)}
+    <g opacity=".95">${[0,1,2].map(k=>`<rect x="${x+180+k*44}" y="70" width="32" height="30" rx="4" fill="#fffbe0" stroke="#e7c35a" stroke-width="3"/><path d="M${x+196+k*44} 70 V100 M${x+180+k*44} 85 H${x+212+k*44}" stroke="#e7c35a" stroke-width="2"/>`).join('')}</g>
+    <text x="${x+196}" y="126" font-size="16">✨</text><text x="${x+246}" y="138" font-size="14">✨</text><text x="${x+286}" y="124" font-size="16">✨</text>
+    <!-- the storehouse with a sheaf for the tithe -->
+    <rect x="${x+250}" y="${GROUND-58}" width="74" height="58" fill="#f4ecdc" stroke="#cdbb98" stroke-width="3"/>
+    <polygon points="${x+244},${GROUND-58} ${x+287},${GROUND-84} ${x+330},${GROUND-58}" fill="#e8dcc2" stroke="#cdbb98" stroke-width="3"/>
+    <rect x="${x+277}" y="${GROUND-30}" width="20" height="30" rx="3" fill="#8a6d47"/>
+    <text x="${x+332}" y="${GROUND+4}" font-size="22">🌾</text>
+    <!-- the stall the calves leap out of (Malachi 4:2) -->
+    <rect x="${x+30}" y="${GROUND-54}" width="70" height="54" fill="#c86b4a" stroke="#8a4630" stroke-width="3"/>
+    <polygon points="${x+24},${GROUND-54} ${x+65},${GROUND-82} ${x+106},${GROUND-54}" fill="#a9503a" stroke="#8a4630" stroke-width="3"/>
+    <path d="M${x+48} ${GROUND} V${GROUND-30} H${x+82} V${GROUND} M${x+48} ${GROUND-30} L${x+82} ${GROUND} M${x+82} ${GROUND-30} L${x+48} ${GROUND}" stroke="#fff3e6" stroke-width="3" fill="none"/>
+    <!-- hearts turned to families (Malachi 4:6) and the vine -->
+    <text x="${x+200}" y="${GROUND+64}" font-size="18">❤️</text><text x="${x+360}" y="${GROUND+40}" font-size="22">🍇</text>`,
   generic: x => `
     ${jerusalem(x, 390, 0.5)}
     <text x="${x+60}" y="${GROUND-6}" font-size="44">🌳</text>
     <text x="${x+300}" y="${GROUND-2}" font-size="36">🌲</text>
     <text x="${x+200}" y="${GROUND+40}" font-size="22">🌼</text>`
 };
-const MASCOT_AT = { ezekiel:{dx:115,y:GROUND-118}, daniel:{dx:92,y:GROUND-100}, hosea:{dx:88,y:GROUND-82}, jonah:{dx:190,y:GROUND+28}, mika:{dx:300,y:GROUND-108}, zech:{dx:60,y:GROUND+44} };
+const MASCOT_AT = { ezekiel:{dx:115,y:GROUND-118}, daniel:{dx:92,y:GROUND-100}, hosea:{dx:88,y:GROUND-82}, jonah:{dx:190,y:GROUND+28}, mika:{dx:300,y:GROUND-108}, zech:{dx:60,y:GROUND+44}, malachi:{dx:120,y:GROUND+40} };
 function mascotPos(w,i){ const m=MASCOT_AT[w.scene]||{dx:210,y:GROUND-60}; return {x:i*SEG+m.dx,y:m.y}; }
 
 function thisWeek(w){ const t=new Date(); t.setHours(12); return t>=new Date(w.start+'T00:00') && t<=new Date(w.end+'T23:59'); }
