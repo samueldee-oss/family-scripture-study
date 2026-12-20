@@ -133,7 +133,10 @@ const WEEKS = [
     scene:'zech', url:'weeks/2026-12-07-dusty-the-colt/' },
   { start:'2026-12-14', end:'2026-12-20', dates:'Dec 14–20, 2026',
     title:'Clover the Calf', mascot:'🐄', art:'calf', ref:'Malachi',
-    scene:'malachi', url:'weeks/2026-12-14-clover-the-calf/' }
+    scene:'malachi', url:'weeks/2026-12-14-clover-the-calf/' },
+  { start:'2026-12-21', end:'2026-12-27', dates:'Dec 21–27, 2026',
+    title:'Lumi the Lamb', mascot:'🐑', art:'lamb', ref:'Christmas: Genesis 22; Psalm 23; Isaiah 9; Luke 2',
+    scene:'christmas', url:'weeks/2026-12-21-lumi-the-lamb/' }
 ];
 /* Dusty is drawn (not an emoji) so he shows on every device. No human face, just a dot eye. */
 const COLT = `<path d="M13 24 Q4 30 7 42" stroke="#6f5d4a" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -166,9 +169,22 @@ const CALF = `<path d="M13 24 Q5 28 7 38" stroke="#8a6a4a" stroke-width="3" fill
  <ellipse cx="60.5" cy="17" rx="4.6" ry="3.8" fill="#f4b9ad" stroke="#c98d82" stroke-width="1"/>
  <circle cx="61.3" cy="16.4" r=".8" fill="#a0605a"/>
  <circle cx="56" cy="11.6" r="1.7" fill="#2b2233"/>`;
-const ARTSVG = { colt:COLT, calf:CALF };
+/* Lumi is drawn too (no human face, just a dot eye). */
+const LAMB = `<path d="M12 26 Q6 27 7 33" stroke="#cfc4b4" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="18" y="32" width="4.5" height="15" rx="2.2" fill="#6b5a4e"/><rect x="25" y="33" width="4.5" height="15" rx="2.2" fill="#7d6b5e"/>
+ <rect x="36" y="33" width="4.5" height="15" rx="2.2" fill="#6b5a4e"/><rect x="43" y="32" width="4.5" height="15" rx="2.2" fill="#7d6b5e"/>
+ <g fill="#fffdf8" stroke="#d8cfc2" stroke-width="1.4">
+  <circle cx="17" cy="25" r="7"/><circle cx="24" cy="19" r="7.5"/><circle cx="33" cy="18" r="7.5"/><circle cx="42" cy="21" r="7"/>
+  <circle cx="20" cy="31" r="7"/><circle cx="30" cy="32" r="7.5"/><circle cx="40" cy="30" r="7"/><circle cx="30" cy="25" r="8"/></g>
+ <ellipse cx="47" cy="16" rx="5.5" ry="2.6" transform="rotate(-25 47 16)" fill="#e7cdbb" stroke="#b9a08e" stroke-width="1"/>
+ <ellipse cx="53.5" cy="18.5" rx="7.2" ry="6.4" fill="#f3e4d4" stroke="#b9a08e" stroke-width="1.4"/>
+ <g fill="#fffdf8" stroke="#d8cfc2" stroke-width="1"><circle cx="50" cy="12.5" r="3.2"/><circle cx="54.5" cy="11.8" r="3"/></g>
+ <ellipse cx="59" cy="21" rx="2.6" ry="2" fill="#e9b7a8"/>
+ <circle cx="55.5" cy="17.2" r="1.6" fill="#2b2233"/>`;
+const ARTSVG = { colt:COLT, calf:CALF, lamb:LAMB };
 const ART = { colt:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${COLT}</g>`,
-              calf:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${CALF}</g>` };
+              calf:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${CALF}</g>`,
+              lamb:(x,y,w)=>`<g transform="translate(${x},${y-w*0.79}) scale(${w/66})">${LAMB}</g>` };
 const artIcon = w => w.art ? `<svg viewBox="0 0 66 52" width="44" height="35">${ARTSVG[w.art]}</svg>` : w.mascot;
 
 /* ===== landscape ===== */
@@ -327,13 +343,29 @@ const SCENES = {
     <path d="M${x+48} ${GROUND} V${GROUND-30} H${x+82} V${GROUND} M${x+48} ${GROUND-30} L${x+82} ${GROUND} M${x+82} ${GROUND-30} L${x+48} ${GROUND}" stroke="#fff3e6" stroke-width="3" fill="none"/>
     <!-- hearts turned to families (Malachi 4:6) and the vine -->
     <text x="${x+200}" y="${GROUND+64}" font-size="18">❤️</text><text x="${x+360}" y="${GROUND+40}" font-size="22">🍇</text>`,
+  christmas: x => `
+    <!-- Bethlehem at night under the star (Matthew 2; Luke 2) -->
+    <rect x="${x}" y="0" width="420" height="${GROUND}" fill="#2c3a72" opacity=".35"/>
+    <text x="${x+300}" y="60" font-size="34">⭐</text>
+    <path d="M${x+312} 70 L ${x+290} ${GROUND-60}" stroke="#fff3b0" stroke-width="3" opacity=".6"/>
+    ${jerusalem(x, 380, 0.6)}
+    <!-- stable with a manger -->
+    <polygon points="${x+240},${GROUND-56} ${x+292},${GROUND-92} ${x+344},${GROUND-56}" fill="#8a6d47" stroke="#5e4630" stroke-width="3"/>
+    <rect x="${x+250}" y="${GROUND-56}" width="84" height="56" fill="#b08a5a" stroke="#5e4630" stroke-width="3"/>
+    <rect x="${x+272}" y="${GROUND-26}" width="40" height="16" rx="3" fill="#e8c98f" stroke="#5e4630" stroke-width="2"/>
+    <text x="${x+284}" y="${GROUND-14}" font-size="14">👶</text>
+    <!-- shepherds' field with sheep, and the still waters (Psalm 23) -->
+    <text x="${x+40}" y="${GROUND+30}" font-size="22">🐑</text><text x="${x+80}" y="${GROUND+44}" font-size="18">🐑</text>
+    <text x="${x+150}" y="${GROUND-10}" font-size="24">🧑‍🌾</text>
+    <path d="M${x+170} ${GROUND+70} Q ${x+230} ${GROUND+56} ${x+300} ${GROUND+74}" stroke="#5bb8ef" stroke-width="10" fill="none" opacity=".7"/>
+    <text x="${x+60}" y="${GROUND-40}" font-size="26">✨</text>`,
   generic: x => `
     ${jerusalem(x, 390, 0.5)}
     <text x="${x+60}" y="${GROUND-6}" font-size="44">🌳</text>
     <text x="${x+300}" y="${GROUND-2}" font-size="36">🌲</text>
     <text x="${x+200}" y="${GROUND+40}" font-size="22">🌼</text>`
 };
-const MASCOT_AT = { ezekiel:{dx:115,y:GROUND-118}, daniel:{dx:92,y:GROUND-100}, hosea:{dx:88,y:GROUND-82}, jonah:{dx:190,y:GROUND+28}, mika:{dx:300,y:GROUND-108}, zech:{dx:60,y:GROUND+44}, malachi:{dx:120,y:GROUND+40} };
+const MASCOT_AT = { ezekiel:{dx:115,y:GROUND-118}, daniel:{dx:92,y:GROUND-100}, hosea:{dx:88,y:GROUND-82}, jonah:{dx:190,y:GROUND+28}, mika:{dx:300,y:GROUND-108}, zech:{dx:60,y:GROUND+44}, malachi:{dx:120,y:GROUND+40}, christmas:{dx:190,y:GROUND+40} };
 function mascotPos(w,i){ const m=MASCOT_AT[w.scene]||{dx:210,y:GROUND-60}; return {x:i*SEG+m.dx,y:m.y}; }
 
 function thisWeek(w){ const t=new Date(); t.setHours(12); return t>=new Date(w.start+'T00:00') && t<=new Date(w.end+'T23:59'); }

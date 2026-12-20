@@ -13,7 +13,8 @@ week's friend to play that week's game.
 | 🐋 Wally the Whale — Amos, Obadiah, Jonah (Nov 23–29, 2026) | [`weeks/2026-11-23-wally-the-whale/index.html`](weeks/2026-11-23-wally-the-whale/index.html) | (live) |
 | 🦉 Mika the Owl — Micah, Nahum, Habakkuk, Zephaniah (Nov 30–Dec 6, 2026) | [`weeks/2026-11-30-mika-the-dove/index.html`](weeks/2026-11-30-mika-the-dove/index.html) | (live) |
 | 🫏 Dusty the Colt — Haggai & Zechariah (Dec 7–13, 2026) | [`weeks/2026-12-07-dusty-the-colt/index.html`](weeks/2026-12-07-dusty-the-colt/index.html) | https://claude.ai/artifact/4vQwgixsJ9pb42q3pVxf3W |
-| 🐄 Clover the Calf — Malachi (Dec 14–20, 2026) | [`weeks/2026-12-14-clover-the-calf/index.html`](weeks/2026-12-14-clover-the-calf/index.html) | (preview) |
+| 🐄 Clover the Calf — Malachi (Dec 14–20, 2026) | [`weeks/2026-12-14-clover-the-calf/index.html`](weeks/2026-12-14-clover-the-calf/index.html) | (live) |
+| 🐑 Lumi the Lamb — Christmas (Dec 21–27, 2026) | [`weeks/2026-12-21-lumi-the-lamb/index.html`](weeks/2026-12-21-lumi-the-lamb/index.html) | (preview) |
 
 ## Home Screen app
 - `manifest.webmanifest`: app name, colours, icons.

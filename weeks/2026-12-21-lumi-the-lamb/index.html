@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#6ec6f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lumi the Lamb">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<title>Lumi the Lamb — Dec 21–27, 2026</title>
+<meta name="color-scheme" content="light dark">
+<style id="dmStyle">
+  #dmToggle{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;background:#fff;color:#3b2f4a;padding:6px 12px;border-radius:999px;font:800 13px "Nunito","Trebuchet MS",system-ui,sans-serif;box-shadow:0 2px 0 #c5e4f9;cursor:pointer;user-select:none}
+  #dmToggle input{width:18px;height:18px;margin:0;accent-color:#7c9cff;cursor:pointer}
+  body:has(#game.on) #dmToggle{display:none}
+  html.dark{color-scheme:dark;--ink:#ece6f5;--card:#2a2438;--sh:#15111d}
+  html.dark,html.dark body{background:#1b1726}
+  html.dark #dmToggle{background:#2a2438;color:#ece6f5;box-shadow:0 2px 0 #15111d}
+  html.dark .panel,html.dark .modes,html.dark .back,html.dark .ghost,html.dark .jl,html.dark .wk,html.dark .trailbtn,html.dark #hint{background:#2a2438;color:#ece6f5}
+  html.dark .trailbtn{box-shadow:0 2px 0 #15111d}
+  html.dark .part{border-color:#3e3552}
+  html.dark .part.done,html.dark .vtarget.full{background:#1f3328;border-color:#3f8a5f}
+  html.dark .scripture{background:#241f31;border-left-color:#a8884f;color:#f1ecf8}
+  html.dark .vs.easy,html.dark .legend b{color:#a9a4ff}
+  html.dark .vs sup{color:#e0b46a}
+  html.dark .words{background:#232a40;color:#dfe5ff}
+  html.dark .gl,html.dark .redo button,html.dark .chip{background:#2f3757;color:#c8d2ff;box-shadow:0 2px 0 #1a1f33}
+  html.dark .redo .rp,html.dark .tag.l{background:#4a2c22;color:#ffc2a8;box-shadow:0 2px 0 #2b1912}
+  html.dark .tag.b{background:#2b335a;color:#c3ceff}
+  html.dark .opt{background:#2f2840;border-color:#4a3f60;color:#ece6f5}
+  html.dark .opt.no,html.dark .chip.no{background:#55282a;border-color:#c0645a}
+  html.dark .opt.yes{background:#1f3d2c;border-color:#4caf7a}
+  html.dark .look{color:#ffab8a}
+  html.dark .step{color:#d8b07e}
+  html.dark .lesson{background:linear-gradient(90deg,#4a3f1e,#4a2d24);color:#fff3dc}
+  html.dark .vtarget{border-color:#6b5a45}
+  html.dark .play:disabled{background:#4a4150;box-shadow:0 5px 0 #2e2833;color:#a99fb3}
+  html.dark .wk.now::after,html.dark .day.today::after{color:#3b2f4a}
+  html.dark a{color:inherit}
+  html.dark .panel[style*="fffdf7"]{background:#2f2840!important;border-left-color:#a8884f!important;color:#f1ecf8}
+</style>
+<script>
+(function(){
+  var K='scripture-trail-dark', on=false;
+  try{ on=localStorage.getItem(K)==='1'; }catch(e){}
+  if(on) document.documentElement.classList.add('dark');
+  function setDark(v){ document.documentElement.classList.toggle('dark',v);
+    try{ localStorage.setItem(K,v?'1':'0'); }catch(e){}
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=v?'#1b1726':'#6ec6f5'; }
+  document.addEventListener('DOMContentLoaded',function(){
+    var l=document.createElement('label'); l.id='dmToggle';
+    l.innerHTML='<input type="checkbox" id="dmBox"> 🌙 Dark mode';
+    document.body.appendChild(l);
+    var b=l.querySelector('input'); b.checked=on; setDark(on);
+    b.addEventListener('change',function(){ setDark(b.checked); });
+  });
+})();
+</script>
+<style>
+  :root{--ink:#3b2f4a;--card:#fff;--accent:#ff8a65;--accent2:#0096c7;--gold:#ffc94d;--ok:#4caf7a;--r:22px;--sh:#b8e4f9}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e8f4fd}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .screen{display:none;min-height:100%;padding:18px 16px 32px;max-width:720px;margin:0 auto}
+  .screen.on{display:block}
+  .trailbtn{display:inline-block;background:#fff;padding:7px 14px;border-radius:999px;font-weight:800;text-decoration:none;color:#3b2f4a;box-shadow:0 2px 0 var(--sh);font-size:14px}
+  h1{font-size:30px;margin:6px 0 2px}
+  h2{font-size:24px;margin:4px 0 8px}
+  .hero{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .pip{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+  .modes{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;width:max-content;box-shadow:0 2px 0 var(--sh);margin:6px 0 16px}
+  .modes button{padding:8px 16px;border-radius:999px;background:transparent;font-weight:700}
+  .modes button.sel{background:var(--accent2);color:#fff}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .day{background:var(--card);border-radius:var(--r);padding:14px;text-align:left;box-shadow:0 4px 0 var(--sh);position:relative}
+  .day{cursor:pointer}.day:active{transform:translateY(3px)}
+  .day.today.done::after{bottom:auto;top:34px}
+  .redo{display:flex;gap:6px;margin-top:10px}
+  .redo button{flex:1;padding:7px 4px;border-radius:10px;font-weight:800;font-size:13px;background:#eef1ff;color:#3d4fb8;box-shadow:0 2px 0 #c9d3ff}
+  .redo .rp{background:#ffe7dc;color:#b04a24;box-shadow:0 2px 0 #ffc6ad}
+  .day.locked{opacity:.5}
+  .day .dn{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+  .day .ic{font-size:36px;margin:4px 0}
+  .day .t{font-weight:800;font-size:16px;line-height:1.2}
+  .day .ref{font-size:12.5px;opacity:.7;margin-top:4px}
+  .day .badges{position:absolute;top:10px;right:12px;font-size:16px}
+  .day.today{outline:4px solid var(--gold)}
+  .day.today::after{content:"Today";position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:800;background:var(--gold);padding:2px 8px;border-radius:99px}
+  .back{background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 2px 0 var(--sh)}
+  .panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 4px 0 var(--sh);margin-top:14px}
+  .panel h3{margin:0 0 8px;font-size:18px}
+  .panel.lock{opacity:.55}
+  .step{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#a0784d}
+  .part{border:2px solid #f3e6d6;border-radius:16px;padding:12px;margin-top:10px}
+  .part.done{border-color:#bfe6cf;background:#f3fbf6}
+  .part.wait{opacity:.45}
+  .part .pr{font-weight:800;font-size:17px}
+  .scripture{margin-top:10px;background:#fffdf7;border-left:5px solid #e7c98f;border-radius:10px;padding:6px 14px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+  .vs{margin:8px 0}.vs.easy{color:#3f37c9;font-weight:700}.legend{font-size:13.5px;margin-top:6px}.legend b{color:#3f37c9}.vs sup{font-family:inherit;font-weight:700;color:#b07a2a;font-size:12px}
+  .words{margin-top:8px;font-size:14px;background:#f2f6ff;border-radius:10px;padding:8px 10px;line-height:1.45}
+  .gl{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#eef1ff;color:#3d4fb8;text-decoration:none;font-weight:700;font-size:14px}
+  .btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:var(--accent2);color:#fff;font-weight:800;box-shadow:0 3px 0 #005f8a}
+  .q{margin-top:10px;font-weight:800;font-size:16.5px}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{background:#fff7ee;border:2px solid #f0dcc6;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700}
+  .opt.no{background:#ffe5e0;border-color:#ff9f8a;animation:shake .4s}
+  .opt.yes{background:#dcf5e6;border-color:var(--ok)}
+  .opt:disabled{opacity:.6}
+  .look{font-size:14px;color:#b04a24;font-weight:700;margin-top:6px}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lesson{font-size:20px;font-weight:900;background:linear-gradient(90deg,#c4f0ff,#d2f0ff);padding:12px 14px;border-radius:14px}
+  .vtarget{min-height:56px;border:2px dashed #d9c3a6;border-radius:14px;padding:10px;margin-top:10px;font-family:Georgia,serif;font-size:18px;line-height:1.5}
+  .vtarget.full{border:2px solid var(--ok);background:#f3fbf6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:#eef1ff;border-radius:12px;padding:8px 12px;font-family:Georgia,serif;font-size:16px;box-shadow:0 2px 0 #c9d3ff;cursor:pointer}
+  .chip.used{visibility:hidden}
+  .chip.no{background:#ffe5e0;animation:shake .4s;cursor:default}
+  .ask p{margin:6px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px}
+  .tag.l{background:#ffe2d6;color:#b04a24}.tag.b{background:#dfe6ff;color:#3346a8}
+  .play{display:block;width:100%;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--accent);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 #d9663f}
+  .play:disabled{background:#d6c8bb;box-shadow:0 5px 0 #bfae9e}
+  .journal{display:grid;gap:8px}
+  .jl{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 var(--sh);font-weight:700;font-size:15px}
+  .jl.no{opacity:.45}
+  .foot{font-size:12.5px;opacity:.6;margin-top:18px;text-align:center}
+  .tiny{background:none;text-decoration:underline;font-size:12.5px;opacity:.6}
+  /* game */
+  #game{padding:0;max-width:none;height:100vh;height:100dvh;position:relative;overflow:hidden;touch-action:none;user-select:none}
+  #bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:5}
+  #bar .pill,#quit{background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;font-weight:800;font-size:16px}
+  #prog{flex:1;height:14px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;position:relative}
+  #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  #prog b{position:absolute;left:50%;top:-3px;font-size:14px;transform:translateX(-50%)}
+  #area{position:absolute;inset:0}
+  .it{position:absolute;font-size:46px;line-height:1;transform:translate(-50%,-50%);padding:8px;pointer-events:none}
+  .boom,.plus{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:boom .7s ease-out forwards}
+  .boom{font-size:46px}.plus{font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+  @keyframes boom{to{transform:translate(-50%,-140%) scale(1.4);opacity:0}}
+  #hint{pointer-events:none;position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#fff;padding:10px 16px;border-radius:18px;font-weight:800;font-size:17px;text-align:center;max-width:88%;z-index:4;transition:opacity .6s}
+  #basket{position:absolute;bottom:18px;font-size:60px;transform:translateX(-50%);pointer-events:none;z-index:3;display:none}
+  #village{position:absolute;bottom:0;left:0;right:0;height:96px;display:none;z-index:2;background:linear-gradient(#5ec4ff,#0077b6);border-top:8px solid #005f8a;font-size:38px;text-align:center;padding-top:10px;letter-spacing:6px}
+  #village.hit{animation:shake .4s}
+  #wallpip{position:absolute;bottom:84px;left:12px;font-size:52px;z-index:3;display:none}
+  #river{position:absolute;left:0;right:0;top:30%;height:50%;background:linear-gradient(#7fd3ff,#3fa7e8);display:none;opacity:.85}
+  #check{position:absolute;inset:0;background:rgba(40,30,60,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  #check .panel{max-width:460px;width:100%}
+  .center{text-align:center}
+  .stars{font-size:54px;margin:8px 0}
+  .bigpip{font-size:96px;animation:bob 1.6s ease-in-out infinite}
+  .home q{display:block;font-size:20px;font-weight:800;margin:8px 0;quotes:none}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .row button{flex:1;padding:14px;border-radius:var(--r);font-weight:800;font-size:17px}
+  .ghost{background:#fff;box-shadow:0 4px 0 var(--sh)}
+  /* falling items */
+  .falling-item{position:absolute;font-size:2rem;cursor:pointer;z-index:3;user-select:none}
+  /* incremental */
+  .incr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px}
+  .word-counter{font-size:3rem;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .word-label{font-size:.8rem;color:rgba(255,255,255,.9);font-weight:700;text-align:center}
+  .progress-bar-wrap{width:100%;height:16px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+  .progress-bar-fill{height:100%;background:var(--gold);transition:width .2s;border-radius:99px}
+  .tap-btn{font-size:3.5rem;padding:16px;background:rgba(255,255,255,.95);border-radius:50%;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+  .tap-btn:active{transform:scale(.92)}
+  .upgrades-col{display:flex;flex-direction:column;gap:8px;width:100%}
+  .upg-btn{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.85rem;color:#fff;display:flex;justify-content:space-between;cursor:not-allowed;opacity:.6}
+  .upg-btn.unlocked{background:rgba(255,255,255,.85);color:#3b2f4a;border-color:#fff;cursor:pointer;opacity:1}
+  /* lane battle */
+  .lb-field{position:absolute;inset:0;display:flex;flex-direction:column}
+  .lb-lane{flex:1;position:relative;overflow:hidden;border-bottom:2px solid rgba(255,255,255,.2)}
+  .lb-line{position:absolute;top:0;bottom:0;width:5px;background:#ffd60a;z-index:3;transition:left .15s}
+  .lb-unit{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;z-index:2;user-select:none;pointer-events:none}
+  .lb-deploy-row{position:absolute;bottom:0;left:0;right:0;display:flex;gap:6px;padding:6px 8px;z-index:5;background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+  .lb-deploy-btn{flex:1;padding:8px 4px;border-radius:12px;font-size:1.2rem;font-weight:800;background:rgba(255,255,255,.88);color:#3b2f4a;border:0;cursor:pointer}
+  .lb-deploy-btn:active{transform:scale(.93)}
+  .lb-cd{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:#fff;pointer-events:none}
+  /* explore map */
+  .map-wrap{position:absolute;inset:0;display:flex;flex-direction:column}
+  .map-row{display:flex;flex:1;gap:4px;padding:4px}
+  .map-cell{flex:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.4rem;cursor:pointer;position:relative;transition:transform .15s}
+  .map-cell:active{transform:scale(.92)}
+  .map-cell.visited{opacity:.5}
+  .map-cell-label{font-size:.6rem;font-weight:800;color:#fff;opacity:.8;margin-top:2px}
+  .clue-pile{position:absolute;top:4px;right:4px;font-size:.9rem}
+  /* word-rule puzzle */
+  .puzzle-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:60px 10px 10px}
+  .rule-row{display:flex;gap:8px;align-items:center;justify-content:center}
+  .rule-block{min-width:70px;padding:10px 8px;border-radius:12px;font-weight:900;font-size:1rem;text-align:center;cursor:pointer;user-select:none;transition:transform .12s}
+  .rule-block:active{transform:scale(.92)}
+  .rule-block.noun{background:#fff4c2;border:3px solid #e6b800;color:#5a4200}
+  .rule-block.verb{background:#c2f0ff;border:3px solid #0096c7;color:#003f5a}
+  .rule-block.adj{background:#f4c2ff;border:3px solid #9b00cc;color:#3d0057}
+  .rule-block.fixed{cursor:default;opacity:.8}
+  .rule-block.selected{outline:3px solid #ff8a65;outline-offset:2px}
+  .puzzle-goal{font-size:.85rem;font-weight:800;color:#fff;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 12px;text-align:center}
+  .puzzle-world{width:100%;height:70px;border-radius:14px;overflow:hidden;position:relative;margin-top:4px}
+  /* ---- Dusty week additions ---- */
+  .mini svg,.q svg{vertical-align:-5px}
+  .hero .colt{width:84px;height:74px;animation:bob 2.4s ease-in-out infinite;flex:none}
+  .bigpip svg{width:110px;height:96px}
+  #game .stage{position:absolute;inset:0;overflow:hidden}
+  .fx{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:boom .8s ease-out forwards;z-index:9;white-space:nowrap}
+  .bad-flash{animation:redflash .45s}
+  @keyframes redflash{0%,100%{filter:none}40%{filter:drop-shadow(0 0 14px #ff2d2d) brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(6)}}
+  .shake{animation:shake .4s}
+  #fail{position:absolute;inset:0;background:rgba(40,30,60,.6);display:none;align-items:center;justify-content:center;z-index:12;padding:16px}
+  #fail .panel{max-width:420px;width:100%;text-align:center}
+  /* rhythm */
+  .road{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#e9cf9f,#d8b878)}
+  .roadline{position:absolute;left:0;right:0;bottom:14%;height:6px;background:repeating-linear-gradient(90deg,#fff7 0 30px,transparent 30px 70px)}
+  .zone{position:absolute;width:86px;height:86px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 4px #ffc94d;transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+  .zone.hit{box-shadow:0 0 0 10px #8ef0b4}
+  .zone.miss{border-color:#ff5a5a;box-shadow:0 0 0 10px #ff9f8a;animation:shake .35s}
+  .note{position:absolute;font-size:46px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  .crowd{position:absolute;font-size:30px;pointer-events:none}
+  .gate{position:absolute;right:4%;transform-origin:bottom right;pointer-events:none;transition:transform .4s}
+  .runner{position:absolute;z-index:6;pointer-events:none;transition:transform .12s}
+  .runner.hop{transform:translateY(-16px)}
+  .crown{position:absolute;font-size:30px;left:34px;top:-18px}
+  /* catch */
+  .bask{position:absolute;bottom:22px;font-size:64px;transform:translateX(-50%);z-index:6;pointer-events:none}
+  .drop{position:absolute;font-size:42px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  /* clean */
+  .spot{position:absolute;font-size:40px;transform:translate(-50%,-50%);z-index:6;cursor:pointer;padding:6px;animation:pop .25s ease-out}
+  @keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}}
+  /* lane */
+  .lane{position:absolute;left:0;right:0;border-bottom:3px dashed rgba(255,255,255,.35);cursor:pointer}
+  .lane .ghost-fire{position:absolute;right:20%;top:50%;transform:translateY(-50%);font-size:30px;opacity:.28;filter:grayscale(1)}
+  .lane .fire{position:absolute;right:20%;top:50%;transform:translateY(-50%);font-size:46px;animation:flick .3s infinite alternate}
+  @keyframes flick{to{transform:translateY(-50%) scale(1.12)}}
+  .threat{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:38px;pointer-events:none}
+  .city{position:absolute;right:0;top:56px;bottom:0;width:15%;background:linear-gradient(#f0d9b0,#e2c08a);border-left:5px solid #c9a77a;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:34px;z-index:3}
+  /* build */
+  .buildwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 14px 12px;gap:10px}
+  .house{width:100%;max-width:340px;height:34vh;min-height:170px}
+  #ch .house{height:auto;min-height:0}
+  .log{position:absolute;font-size:36px;pointer-events:none;z-index:8;transition:all .55s ease-in}
+  /* craft */
+  .craftwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 12px 12px;gap:12px}
+  .bench{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);border-radius:20px;padding:12px 14px}
+  .slot{width:78px;height:78px;border-radius:18px;border:3px dashed rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}
+  .slot.res{border-style:solid;background:rgba(255,255,255,.15)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;width:100%;max-width:520px}
+  .tile{background:rgba(255,255,255,.92);color:#3b2f4a;border-radius:16px;padding:8px 4px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .tile span{font-size:34px;line-height:1.1}
+  .tile.sel{outline:4px solid #ffc94d}
+  .tile.glow{animation:glow 1s infinite alternate}
+  @keyframes glow{to{box-shadow:0 0 0 6px #ffe680,0 3px 0 rgba(0,0,0,.2)}}
+  .book{width:100%;max-width:520px;background:rgba(0,0,0,.22);color:#fff;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.6}
+  .candle{font-size:70px;filter:grayscale(.8) brightness(.8);transition:all .6s}
+  .candle.lit{filter:drop-shadow(0 0 18px #ffe066) drop-shadow(0 0 40px #ffcc00)}
+  /* map */
+  .cell{position:absolute;border-radius:18px;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:42px;color:#fff;transition:transform .15s}
+  .cell small{font-size:11px;font-weight:800;opacity:.85;margin-top:2px}
+  .cell:active{transform:scale(.94)}
+  .cell.good{background:rgba(76,175,122,.65);border-color:#8ef0b4}
+  .cell.no{background:rgba(210,60,60,.55);border-color:#ff9f8a;animation:shake .4s}
+  /* ---- Clover week additions ---- */
+  .hero .calf{width:84px;height:66px;animation:bob 2.4s ease-in-out infinite;flex:none}
+  .sunrise{position:absolute;font-size:84px;transform:translate(-50%,-50%);pointer-events:none;transition:top .4s,filter .4s;filter:drop-shadow(0 0 18px #ffe066)}
+  .barn{position:absolute;font-size:64px;pointer-events:none}
+  /* talk */
+  .talkwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 14px 14px;gap:10px}
+  .person{font-size:78px;line-height:1;transition:transform .6s,opacity .6s}
+  .person.turned{transform:translateX(60vw) rotate(10deg);opacity:0}
+  .bubble{background:#fff;color:#3b2f4a;border-radius:18px;padding:12px 16px;font-weight:800;font-size:18px;max-width:440px;text-align:center;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .bubble::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
+  .meter{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;font-size:15px;width:100%;max-width:440px}
+  .mbar{flex:1;height:16px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
+  .mbar i{display:block;height:100%;width:0;background:#8ef0b4;transition:width .3s}
+  .me{display:flex;align-items:flex-end;gap:4px;font-size:46px}
+  .talkwrap .opts{width:100%;max-width:440px}
+  .talkwrap .opt{background:rgba(255,255,255,.95);font-size:16px}
+  /* fetch */
+  .field{position:absolute;left:0;right:0;bottom:0;top:34%;background:linear-gradient(#9ed36f,#6fae4a);border-top:6px solid #5e9a3c}
+  .wins{position:absolute;top:62px;left:0;right:0;display:flex;justify-content:center;gap:16px;z-index:2}
+  .win{font-size:44px;transition:all .4s;filter:grayscale(.7) brightness(.85)}
+  .win.open{filter:drop-shadow(0 0 16px #fff6a0) drop-shadow(0 0 30px #ffe066);transform:scale(1.18)}
+  .store{position:absolute;right:10px;top:38%;width:96px;padding:6px 0;border-radius:16px;background:rgba(255,255,255,.55);text-align:center;font-size:52px;z-index:3;cursor:pointer}
+  .store small{display:block;font-size:11px;font-weight:900;color:#3b2f4a}
+  .sheaf{position:absolute;font-size:34px;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+  .bug{position:absolute;font-size:34px;transform:translate(-50%,-50%);pointer-events:none;z-index:4}
+  .bless{position:absolute;font-size:30px;transform:translate(-50%,-50%);pointer-events:none;z-index:5}
+  .walker{position:absolute;transform:translate(-50%,-80%);z-index:6;pointer-events:none}
+  .walker .tithe{position:absolute;left:30%;top:-16px;font-size:30px;filter:drop-shadow(0 0 8px #ffe066);display:none}
+  .walker.has .tithe{display:block;animation:bob 1s infinite}
+  .bagpill{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);border-radius:14px;padding:6px 12px;font-weight:900;font-size:15px;z-index:7}
+  .vines{position:absolute;left:0;right:110px;bottom:8px;display:flex;justify-content:space-around;font-size:30px;pointer-events:none;z-index:2;padding-left:150px}
+  /* hearts */
+  .fam{position:absolute;bottom:14px;font-size:46px;text-align:center;z-index:4;transition:transform .2s}
+  .fam small{display:block;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+  .fam.bump{transform:scale(1.15)}
+  .heart{position:absolute;font-size:44px;transform:translate(-50%,-50%);z-index:6;cursor:pointer;padding:8px;transition:left .7s ease-in,top .7s ease-in}
+</style>
+</head>
+<body>
+
+
+<section id="home" class="screen on">
+  <a class="trailbtn" href="../../">🏞️ All weeks</a>
+  <div class="hero">
+    <div class="calf" id="heroLamb"></div>
+    <div><h1>Lumi the Lamb</h1>
+      <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. A Christmas week of looking for Jesus in the scriptures.</p></div>
+  </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px"><span class="mini"></span> Meet Lumi</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Lumi is a soft little lamb. In <strong>Genesis 22:8</strong> Isaac asked his father where the lamb was, and Abraham answered, <em>"My son, God will provide himself a lamb."</em> Long before Jesus was born, that lamb pointed to Him, the Lamb of God whom Heavenly Father would give. This Christmas week Lumi helps you find Jesus in a lamb, a star, a shepherd, a light, water from a rock, and a baby lying in a manger.</p>
+  </div>
+  <div class="modes" id="modes">
+    <button data-m="little">🐣 Little Kids</button>
+    <button data-m="big">🦅 Big Kids</button>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="panel">
+    <h3>📓 Lumi's Journal</h3>
+    <p style="margin:0 0 10px;opacity:.75;font-size:14px">Collect each day's lesson by reading and building the key verse.</p>
+    <div class="journal" id="journal"></div>
+  </div>
+  <p class="foot">Come, Follow Me · Dec 21–27 · Christmas<br>
+    <button class="tiny" id="unlockAll">Parent: unlock all days</button> · <button class="tiny" id="reset">Reset progress</button></p>
+  <div id="confirmBox" class="panel" style="display:none"></div>
+</section>
+
+<section id="day" class="screen">
+  <button class="back" onclick="show('home')">← All days</button>
+  <h2 id="dTitle" style="margin-top:14px"></h2>
+  <p id="dSum" style="line-height:1.5;margin:4px 0 0"></p>
+  <div class="panel" id="readPanel">
+    <div class="step">Step 1</div>
+    <h3>📖 Read together</h3>
+    <div style="font-size:14px;opacity:.75">Today's reading, in a few parts. Read each part out loud (take turns!), then answer Lumi's question to unlock the next part.</div>
+    <div id="parts"></div>
+  </div>
+  <div class="panel" id="lessonPanel">
+    <div class="step">Step 2</div>
+    <h3>💡 Today's lesson</h3>
+    <div id="lessonBody"></div>
+  </div>
+  <div class="panel" id="playPanel">
+    <div class="step">Step 3</div>
+    <h3>🎮 Play the level</h3>
+    <div style="font-size:14px;opacity:.75">There's a question checkpoint halfway through, so remember what you learned!</div>
+    <button class="play" id="playBtn">▶ Play Level</button>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div id="area"></div>
+  <div id="bar">
+    <button id="quit">✕</button>
+    <div id="prog"><i></i><b>❓</b></div>
+    <span class="pill" id="score">0/0</span>
+    <span class="pill" id="extra" style="display:none"></span>
+  </div>
+  <div id="hint"></div>
+  <div id="check"><div class="panel">
+    <div class="step">Lumi's checkpoint</div>
+    <h3><span class="mini"></span> Lumi asks…</h3>
+    <div class="q" id="cQ"></div><div class="opts" id="cO"></div><div class="look" id="cL"></div>
+  </div></div>
+  <div id="fail"><div class="panel">
+    <h3 id="fTitle">Almost!</h3>
+    <p id="fMsg" style="font-size:17px"></p>
+    <div class="row"><button class="ghost" onclick="show('home')">All days</button><button class="play" style="margin:0" id="fRetry">↻ Try again</button></div>
+  </div></div>
+</section>
+
+<section id="win" class="screen center">
+  <div class="bigpip" id="wIcon"></div>
+  <h2 id="wTitle"></h2>
+  <div class="stars" id="wStars"></div>
+  <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
+  <div class="panel" style="text-align:left"><div class="step">Today's lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="row">
+    <button class="ghost" id="again">↻ Play again</button>
+    <button class="play" style="margin:0" onclick="show('home')">All days</button>
+  </div>
+</section>
+
+<script>
+/* Lumi the lamb: an original drawing (no human face; just a dot eye). */
+const LAMB = `<path d="M12 26 Q6 27 7 33" stroke="#cfc4b4" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="18" y="32" width="4.5" height="15" rx="2.2" fill="#6b5a4e"/><rect x="25" y="33" width="4.5" height="15" rx="2.2" fill="#7d6b5e"/>
+ <rect x="36" y="33" width="4.5" height="15" rx="2.2" fill="#6b5a4e"/><rect x="43" y="32" width="4.5" height="15" rx="2.2" fill="#7d6b5e"/>
+ <g fill="#fffdf8" stroke="#d8cfc2" stroke-width="1.4">
+  <circle cx="17" cy="25" r="7"/><circle cx="24" cy="19" r="7.5"/><circle cx="33" cy="18" r="7.5"/><circle cx="42" cy="21" r="7"/>
+  <circle cx="20" cy="31" r="7"/><circle cx="30" cy="32" r="7.5"/><circle cx="40" cy="30" r="7"/><circle cx="30" cy="25" r="8"/></g>
+ <ellipse cx="47" cy="16" rx="5.5" ry="2.6" transform="rotate(-25 47 16)" fill="#e7cdbb" stroke="#b9a08e" stroke-width="1"/>
+ <ellipse cx="53.5" cy="18.5" rx="7.2" ry="6.4" fill="#f3e4d4" stroke="#b9a08e" stroke-width="1.4"/>
+ <g fill="#fffdf8" stroke="#d8cfc2" stroke-width="1"><circle cx="50" cy="12.5" r="3.2"/><circle cx="54.5" cy="11.8" r="3"/></g>
+ <ellipse cx="59" cy="21" rx="2.6" ry="2" fill="#e9b7a8"/>
+ <circle cx="55.5" cy="17.2" r="1.6" fill="#2b2233"/>`;
+const lambSVG = (w=84) => `<svg viewBox="0 0 66 52" width="${w}" height="${Math.round(w*52/66)}" xmlns="http://www.w3.org/2000/svg" aria-label="Lumi the lamb">${LAMB}</svg>`;
+document.getElementById('heroLamb').innerHTML = lambSVG(84);
+document.querySelectorAll('.mini').forEach(e=>e.innerHTML=lambSVG(26));
+
+/* GL helper: builds a Gospel Library URL */
+const GL = c => {
+  const i=c.lastIndexOf(' '), bk=c.slice(0,i), ch=c.slice(i+1);
+  const P = { Genesis:'ot/gen', Exodus:'ot/ex', Psalm:'ot/ps', Isaiah:'ot/isa', Zephaniah:'ot/zeph', Matthew:'nt/matt', Luke:'nt/luke', John:'nt/john' };
+  return `https://www.churchofjesuschrist.org/study/scriptures/${P[bk]}/${ch}?lang=eng`;
+};
+
+/* KJV (public domain), pasted by script from the KJV JSON. TEXT['Book chapter'][verse] */
+const TEXT = {
+ "Genesis 22":{1:"And it came to pass after these things, that God did tempt Abraham, and said unto him, Abraham: and he said, Behold, here I am.",2:"And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of.",3:"And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son, and clave the wood for the burnt offering, and rose up, and went unto the place of which God had told him.",4:"Then on the third day Abraham lifted up his eyes, and saw the place afar off.",5:"And Abraham said unto his young men, Abide ye here with the ass; and I and the lad will go yonder and worship, and come again to you.",6:"And Abraham took the wood of the burnt offering, and laid it upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together.",7:"And Isaac spake unto Abraham his father, and said, My father: and he said, Here am I, my son. And he said, Behold the fire and the wood: but where is the lamb for a burnt offering?",8:"And Abraham said, My son, God will provide himself a lamb for a burnt offering: so they went both of them together.",9:"And they came to the place which God had told him of; and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood.",10:"And Abraham stretched forth his hand, and took the knife to slay his son.",11:"And the angel of the LORD called unto him out of heaven, and said, Abraham, Abraham: and he said, Here am I.",12:"And he said, Lay not thine hand upon the lad, neither do thou any thing unto him: for now I know that thou fearest God, seeing thou hast not withheld thy son, thine only son from me.",13:"And Abraham lifted up his eyes, and looked, and behold behind him a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son.",14:"And Abraham called the name of that place Jehovah-jireh: as it is said to this day, In the mount of the LORD it shall be seen."},
+ "Matthew 2":{1:"Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,",2:"Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.",3:"When Herod the king had heard these things, he was troubled, and all Jerusalem with him.",4:"And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born.",5:"And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,",6:"And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel.",7:"Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared.",8:"And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also.",9:"When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was.",10:"When they saw the star, they rejoiced with exceeding great joy.",11:"And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.",12:"And being warned of God in a dream that they should not return to Herod, they departed into their own country another way."},
+ "Psalm 23":{1:"The LORD is my shepherd; I shall not want.",2:"He maketh me to lie down in green pastures: he leadeth me beside the still waters.",3:"He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.",4:"Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.",5:"Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.",6:"Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."},
+ "Luke 15":{4:"What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?",5:"And when he hath found it, he layeth it on his shoulders, rejoicing.",6:"And when he cometh home, he calleth together his friends and neighbours, saying unto them, Rejoice with me; for I have found my sheep which was lost.",7:"I say unto you, that likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance."},
+ "Isaiah 9":{2:"The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined.",3:"Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil.",6:"For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",7:"Of the increase of his government and peace there shall be no end, upon the throne of David, and upon his kingdom, to order it, and to establish it with judgment and with justice from henceforth even for ever. The zeal of the LORD of hosts will perform this."},
+ "John 8":{12:"Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."},
+ "Luke 2":{5:"To be taxed with Mary his espoused wife, being great with child.",6:"And so it was, that, while they were there, the days were accomplished that she should be delivered.",7:"And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",8:"And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.",9:"And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid.",10:"And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.",11:"For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",12:"And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger.",13:"And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,",14:"Glory to God in the highest, and on earth peace, good will toward men.",15:"And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.",16:"And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.",17:"And when they had seen it, they made known abroad the saying which was told them concerning this child.",18:"And all they that heard it wondered at those things which were told them by the shepherds.",19:"But Mary kept all these things, and pondered them in her heart.",20:"And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."},
+ "Exodus 17":{1:"And all the congregation of the children of Israel journeyed from the wilderness of Sin, after their journeys, according to the commandment of the LORD, and pitched in Rephidim: and there was no water for the people to drink.",2:"Wherefore the people did chide with Moses, and said, Give us water that we may drink. And Moses said unto them, Why chide ye with me? wherefore do ye tempt the LORD?",3:"And the people thirsted there for water; and the people murmured against Moses, and said, Wherefore is this that thou hast brought us up out of Egypt, to kill us and our children and our cattle with thirst?",4:"And Moses cried unto the LORD, saying, What shall I do unto this people? they be almost ready to stone me.",5:"And the LORD said unto Moses, Go on before the people, and take with thee of the elders of Israel; and thy rod, wherewith thou smotest the river, take in thine hand, and go.",6:"Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink. And Moses did so in the sight of the elders of Israel."},
+ "John 4":{7:"There cometh a woman of Samaria to draw water: Jesus saith unto her, Give me to drink.",8:"(For his disciples were gone away unto the city to buy meat.)",9:"Then saith the woman of Samaria unto him, How is it that thou, being a Jew, askest drink of me, which am a woman of Samaria? for the Jews have no dealings with the Samaritans.",10:"Jesus answered and said unto her, If thou knewest the gift of God, and who it is that saith to thee, Give me to drink; thou wouldest have asked of him, and he would have given thee living water.",11:"The woman saith unto him, Sir, thou hast nothing to draw with, and the well is deep: from whence then hast thou that living water?",12:"Art thou greater than our father Jacob, which gave us the well, and drank thereof himself, and his children, and his cattle?",13:"Jesus answered and said unto her, Whosoever drinketh of this water shall thirst again:",14:"But whosoever drinketh of the water that I shall give him shall never thirst; but the water that I shall give him shall be in him a well of water springing up into everlasting life."},
+ "Zephaniah 3":{14:"Sing, O daughter of Zion; shout, O Israel; be glad and rejoice with all the heart, O daughter of Jerusalem.",15:"The LORD hath taken away thy judgments, he hath cast out thine enemy: the king of Israel, even the LORD, is in the midst of thee: thou shalt not see evil any more.",16:"In that day it shall be said to Jerusalem, Fear thou not: and to Zion, Let not thine hands be slack.",17:"The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing."},
+ "Isaiah 25":{8:"He will swallow up death in victory; and the Lord GOD will wipe away tears from off all faces; and the rebuke of his people shall he take away from off all the earth: for the LORD hath spoken it.",9:"And it shall be said in that day, Lo, this is our God; we have waited for him, and he will save us: this is the LORD; we have waited for him, we will be glad and rejoice in his salvation."},
+ "Isaiah 53":{3:"He is despised and rejected of men; a man of sorrows, and acquainted with grief: and we hid as it were our faces from him; he was despised, and we esteemed him not.",4:"Surely he hath borne our griefs, and carried our sorrows: yet we did esteem him stricken, smitten of God, and afflicted.",5:"But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."}
+};
+
+/* Easy verses for little readers. Rule (updated Dec 20): any short verse (about 20 words or so)
+   made mostly of sight words gets marked, even if it isn't one of the lesson verses. */
+const EASY = new Set(['Genesis 22:4','Genesis 22:8','Genesis 22:11','Matthew 2:3','Matthew 2:5','Matthew 2:10',
+  'Psalm 23:1','Psalm 23:2','Psalm 23:6','Luke 15:5','Luke 2:8','Luke 2:11','Luke 2:13','Luke 2:14','Luke 2:16','Luke 2:19',
+  'Exodus 17:4','John 4:7','John 4:13','Zephaniah 3:14','Zephaniah 3:16']);
+
+/* ─────────────── LEVELS (Monday-first) ─────────────── */
+/* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
+const LEVELS = [
+ /* 0 — Monday Dec 21: rhythm runner (up the mount with the wood) */
+ { dn:'Monday', icon:'🐑', title:'God Will Provide a Lamb', ref:'Genesis 22:1–14',
+   sum:'God asked Abraham to do something very hard: to offer his only son, Isaac. They walked together for three days to the mountain. Isaac carried the wood and asked, "Where is the lamb?" Abraham trusted God: "God will provide himself a lamb." This story helps us think of Heavenly Father, who gave His Only Begotten Son, Jesus, the Lamb of God.',
+   parts:[
+    { ch:'Genesis 22', a:1, b:5,
+      wh:[{w:'tempt',d:'test, to see how strong someone\'s faith is'},{w:'burnt offering',d:'a gift to God that was burned on an altar'},{w:'saddled his ass',d:'put a seat on his donkey'},{w:'clave the wood',d:'chopped the wood'},{w:'afar off',d:'far away'},{w:'lad',d:'boy'},{w:'yonder',d:'over there'}],
+      q:'On which day did Abraham see the place afar off?', o:['The third day','The first day','The seventh day','The tenth day'], look:'Look again at verse 4.' },
+    { ch:'Genesis 22', a:6, b:10,
+      wh:[{w:'provide',d:'give what is needed'},{w:'altar',d:'the place where offerings were given to God'},{w:'bound',d:'tied up'},{w:'slay',d:'kill'}],
+      q:'What did Isaac ask his father?', o:['Where is the lamb for a burnt offering?','Where is the wood?','Where is the fire?','Where are the young men?'], look:'Look again at verse 7.' },
+    { ch:'Genesis 22', a:11, b:14,
+      wh:[{w:'fearest God',d:'love and obey God'},{w:'withheld',d:'kept back'},{w:'ram',d:'a male sheep'},{w:'thicket',d:'a thick bunch of bushes'},{w:'in the stead of',d:'in place of'},{w:'Jehovah-jireh',d:'"the LORD will provide"'}],
+      q:'What was caught in the thicket by his horns?', o:['A ram','A lamb','A donkey','An angel'], look:'Look again at verse 13.' }],
+   lesson:'God provided a Lamb for us: His Son, Jesus Christ.', keyRef:'Genesis 22:8',
+   key:['And Abraham said,','My son,','God will provide himself','a lamb','for a burnt offering'],
+   askL:'Isaac asked, "Where is the lamb?" Who is the Lamb that Heavenly Father gave to all of us?',
+   askB:'Abraham was asked to give his only son. How does this story help you feel how much Heavenly Father loves us, that He gave His Son?',
+   mid:{ q:'What did Abraham tell Isaac God would provide?', o:['Himself a lamb','A new donkey','More wood','A bigger fire'], look:'Look again at Genesis 22:8.' },
+   motion:'leap', note:'🪵', goal:16,
+   runner:'<span style="font-size:58px">🧔👦</span>', start:'🫏', grow:'⛰️', crowd:['🌿','🪨','🌾','🌿','🪨','🌱'], cheers:['Here am I!','Together!','God will provide!'],
+   bg:'linear-gradient(#ffd2a8,#ffe9c9 45%,#d9c39a 72%)',
+   hint:'Walk together up the mountain! Tap when the 🪵 wood reaches the gold circle.',
+   win:'"God will provide himself a lamb." And He did: a ram in the thicket, and one day His own Son, the Lamb of God. 🐑',
+   home:'Abraham and Isaac "went both of them together." What is one thing our family can do together this week to remember Jesus?' },
+
+ /* 1 — Tuesday Dec 22: catch (tap/catch #1) */
+ { dn:'Tuesday', icon:'⭐', title:'We Have Seen His Star', ref:'Matthew 2:1–12',
+   sum:'When Jesus was born in Bethlehem, wise men from the east saw His star. They traveled a long way to find Him. King Herod was troubled, but the wise men kept following the star until it stood over the place where the young child was. They worshipped Him and gave Him gifts.',
+   parts:[
+    { ch:'Matthew 2', a:1, b:4,
+      wh:[{w:'wise men',d:'very learned men who studied the stars'},{w:'worship',d:'show love and honor to God'},{w:'troubled',d:'worried and upset'},{w:'scribes',d:'men who studied and wrote the scriptures'},{w:'demanded',d:'asked strongly'}],
+      q:'What had the wise men seen in the east?', o:['His star','A great light','An angel','A big city'], look:'Look again at verse 2.' },
+    { ch:'Matthew 2', a:5, b:8,
+      wh:[{w:'prophet',d:'someone who speaks for God'},{w:'Governor',d:'a ruler or leader'},{w:'privily',d:'secretly'},{w:'diligently',d:'carefully, working hard'}],
+      q:'Where did the chief priests say Christ would be born?', o:['In Bethlehem of Judaea','In Jerusalem','In the east','In Egypt'], look:'Look again at verse 5.' },
+    { ch:'Matthew 2', a:9, b:12,
+      wh:[{w:'exceeding great joy',d:'very, very much happiness'},{w:'treasures',d:'precious things'},{w:'frankincense',d:'a sweet-smelling tree sap, very costly'},{w:'myrrh',d:'a costly, sweet-smelling spice'},{w:'warned of God',d:'told by God to be careful'}],
+      q:'What gifts did the wise men give?', o:['Gold, and frankincense, and myrrh','A lamb, a ram, and wood','Bread, fish, and water','Nothing at all'], look:'Look again at verse 11.' }],
+   lesson:'Like the wise men, I can seek Jesus and give Him my best gifts.', keyRef:'Matthew 2:2',
+   key:['…for we have seen','his star','in the east,','and are come','to worship him.'],
+   askL:'The wise men followed the star to find Jesus. What helps you find Jesus?',
+   askB:'The wise men traveled far and brought their treasures. What "gift" could you give Jesus this Christmas?',
+   mid:{ q:'How did the wise men feel when they saw the star?', o:['They rejoiced with exceeding great joy','They were troubled','They were afraid','They went to sleep'], look:'Look again at Matthew 2:10.' },
+   motion:'catch', alt:['⭐','🎁','🪙'], bad:'☁️', basket:'🧺', goal:16,
+   side:'🏠', sideTop:'⭐',
+   bg:'linear-gradient(#1d2a5a,#3a4a8a 55%,#c9a86a)',
+   hint:'Slide the 🧺 to catch ⭐ starlight and 🎁 🪙 gifts for the young child. Dodge the ☁️ clouds!',
+   win:'"Lo, the star… went before them, till it came and stood over where the young child was." You followed the star! ⭐',
+   home:'What is one gift our family can give Jesus this Christmas, like kindness, service, or a gift to someone in need?' },
+
+ /* 2 — Wednesday Dec 23: shepherd adventure */
+ { dn:'Wednesday', icon:'🧑‍🌾', title:'The Lord Is My Shepherd', ref:'Psalm 23; Luke 15:4–7',
+   sum:'A good shepherd leads his sheep to green pastures and still waters. He protects them even in the dark valley. Jesus told about a shepherd who had a hundred sheep. When one was lost, he went after it until he found it, and carried it home on his shoulders, rejoicing.',
+   parts:[
+    { ch:'Psalm 23', a:1, b:3,
+      wh:[{w:'shepherd',d:'someone who takes care of sheep'},{w:'I shall not want',d:'I will have what I need'},{w:'pastures',d:'grassy fields'},{w:'still waters',d:'calm, quiet water'},{w:'restoreth my soul',d:'makes me feel whole and strong again'},{w:'righteousness',d:'doing what is right'}],
+      q:'Who is my shepherd, in verse 1?', o:['The LORD','A king','A wise man','My friend'], look:'Look again at verse 1.' },
+    { ch:'Psalm 23', a:4, b:6,
+      wh:[{w:'valley of the shadow of death',d:'a very dark, scary place'},{w:'rod and thy staff',d:'the shepherd\'s sticks for guiding and protecting sheep'},{w:'anointest',d:'pour blessing oil on'},{w:'runneth over',d:'is so full it spills over'},{w:'dwell',d:'live'}],
+      q:'Why will I fear no evil?', o:['For thou art with me','For I am strong','For it is daytime','For I have a sword'], look:'Look again at verse 4.' },
+    { ch:'Luke 15', a:4, b:7,
+      wh:[{w:'ninety and nine',d:'99'},{w:'wilderness',d:'wild land with no town'},{w:'neighbours',d:'people who live near you'},{w:'sinner that repenteth',d:'someone who is sorry and changes to do right'}],
+      q:'When the shepherd found the lost sheep, where did he lay it?', o:['On his shoulders','In the wilderness','In a basket','By the still waters'], look:'Look again at verse 5.' }],
+   lesson:'Jesus is my Good Shepherd. He knows me, leads me, and comes to find me.', keyRef:'Psalm 23:1',
+   key:['The LORD','is my shepherd;','I shall','not want.'],
+   askL:'The shepherd carried his lost sheep home, rejoicing! How does it feel to know Jesus would come looking for you?',
+   askB:'Psalm 23 says "thou art with me" even in the dark valley. When have you felt the Lord with you in a hard time? How can we help find someone who feels lost?',
+   mid:{ q:'What did the shepherd say to his friends and neighbours?', o:['Rejoice with me; for I have found my sheep','Go home and sleep','Help me find my rod','Count the ninety and nine'], look:'Look again at Luke 15:6.' },
+   motion:'shepherd', goal:3, sheep:'🐑', fold:'🏡', shadow:'🌫️',
+   bg:'linear-gradient(#a9dcff,#e0f3ff 30%)',
+   hint:'Tap to walk the shepherd. Find the lost lamb, carry it on your shoulders, and bring it home to the 🏡! Stay out of the 🌫️ shadows.',
+   win:'"Rejoice with me; for I have found my sheep which was lost." Every lamb is home! 🐑',
+   home:'Who might feel lost or lonely this Christmas? How could our family go after them, like the good shepherd?' },
+
+ /* 3 — Thursday Dec 24: pop / tap (tap/catch #2) */
+ { dn:'Thursday', icon:'✨', title:'His Name Shall Be Called Wonderful', ref:'Isaiah 9:2–3, 6–7; John 8:12',
+   sum:'Hundreds of years before Jesus was born, Isaiah saw that people walking in darkness would see a great light. He wrote, "Unto us a child is born, unto us a son is given," and gave Him wonderful names. Later, Jesus Himself said, "I am the light of the world."',
+   parts:[
+    { ch:'Isaiah 9', a:2, b:3,
+      wh:[{w:'shadow of death',d:'a very dark, sad place'},{w:'shined',d:'shone'},{w:'multiplied',d:'made many more'},{w:'harvest',d:'gathering the crops'},{w:'divide the spoil',d:'share what was won'}],
+      q:'What have the people that walked in darkness seen?', o:['A great light','A great storm','A great city','A great army'], look:'Look again at verse 2.' },
+    { ch:'Isaiah 9', a:6, b:7,
+      wh:[{w:'government',d:'ruling and leading'},{w:'Counsellor',d:'someone who gives wise help'},{w:'everlasting',d:'lasting forever'},{w:'Prince of Peace',d:'the King who brings peace'},{w:'throne',d:'a king\'s chair'},{w:'zeal',d:'great eagerness'}],
+      q:'What shall his name be called?', o:['Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace','Herod the king','The shadow of death','The harvest'], look:'Look again at verse 6.' },
+    { ch:'John 8', a:12, b:12,
+      wh:[{w:'followeth',d:'follows'}],
+      q:'What did Jesus say He is?', o:['The light of the world','The king of the Jews','A wise man','A shepherd'], look:'Look again at verse 12.' }],
+   lesson:'Jesus Christ is the Light of the World. His names tell me who He is.', keyRef:'Isaiah 9:6',
+   key:['For unto us a child is born,','unto us a son is given:','…and his name shall be called','Wonderful, Counsellor,','The mighty God,','The everlasting Father,','The Prince of Peace.'],
+   askL:'Jesus said, "I am the light of the world." How can you share His light on Christmas Eve?',
+   askB:'Isaiah gives Jesus five names in verse 6. Which name means the most to you right now, and why?',
+   mid:{ q:'Who said, "I am the light of the world"?', o:['Jesus','Isaiah','David','The people'], look:'Look again at John 8:12.' },
+   motion:'hearts', heart:'✨', turned:'🌟', bad:'🌑', goal:16, darken:true,
+   left:'🏘️', leftLabel:'Walked in darkness', right:'🏘️', rightLabel:'Shadow of death',
+   toLeft:'A great light!', toRight:'The light shined!', badMsg:'Not the darkness!',
+   bg:'linear-gradient(#2a2350,#4a3a78 55%,#7a5aa0)',
+   hint:'Tap the ✨ lights to send them to the people in darkness! Don\'t tap the 🌑.',
+   win:'"The people that walked in darkness have seen a great light." Everyone can see His light! 🌟',
+   home:'Tonight is Christmas Eve. How can each of us be a little light for someone in our family tomorrow?' },
+
+ /* 4 — Friday Dec 25 ⭐ story search in Bethlehem */
+ { dn:'Friday', icon:'👶', title:'Unto You Is Born a Saviour', ref:'Luke 2:5–20', star:true,
+   sum:'Merry Christmas! Mary and Joseph traveled to Bethlehem. There was no room for them in the inn, so baby Jesus was laid in a manger. An angel told shepherds the good news, a multitude of angels praised God, and the shepherds hurried to Bethlehem to find the babe. Heavenly Father gave us the gift of His Son.',
+   parts:[
+    { ch:'Luke 2', a:5, b:9,
+      wh:[{w:'espoused',d:'promised to be married'},{w:'great with child',d:'soon to have a baby'},{w:'accomplished',d:'finished, the time had come'},{w:'firstborn',d:'first child'},{w:'swaddling clothes',d:'strips of cloth wrapped snugly around a baby'},{w:'manger',d:'a box that holds food for animals'},{w:'inn',d:'a place for travelers to stay'},{w:'abiding',d:'staying'},{w:'sore afraid',d:'very scared'}],
+      q:'Where did Mary lay her baby?', o:['In a manger','In the inn','In a house','In a boat'], look:'Look again at verse 7.' },
+    { ch:'Luke 2', a:10, b:14,
+      wh:[{w:'tidings',d:'news'},{w:'Saviour',d:'the one who saves us'},{w:'sign',d:'a way to know something is true'},{w:'multitude of the heavenly host',d:'a huge crowd of angels'},{w:'good will',d:'kindness'}],
+      q:'What did the angel say first?', o:['Fear not','Go home','Be quiet','Run away'], look:'Look again at verse 10.' },
+    { ch:'Luke 2', a:15, b:20,
+      wh:[{w:'haste',d:'hurry'},{w:'made known abroad',d:'told everyone'},{w:'wondered',d:'were amazed'},{w:'pondered',d:'thought about carefully'},{w:'glorifying',d:'praising'}],
+      q:'Whom did the shepherds find?', o:['Mary, and Joseph, and the babe lying in a manger','The wise men','The angel of the Lord','Nobody'], look:'Look again at verse 16.' }],
+   lesson:'Heavenly Father gave me the gift of His Son to be my Savior.', keyRef:'Luke 2:11',
+   key:['For unto you is born','this day','in the city of David','a Saviour,','which is Christ the Lord.'],
+   askL:'The shepherds came with haste to see baby Jesus! What would you say to Him if you were there?',
+   askB:'Mary "kept all these things, and pondered them in her heart." What is one thing about Jesus you want to ponder this Christmas?',
+   mid:{ q:'What did the multitude of the heavenly host say?', o:['Glory to God in the highest','Go to the inn','Fear the shepherds','Count the sheep'], look:'Look again at Luke 2:14.' },
+   motion:'map', ordered:true, goal:6,
+   targets:[
+    {em:'👼',name:'the angel of the Lord',say:'"Fear not: for, behold, I bring you good tidings of great joy."'},
+    {em:'✨',name:'the multitude of the heavenly host',say:'"Glory to God in the highest, and on earth peace, good will toward men."'},
+    {em:'🧑‍🌾',name:'the shepherds',say:'"Let us now go even unto Bethlehem."'},
+    {em:'🧔',name:'Joseph',say:'"And they came with haste, and found Mary, and Joseph…"'},
+    {em:'👶',name:'the babe lying in a manger',say:'"Unto you is born this day… a Saviour, which is Christ the Lord."'},
+    {em:'👩',name:'Mary',say:'"Mary kept all these things, and pondered them in her heart."'}],
+   decoys:['🛏️','🛏️','🧺','🐓','🛏️','🏺','🌾','🛏️'], decoyMsgs:['No room in the inn!','Not here. Keep looking!','No room here!'],
+   streets:['The inn','Inn door','Guest room','Market','Well','Courtyard','Field','Hillside','City gate'],
+   bg:'linear-gradient(#141c3f,#2c3a72 60%,#6a5a8a)',
+   hint:'Search Bethlehem! Find each part of the Christmas story, in order.',
+   win:'"Unto you is born this day in the city of David a Saviour, which is Christ the Lord." Merry Christmas! 👶✨',
+   home:'The shepherds "made known abroad" what they saw. Who could we share the Christmas story with today?' },
+
+ /* 5 — Saturday Dec 26: crafting (water from the rock, living water) */
+ { dn:'Saturday', icon:'💧', title:'Living Water', ref:'Exodus 17:1–6; John 4:7–14',
+   sum:'In the wilderness the children of Israel had no water. The LORD told Moses to smite a rock, and water came out of it. Many years later, Jesus met a woman at a well and offered her "living water," so that whoever drinks of it shall never thirst. Jesus is our rock and our living water.',
+   parts:[
+    { ch:'Exodus 17', a:1, b:3,
+      wh:[{w:'congregation',d:'all the people together'},{w:'pitched',d:'set up their tents'},{w:'chide',d:'scold, complain'},{w:'tempt the LORD',d:'test the LORD'},{w:'murmured',d:'grumbled'},{w:'thirst',d:'being very thirsty'}],
+      q:'What did the people not have to drink?', o:['Water','Milk','Juice','Bread'], look:'Look again at verse 1.' },
+    { ch:'Exodus 17', a:4, b:6,
+      wh:[{w:'elders',d:'older leaders'},{w:'rod',d:'a walking stick'},{w:'smotest / smite',d:'hit'},{w:'Horeb',d:'a mountain in the wilderness'}],
+      q:'What came out of the rock when Moses smote it?', o:['Water','Fire','Gold','Bread'], look:'Look again at verse 6.' },
+    { ch:'John 4', a:7, b:14,
+      wh:[{w:'Samaria',d:'a land between Judaea and Galilee'},{w:'draw water',d:'pull water up out of a well'},{w:'meat',d:'food'},{w:'dealings',d:'friendship or business'},{w:'living water',d:'water that gives life, the blessings Jesus gives'},{w:'whence',d:'where'},{w:'everlasting life',d:'living forever with God'}],
+      q:'What did Jesus offer the woman?', o:['Living water','Gold','A new jar','A ride home'], look:'Look again at verse 10.' }],
+   lesson:'Jesus Christ is my rock and my living water. Coming to Him fills me up.', keyRef:'John 4:14',
+   key:['But whosoever drinketh','of the water','that I shall give him','shall never thirst;'],
+   askL:'Moses hit the rock and water came out! What does Jesus give us that helps us feel full and happy?',
+   askB:'Jesus said that water from the well makes you thirst again, but His water never does. What is something the world offers that leaves us "thirsty," and what does Jesus give instead?',
+   mid:{ q:'Who said, "Give me to drink"?', o:['Jesus','Moses','The elders','Jacob'], look:'Look again at John 4:7.' },
+   motion:'craft', goal:4,
+   items:{rod:['🦯','Moses\' rod'],rock:['🪨','The rock in Horeb'],people:['👥','Thirsty people'],ask:['🙏','Ask of him'],gift:['🎁','The gift of God'],well:['🕳️','The well is deep'],murmur:['🗯️','Murmuring'],
+     water:['💧','Water from the rock'],drink:['🙌','The people drink'],living:['✨','Living water'],spring:['⛲','A well springing up']},
+   recipes:[['rod','rock','water'],['water','people','drink'],['ask','gift','living'],['living','well','spring']],
+   start:['rod','rock','people','ask','gift','well','murmur'], decoy:'murmur', decoyMsg:'Don\'t murmur. Trust the LORD!', final:'spring', glow:'⛲',
+   bg:'linear-gradient(#e8c48f,#c99a5a 55%,#8a6a3a)',
+   hint:'Tap two things to put them together! Start with 🦯 Moses\' rod and the 🪨 rock. Can you make ⛲ a well springing up?',
+   win:'"The water that I shall give him shall be in him a well of water springing up into everlasting life." ⛲',
+   home:'When does our family feel "thirsty" (tired, sad, or empty)? How can we come to Jesus for living water this week?' },
+
+ /* 6 — Sunday Dec 27: build-up clicker (rejoice!) */
+ { dn:'Sunday', icon:'🎶', title:'I Rejoice in My Redeemer', ref:'Zephaniah 3:14–17; Isaiah 25:8–9; 53:3–5',
+   sum:'The prophets were full of joy about the Savior who would come. Zephaniah said, "Sing… shout… rejoice with all the heart!" Isaiah said, "We have waited for him, and he will save us." Isaiah also saw that the Savior would carry our sorrows, and that by His stripes we are healed.',
+   parts:[
+    { ch:'Zephaniah 3', a:14, b:17,
+      wh:[{w:'daughter of Zion',d:'God\'s people'},{w:'judgments',d:'punishments'},{w:'in the midst of thee',d:'right here with you'},{w:'slack',d:'loose and lazy'},{w:'mighty',d:'very strong'}],
+      q:'What will the LORD do over thee, in verse 17?', o:['Rejoice over thee with joy','Forget thee','Be slack','Cast thee out'], look:'Look again at verse 17.' },
+    { ch:'Isaiah 25', a:8, b:9,
+      wh:[{w:'swallow up death in victory',d:'win over death forever'},{w:'rebuke',d:'shame and scolding'},{w:'salvation',d:'being saved'}],
+      q:'What will the Lord GOD wipe away?', o:['Tears from off all faces','The earth','Our songs','The rain'], look:'Look again at verse 8.' },
+    { ch:'Isaiah 53', a:3, b:5,
+      wh:[{w:'despised',d:'looked down on'},{w:'rejected',d:'turned away'},{w:'acquainted with grief',d:'knew sadness well'},{w:'esteemed',d:'thought highly of'},{w:'borne our griefs',d:'carried our sadness'},{w:'transgressions',d:'sins'},{w:'chastisement',d:'punishment'},{w:'stripes',d:'wounds'}],
+      q:'What happens to us because of his stripes?', o:['We are healed','We are sad','We are lost','We are afraid'], look:'Look again at verse 5.' }],
+   lesson:'I rejoice in my Redeemer. He came to save me, carry my sorrows, and heal me.', keyRef:'Isaiah 25:9',
+   key:['Lo, this is our God;','we have waited for him,','and he will save us:','…we will be glad','and rejoice in his salvation.'],
+   askL:'Zephaniah says to sing and shout for joy! What Christmas song about Jesus makes you happy?',
+   askB:'"Surely he hath borne our griefs, and carried our sorrows." What sorrow could you ask the Savior to help you carry this new year?',
+   mid:{ q:'"Lo, this is our God; we have waited for him, and…"', o:['He will save us','He is far away','He is sleeping','He will forget us'], look:'Look again at Isaiah 25:9.' },
+   motion:'build', tapItem:'🎶', goal:40,
+   upgrades:[
+    {name:'🎵 Sing, O daughter of Zion', cost:8, rate:1.5},
+    {name:'📣 Shout, O Israel', cost:18, rate:3},
+    {name:'💛 Rejoice with all the heart', cost:28, rate:6}],
+   bg:'linear-gradient(#b5486a,#d9734f 55%,#e8a24a)',
+   hint:'Tap the 🎶 to sing praises! Unlock more ways to rejoice as you go.',
+   win:'"We will be glad and rejoice in his salvation." Zion is full of joy! 🎶',
+   home:'How can our family keep rejoicing in Jesus after Christmas is over? Pick one song or scripture to share each day this week.' }
+];
+
+/* ═══════════ STATE ═══════════ */
+const KEY='lumi-2026-12-21';
+let mode='little', P={};
+try{ P=JSON.parse(localStorage.getItem(KEY)||'{}'); mode=localStorage.getItem('pipMode')||'little'; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); localStorage.setItem('pipMode',mode); }catch(e){} }
+function dp(i){ return P[i]=P[i]||{read:0,verse:false,won:{}}; }
+function unlocked(i){ return P.all || i===0 || (P[i-1]&&P[i-1].verse); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ endGame(); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); if(id==='home') renderHome(); window.scrollTo(0,0); }
+
+/* Monday-first "Today": getDay() is Sunday-first (0=Sun), so shift it. */
+function todayIdx(){ return (new Date().getDay()+6)%7; }
+
+/* ═══════════ HOME ═══════════ */
+function renderHome(){
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
+  const tod=todayIdx();
+  const grid=document.getElementById('days'); grid.innerHTML='';
+  LEVELS.forEach((L,i)=>{
+    const d=dp(i), lock=!unlocked(i), done=d.verse;
+    const b=document.createElement('div');
+    b.className='day'+(lock?' locked':'')+(i===tod?' today':'')+(done?' done':'');
+    const badges=(done?'📓':'')+(d.won&&d.won.little?'🐣':'')+(d.won&&d.won.big?'🦅':'');
+    b.innerHTML=`<div class="badges">${badges}</div>
+      <div class="dn">${L.dn}${L.star?' ⭐':''}</div><div class="ic">${L.icon}</div>
+      <div class="t">${L.title}</div><div class="ref">${L.ref}</div>`+
+      (done?`<div class="redo"><button class="rr">📖 Read</button><button class="rp">🎮 Play</button></div>`:'');
+    if(!lock) b.onclick=e=>{ if(e.target.closest('.redo')) return; openDay(i); };
+    if(done){
+      b.querySelector('.rr').onclick=()=>{ dp(i).read=0; save(); openDay(i); };
+      b.querySelector('.rp').onclick=()=>{ cur=i; startGame(i); };
+    }
+    grid.appendChild(b);
+  });
+  document.getElementById('journal').innerHTML=LEVELS.map((L,i)=>{
+    const d=dp(i); return `<div class="jl${d.verse?'':' no'}">${d.verse?'✅ ':'🔒 '}<b>${L.dn}:</b> ${L.lesson}</div>`;
+  }).join('');
+  document.getElementById('unlockAll').onclick=()=>confirmAction('unlockAll');
+  document.getElementById('reset').onclick=()=>confirmAction('reset');
+}
+function confirmAction(type){
+  const box=document.getElementById('confirmBox'); box.style.display='';
+  const cancel=`<button class="ghost" onclick="document.getElementById('confirmBox').style.display='none'">Cancel</button>`;
+  box.innerHTML = type==='unlockAll'
+    ? `<p><b>Unlock all days?</b> This lets everyone explore ahead.</p><div class="row" style="margin-top:10px">${cancel}
+       <button class="play" style="margin:0;padding:12px" onclick="P.all=true;save();renderHome();document.getElementById('confirmBox').style.display='none'">Unlock all</button></div>`
+    : `<p><b>Reset all progress?</b> This cannot be undone.</p><div class="row" style="margin-top:10px">${cancel}
+       <button class="play" style="margin:0;padding:12px;background:#e63946" onclick="P={};save();renderHome();document.getElementById('confirmBox').style.display='none'">Reset</button></div>`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.modes button').forEach(b=>{ b.onclick=()=>{ mode=b.dataset.m; save(); renderHome(); }; });
+
+/* ═══════════ DAY SCREEN ═══════════ */
+let cur=0;
+function openDay(i){
+  cur=i; const L=LEVELS[i], d=dp(i);
+  document.getElementById('dTitle').textContent=`${L.icon} ${L.title}`;
+  document.getElementById('dSum').textContent=L.sum;
+  renderParts(); renderLesson();
+  const pb=document.getElementById('playBtn'); pb.disabled=!d.verse; pb.onclick=()=>startGame(i);
+  show('day');
+}
+function renderParts(){
+  const L=LEVELS[cur], d=dp(cur);
+  const box=document.getElementById('parts'); box.innerHTML='';
+  L.parts.forEach((pt,k)=>{
+    const done=k<d.read, wait=k>d.read;
+    const div=document.createElement('div');
+    div.className='part'+(done?' done':'')+(wait?' wait':'');
+    const label=`${pt.ch}:${pt.a}${pt.b!==pt.a?'–'+pt.b:''}`;
+    let vh='', anyEasy=false;
+    for(let v=pt.a;v<=pt.b;v++){
+      const t=(TEXT[pt.ch]||{})[v]; if(!t) continue;
+      const easy=EASY.has(`${pt.ch}:${v}`); if(easy) anyEasy=true;
+      vh+=`<div class="vs${easy?' easy':''}"><sup>${v}</sup> ${t}</div>`;
+    }
+    div.innerHTML=`<div class="pr">${done?'✅ ':''}Part ${k+1}: ${label}</div>`+
+      (wait?`<p style="margin:6px 0 0;font-size:14px">🔒 Answer the question above to unlock.</p>`:
+      `<div class="scripture">${vh}</div>`+
+      (anyEasy?`<div class="legend">🐣 <b>Bold blue verses</b> are great for little readers!</div>`:'')+
+      `<div class="words">📚 <b>Word help:</b> ${pt.wh.map(e=>`<b>${e.w}</b> = ${e.d}`).join(' · ')}</div>
+      <a class="gl" href="${GL(pt.ch)}" target="_blank" rel="noopener">📖 ${pt.ch} in Gospel Library</a>`);
+    if(!done&&!wait){
+      const btn=document.createElement('button'); btn.className='btn'; btn.textContent='🙋 We read it out loud! Ask me';
+      btn.onclick=()=>{ btn.remove(); askQ(div,pt,()=>{ d.read=k+1; save(); renderParts(); renderLesson(); }); };
+      div.appendChild(btn);
+    }
+    box.appendChild(div);
+  });
+}
+function askQ(box,pt,onRight){
+  const q=document.createElement('div');
+  q.innerHTML=`<p class="q">${lambSVG(26)} ${pt.q}</p><div class="opts"></div><div class="look"></div>`;
+  box.appendChild(q);
+  const opts=q.querySelector('.opts'), look=q.querySelector('.look');
+  function draw(){
+    opts.innerHTML='';
+    shuffle(pt.o).forEach(o=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(o===pt.o[0]){ b.classList.add('yes'); opts.querySelectorAll('.opt').forEach(x=>x.disabled=true); setTimeout(onRight,500); }
+        else { b.classList.add('no'); look.textContent='👀 '+pt.look+' (try again in a moment)';
+          opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          setTimeout(()=>{ look.textContent='👀 '+pt.look; draw(); },3000); }
+      };
+      opts.appendChild(b);
+    });
+  }
+  draw();
+}
+
+/* ═══════════ LESSON PANEL ═══════════ */
+function renderLesson(){
+  const L=LEVELS[cur], d=dp(cur), allRead=d.read>=L.parts.length;
+  document.getElementById('lessonPanel').classList.toggle('lock',!allRead);
+  const lb=document.getElementById('lessonBody');
+  if(!allRead){ lb.innerHTML='<p style="opacity:.6">Finish all the reading parts to unlock.</p>'; return; }
+  lb.innerHTML=`<div class="lesson">${L.lesson}</div>
+    <p style="font-weight:800;margin:14px 0 4px">Build the key verse (${L.keyRef}):</p>
+    <div class="vtarget" id="vtgt"></div><div class="chips" id="kchips"></div>
+    <p style="font-size:14px;opacity:.7;margin-top:6px">Tap the chips in the right order!</p>
+    <div class="ask" style="margin-top:14px"><b>💬 Talk about it</b>
+      <p><span class="tag l">LITTLE</span>${L.askL}</p>
+      <p><span class="tag b">BIG</span>${L.askB}</p>
+    </div>`;
+  const chips=document.getElementById('kchips'), tgt=document.getElementById('vtgt');
+  if(d.verse){ tgt.innerHTML=L.key.join(' ')+' <span style="color:var(--ok);font-weight:900">✅</span>'; tgt.classList.add('full'); document.getElementById('playBtn').disabled=false; return; }
+  let placed=0;
+  shuffle(L.key).forEach(w=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=w; chips.appendChild(c); });
+  chips.onclick=e=>{
+    const c=e.target.closest('.chip'); if(!c||c.classList.contains('used')) return;
+    if(c.textContent===L.key[placed]){
+      c.classList.add('used'); placed++; tgt.textContent=L.key.slice(0,placed).join(' ');
+      if(placed===L.key.length){ tgt.classList.add('full'); tgt.innerHTML+=' <span style="color:var(--ok);font-weight:900">✅</span>';
+        d.verse=true; save(); document.getElementById('playBtn').disabled=false; }
+    } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); setTimeout(()=>c.classList.remove('no'),450); }
+  };
+}
+
+/* ═══════════ GAME FRAMEWORK ═══════════ */
+const G={on:false,paused:false,timers:[],raf:0,lives:3,time:70};
+const big=()=>mode==='big';
+function endGame(){ G.on=false; G.timers.forEach(clearInterval); G.timers=[]; cancelAnimationFrame(G.raf);
+  const c=document.getElementById('check'); if(c) c.style.display='none'; const f=document.getElementById('fail'); if(f) f.style.display='none'; }
+function every(ms,fn){ const t=setInterval(()=>{ if(G.on&&!G.paused) fn(); },ms); G.timers.push(t); return t; }
+function loop(fn){ let last=performance.now(); const step=ts=>{ if(!G.on) return; const dt=Math.min(.05,(ts-last)/1000); last=ts; if(!G.paused) fn(dt); G.raf=requestAnimationFrame(step); }; G.raf=requestAnimationFrame(step); }
+function startGame(i){
+  cur=i; const m=LEVELS[i].motion;
+  ({leap:gLeap,catch:gCatch,shepherd:gShepherd,hearts:gHearts,map:gMap,craft:gCraft,build:gBuild})[m](i);
+}
+/* opts: {timer:bool, lives:bool} */
+function setupGame(i,opts={}){
+  endGame();
+  const L=LEVELS[i], area=document.getElementById('area');
+  area.innerHTML=''; area.style.cssText=''; area.style.background=L.bg;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='game'));
+  G.on=true; G.paused=false; G.lives=3; G.time=70; G.opts=opts;
+  const h=document.getElementById('hint'); h.textContent=L.hint; h.style.opacity='1';
+  G.keepHint=false; setTimeout(()=>{ if(G.on&&!G.keepHint) h.style.opacity='0'; },4500);
+  document.getElementById('prog').querySelector('i').style.width='0%';
+  document.getElementById('prog').querySelector('b').textContent='❓';
+  document.getElementById('quit').onclick=()=>show('home');
+  document.getElementById('fRetry').onclick=()=>startGame(i);
+  updExtra();
+  if(big()&&opts.timer) every(1000,()=>{ G.time--; updExtra(); if(G.time<=0) fail('Time\'s up! Try again. You can do it!'); });
+  return area;
+}
+function updExtra(){
+  const x=document.getElementById('extra'), o=G.opts||{};
+  if(!big()||(!o.timer&&!o.lives)){ x.style.display='none'; return; }
+  x.style.display=''; x.textContent=(o.lives?'❤️'.repeat(Math.max(0,G.lives))+'🤍'.repeat(3-Math.max(0,G.lives))+' ':'')+(o.timer?'⏱'+G.time:'');
+}
+function loseLife(){ // Big Kids only lose hearts. Little Kids still see the red feedback, with no penalty.
+  if(!big()||!G.opts.lives) return;
+  G.lives--; updExtra(); const x=document.getElementById('extra'); x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake');
+  if(G.lives<=0) fail('Out of hearts! Try again. You can do it!');
+}
+function fail(msg){ G.on=false; G.timers.forEach(clearInterval); G.timers=[]; cancelAnimationFrame(G.raf);
+  document.getElementById('fMsg').textContent=msg; document.getElementById('fail').style.display='flex'; }
+function goalFor(i,mult=1.6){ const g=LEVELS[i].goal; return big()?Math.ceil(g*mult):g; }
+function setScore(s,g){ document.getElementById('score').textContent=`${Math.floor(s)}/${g}`;
+  document.getElementById('prog').querySelector('i').style.width=Math.min(100,s/g*100)+'%';
+  if(s>=g/2) document.getElementById('prog').querySelector('b').textContent='✅'; }
+function fx(parent,x,y,txt,color){ const e=document.createElement('div'); e.className='fx'; e.textContent=txt; if(color) e.style.color=color;
+  e.style.left=x+'px'; e.style.top=y+'px'; parent.appendChild(e); setTimeout(()=>e.remove(),800); }
+function flashBad(el){ el.classList.remove('bad-flash'); void el.offsetWidth; el.classList.add('bad-flash'); }
+/* progress helper: call each time the score changes. Pauses for the checkpoint at 50%, then wins at 100%. */
+function progress(i,s,g,st){
+  setScore(s,g);
+  if(!st.mid&&s>=g/2){ st.mid=true; checkpoint(i,()=>{}); }
+  if(s>=g&&!st.won){ st.won=true; setTimeout(()=>win(i),500); G.paused=true; }
+}
+function checkpoint(i,cb){
+  const L=LEVELS[i], m=L.mid; G.paused=true;
+  const c=document.getElementById('check'); c.style.display='flex';
+  document.getElementById('cQ').textContent=m.q; const cL=document.getElementById('cL'); cL.textContent='';
+  const cO=document.getElementById('cO');
+  function draw(){
+    cO.innerHTML='';
+    shuffle(m.o).forEach(o=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(o===m.o[0]){ b.classList.add('yes'); cO.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          setTimeout(()=>{ c.style.display='none'; G.paused=false; cb(); },600); }
+        else { b.classList.add('no'); cO.querySelectorAll('.opt').forEach(x=>x.disabled=true); cL.textContent='👀 '+m.look;
+          setTimeout(draw,3000); }
+      }; cO.appendChild(b); });
+  }
+  draw();
+}
+function win(i){
+  const L=LEVELS[i]; endGame();
+  const d=dp(i); d.won=d.won||{}; d.won[mode]=true; d.verse=true; save();
+  document.getElementById('wIcon').innerHTML=i===0?lambSVG(110)+'<div style="font-size:40px;margin-top:-10px">⭐</div>':L.icon;
+  document.getElementById('wTitle').textContent=L.title;
+  document.getElementById('wStars').textContent=big()?'🦅 ⭐⭐⭐':'🐣 ⭐⭐⭐';
+  document.getElementById('wMsg').textContent=L.win;
+  document.getElementById('wLesson').textContent=L.lesson;
+  document.getElementById('wHome').textContent=L.home;
+  document.getElementById('again').onclick=()=>startGame(i);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='win')); window.scrollTo(0,0);
+}
+let AC=null; function beep(f=660,d=.09){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain();
+  o.frequency.value=f; o.type='triangle'; g.gain.value=.08; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d); }catch(e){} }
+
+
+/* ══════ MONDAY: RHYTHM RUNNER (up the mount together) ══════ */
+function gLeap(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight, roadTop=H*0.7;
+  area.innerHTML=`<div class="stage">
+    <div class="sunrise" id="rsun" style="left:${W*0.8}px;top:${roadTop-40}px;filter:none">${L.grow}</div>
+    <div class="road" style="background:linear-gradient(#cdb487,#a88b5e)"></div><div class="roadline" id="rline" style="background:repeating-linear-gradient(90deg,#ffffff55 0 22px,transparent 22px 60px)"></div>
+    <div class="barn" id="barn" style="left:4px;top:${roadTop-62}px">${L.start}</div>
+    <div class="runner" id="runner">${L.runner}</div>
+    <div class="zone" id="zone"></div></div>`;
+  const stage=area.firstChild, sun=area.querySelector('#rsun'), runner=area.querySelector('#runner'), zone=area.querySelector('#zone'), line=area.querySelector('#rline'), barn=area.querySelector('#barn');
+  const rx=W*0.08, zx=Math.max(rx+170,W*0.46), zy=roadTop-60;
+  runner.style.left=rx+'px'; runner.style.top=(roadTop-70)+'px';
+  zone.style.left=zx+'px'; zone.style.top=zy+'px';
+  const crowd=[]; for(let k=0;k<7;k++){ const c=document.createElement('div'); c.className='crowd'; c.textContent=L.crowd[k%L.crowd.length];
+    c.style.top=(roadTop+H*0.17)+'px'; stage.appendChild(c); crowd.push({el:c,x:k*(W/6)}); }
+  let score=0, notes=[], off=0, bx=4;
+  const speed=big()?W*0.42:W*0.3;
+  setScore(0,goal);
+  every(big()?620:860,()=>{ if(Math.random()<.2) return;
+    const n=document.createElement('div'); n.className='note'; n.textContent=L.note; stage.appendChild(n);
+    notes.push({el:n,x:W+30,y:zy,hit:false}); });
+  loop(dt=>{
+    off=(off+speed*dt)%60; line.style.backgroundPosition=(-off)+'px 0';
+    bx-=speed*0.6*dt; if(bx>-90) barn.style.left=bx+'px';
+    crowd.forEach(c=>{ c.x-=speed*0.6*dt; if(c.x<-40) c.x+=W+80; c.el.style.left=c.x+'px'; });
+    notes=notes.filter(n=>{ n.x-=speed*dt; n.el.style.left=n.x+'px'; n.el.style.top=n.y+'px';
+      if(n.x<zx-60){ n.el.style.opacity='.35'; }
+      if(n.x<zx-70&&!n.missed){ n.missed=true; if(big()){ zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); loseLife(); } }
+      if(n.x<-40){ n.el.remove(); return false; } return true; });
+    const f=Math.min(1,score/goal); sun.style.fontSize=(70+110*f)+'px'; sun.style.top=(roadTop-40-60*f)+'px';
+  });
+  stage.addEventListener('pointerdown',()=>{
+    if(!G.on||G.paused) return;
+    let best=null; notes.forEach(n=>{ if(!n.missed&&Math.abs(n.x-zx)<52&&(!best||Math.abs(n.x-zx)<Math.abs(best.x-zx))) best=n; });
+    if(best){
+      best.el.remove(); notes=notes.filter(n=>n!==best); score++; beep(520+score*12);
+      zone.classList.add('hit'); setTimeout(()=>zone.classList.remove('hit'),180);
+      runner.classList.add('hop'); setTimeout(()=>runner.classList.remove('hop'),130);
+      fx(stage,zx,zy-60,L.cheers[score%L.cheers.length]);
+      progress(i,score,goal,st);
+    } else { zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); fx(stage,zx,zy-60,'Wait for the '+L.note,'#ffd2c4'); beep(180,.12); }
+  });
+}
+
+/* ══════ TUESDAY: CATCH (starlight and gifts) ══════ */
+function gCatch(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight;
+  area.innerHTML=`<div class="stage"><div style="position:absolute;left:14px;bottom:10px;text-align:center;line-height:1" id="ch"><div id="cst" style="font-size:20px;transition:all .3s;filter:drop-shadow(0 0 10px #ffe066)">${L.sideTop}</div><div style="font-size:64px">${L.side}</div></div>
+    <div class="bask" id="bk">${L.basket}</div></div>`;
+  const stage=area.firstChild, bk=area.querySelector('#bk'), cst=area.querySelector('#cst');
+  let bx=W/2, score=0, drops=[];
+  bk.style.left=bx+'px';
+  const move=e=>{ if(!G.on) return; bx=Math.max(40,Math.min(W-40,e.clientX)); bk.style.left=bx+'px'; };
+  stage.addEventListener('pointermove',move); stage.addEventListener('pointerdown',move);
+  every(big()?560:780,()=>{
+    const bad=Math.random()<(big()?.3:.22);
+    const el=document.createElement('div'); el.className='drop'; el.textContent=bad?L.bad:L.alt[Math.floor(Math.random()*L.alt.length)];
+    stage.appendChild(el); drops.push({el,x:30+Math.random()*(W-60),y:60,v:(big()?170:115)+Math.random()*60,bad}); });
+  loop(dt=>{
+    drops=drops.filter(d=>{ d.y+=d.v*dt; d.el.style.left=d.x+'px'; d.el.style.top=d.y+'px';
+      if(d.y>H-70&&d.y<H-20&&Math.abs(d.x-bx)<52){
+        d.el.remove();
+        if(d.bad){ flashBad(bk); bk.classList.remove('shake'); void bk.offsetWidth; bk.classList.add('shake'); fx(stage,bx,H-110,'Oops! A cloud','#ffd2c4'); beep(150,.15); loseLife(); }
+        else { score++; beep(700); fx(stage,bx,H-110,'+1 '+d.el.textContent); cst.style.fontSize=(20+50*Math.min(1,score/goal))+'px'; progress(i,score,goal,st); }
+        return false; }
+      if(d.y>H+40){ d.el.remove(); return false; } return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ WEDNESDAY: THE GOOD SHEPHERD (find the lost lamb, carry it home) ══════ */
+function gShepherd(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i,1.6), st={};
+  const W=innerWidth, H=innerHeight, top=H*0.3;
+  area.innerHTML=`<div class="stage">
+    <div class="field" style="top:30%"></div>
+    <div style="position:absolute;left:10px;top:${top-34}px;font-size:26px;z-index:2">🐑🐑🐑🐑🐑 <small style="font-size:12px;font-weight:900;color:#3b2f4a">ninety and nine</small></div>
+    ${[0,1,2,3,4,5,6].map(k=>`<div style="position:absolute;font-size:40px;left:${10+((k*137)%(W-60))}px;top:${top+60+((k*211)%(H-top-160))}px;z-index:2;pointer-events:none">${['🌳','🌿','🪨','🌳','🌿','🪨','🌳'][k]}</div>`).join('')}
+    <div style="position:absolute;right:12px;bottom:18px;font-size:22px;z-index:2;opacity:.85">💧💧</div>
+    <div class="store" id="fold" style="left:10px;right:auto;top:auto;bottom:14px">${L.fold}<small>Home</small></div>
+    <div class="walker" id="me"><span style="font-size:56px">🧑‍🌾</span><span class="tithe" style="left:10px;top:-34px;filter:none" id="carry">${lambSVG(44)}</span></div>
+    <div class="bagpill" id="bag" style="left:auto;right:10px;bottom:auto;top:${top+8}px"></div></div>`;
+  const stage=area.firstChild, me=area.querySelector('#me'), fold=area.querySelector('#fold'), bag=area.querySelector('#bag');
+  let x=W*0.5, y=H*0.75, tx=x, ty=y, carrying=false, home=0, lost=null, shadows=[], hurt=0;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function label(){ bag.textContent=carrying?'On your shoulders! Carry it home 🏡':`Lost lambs found: ${home}/${goal}`; }
+  function newLost(){ const el=document.createElement('div'); el.className='sheaf'; el.style.zIndex=3; el.innerHTML=lambSVG(48)+'<div style="font-size:12px;font-weight:900;text-align:center;color:#3b2f4a">baa?</div>';
+    stage.appendChild(el); const far=x<W/2; lost={el,x:far?rnd(W*0.6,W-40):rnd(40,W*0.4),y:rnd(top+70,H-60)}; el.style.left=lost.x+'px'; el.style.top=lost.y+'px'; }
+  function place(){ me.style.left=x+'px'; me.style.top=y+'px'; me.classList.toggle('has',carrying); }
+  newLost(); place(); label(); setScore(0,goal);
+  stage.addEventListener('pointerdown',e=>{ if(!G.on||G.paused) return;
+    if(e.target.closest('#fold')&&!carrying){ flashBad(fold); fold.classList.remove('shake'); void fold.offsetWidth; fold.classList.add('shake');
+      const r=fold.getBoundingClientRect(); fx(stage,r.left+r.width/2+20,r.top-10,'Find the lost lamb first!','#ffd2c4'); beep(170,.12); }
+    tx=Math.max(30,Math.min(W-30,e.clientX)); ty=Math.max(top+30,Math.min(H-20,e.clientY)); });
+  every(big()?1800:2800,()=>{ if(shadows.length>=(big()?3:2)) return;
+    const el=document.createElement('div'); el.className='bug'; el.style.fontSize='54px'; el.style.opacity='.85'; el.textContent=L.shadow; stage.appendChild(el);
+    const fl=Math.random()<.5; shadows.push({el,x:fl?-30:W+30,y:rnd(top+50,H-70),vx:(fl?1:-1)*rnd(40,70)*(big()?1.4:1),t:0}); });
+  loop(dt=>{
+    if(hurt>0) hurt-=dt;
+    const dx=tx-x, dy=ty-y, d=Math.hypot(dx,dy), sp=big()?300:250;
+    if(d>4){ x+=dx/d*Math.min(d,sp*dt); y+=dy/d*Math.min(d,sp*dt); }
+    place();
+    if(!carrying&&lost&&Math.hypot(lost.x-x,lost.y-(y-30))<56){ carrying=true; lost.el.remove(); lost=null; beep(880,.2); fx(stage,x,y-110,'He layeth it on his shoulders, rejoicing!'); label(); }
+    const r=fold.getBoundingClientRect();
+    if(carrying&&x<r.right+40&&y>r.top-30){ carrying=false; home++; beep(990,.25); fx(stage,r.left+r.width/2+40,r.top-14,'Rejoice with me! 🎉'); label(); progress(i,home,goal,st); if(home<goal) newLost(); }
+    shadows=shadows.filter(s=>{ s.t+=dt; s.x+=s.vx*dt; s.el.style.left=s.x+'px'; s.el.style.top=(s.y+Math.sin(s.t*2)*10)+'px';
+      if(hurt<=0&&Math.hypot(s.x-x,s.y-(y-30))<42){ hurt=1.2; flashBad(me); fx(stage,x,y-110,big()?'Out of the shadow!':'I will fear no evil!','#ffd2c4'); beep(150,.15); loseLife(); }
+      if(s.x<-60||s.x>W+60){ s.el.remove(); return false; } return true; });
+  });
+}
+
+/* ══════ THURSDAY: SEND THE LIGHT (tap the lights, not the darkness) ══════ */
+function gHearts(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight;
+  area.innerHTML=`<div class="stage">
+    <div id="dk" style="position:absolute;inset:0;background:#05030f;opacity:.55;pointer-events:none;transition:opacity .4s"></div>
+    <div class="fam" id="fa" style="left:12px">${L.left}<small>${L.leftLabel}</small></div>
+    <div class="fam" id="fc" style="right:12px">${L.right}<small>${L.rightLabel}</small></div></div>`;
+  const stage=area.firstChild, fa=area.querySelector('#fa'), fc=area.querySelector('#fc'), dk=area.querySelector('#dk');
+  let score=0, items=[];
+  function bump(el){ el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),200); }
+  every(big()?650:900,()=>{
+    const bad=Math.random()<(big()?.25:.18), toLeft=Math.random()<.5;
+    const el=document.createElement('div'); el.className='heart'; el.textContent=bad?L.bad:L.heart; stage.appendChild(el);
+    const it={el,bad,toLeft,x:60+Math.random()*(W-120),y:bad?70:H-130,vx:(Math.random()-.5)*40,vy:bad?(big()?120:85):-(big()?95:65)-Math.random()*30,t:Math.random()*6,done:false};
+    items.push(it);
+    el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused||it.done) return; it.done=true;
+      if(it.bad){ flashBad(el); el.classList.add('shake'); fx(stage,it.x,it.y-40,L.badMsg,'#ffd2c4'); beep(150,.15); setTimeout(()=>el.remove(),350); loseLife(); }
+      else { el.textContent=L.turned; score++; beep(620+score*15);
+        const to=it.toLeft?fa:fc, r=to.getBoundingClientRect(); fx(stage,it.x,it.y-30,it.toLeft?L.toLeft:L.toRight);
+        el.style.left=(r.left+r.width/2)+'px'; el.style.top=(r.top+10)+'px'; setTimeout(()=>{ el.remove(); bump(to); },700);
+        if(L.darken) dk.style.opacity=String(.55*(1-Math.min(1,score/goal)));
+        progress(i,score,goal,st); }
+    });
+  });
+  loop(dt=>{
+    items=items.filter(it=>{ if(it.done) return false; it.t+=dt; it.x+=it.vx*dt+Math.sin(it.t*2)*0.6; it.y+=it.vy*dt;
+      it.el.style.left=it.x+'px'; it.el.style.top=it.y+'px';
+      if(it.y<40||it.y>H+30||it.x<-40||it.x>W+40){ it.el.remove(); return false; } return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ ⭐ FRIDAY: THE CHRISTMAS STORY IN BETHLEHEM (find each part, in order) ══════ */
+function gMap(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true}), goal=goalFor(i,1), st={};
+  const W=innerWidth, H=innerHeight, hint=document.getElementById('hint'); G.keepHint=true;
+  let found=0, order=L.ordered?L.targets.slice():shuffle(L.targets);
+  function round(){
+    if(!G.on) return;
+    const t=order[found%order.length];
+    hint.textContent=`Find: ${t.em} ${t.name}`; hint.style.opacity='1';
+    area.innerHTML=''; const stage=document.createElement('div'); stage.className='stage'; area.appendChild(stage);
+    stage.insertAdjacentHTML('beforeend',`<div style="position:absolute;right:16px;top:118px;font-size:30px;filter:drop-shadow(0 0 10px #ffe066)">⭐</div>`);
+    const cw=(W-24)/3, chh=(H-160)/3, gi=Math.floor(Math.random()*9), dec=shuffle(L.decoys), sts=shuffle(L.streets);
+    for(let k=0;k<9;k++){
+      const c=document.createElement('div'); c.className='cell'; c.style.left=(12+(k%3)*cw)+'px'; c.style.top=(150+Math.floor(k/3)*chh)+'px';
+      c.style.width=(cw-8)+'px'; c.style.height=(chh-8)+'px'; c.innerHTML=`🚪<small>${sts[k]}</small>`;
+      const good=k===gi, em=good?t.em:dec[k%dec.length];
+      c.onclick=()=>{ if(!G.on||G.paused||c.classList.contains('good')) return;
+        c.innerHTML=`${em}<small>${sts[k]}</small>`;
+        if(good){ c.classList.add('good'); found++; beep(760);
+          hint.textContent=t.say; fx(stage,parseFloat(c.style.left)+cw/2,parseFloat(c.style.top)+10,'Found it!');
+          progress(i,found,goal,st); if(found<goal) setTimeout(()=>{ if(G.on) round(); },2200); }
+        else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); fx(stage,parseFloat(c.style.left)+cw/2,parseFloat(c.style.top)+10,(L.decoyMsgs?L.decoyMsgs[Math.floor(Math.random()*L.decoyMsgs.length)]:'Not here'),'#ffd2c4'); beep(180,.12);
+          setTimeout(()=>{ c.classList.remove('no'); c.innerHTML=`🚪<small>${sts[k]}</small>`; },750); }
+      };
+      stage.appendChild(c);
+    }
+  }
+  round(); setScore(0,goal);
+}
+
+/* ══════ SATURDAY: CRAFTING (water from the rock, living water) ══════ */
+function gCraft(i){
+  const L=LEVELS[i], area=setupGame(i), goal=L.goal, st={};
+  const T=L.items, R=L.recipes;
+  let have=L.start.slice(), sel=null, found=0, idle=0;
+  area.innerHTML=`<div class="craftwrap"><div class="candle" id="cd">${L.glow}</div>
+    <div class="bench"><div class="slot" id="s1"></div><b style="color:#fff;font-size:26px">+</b><div class="slot" id="s2"></div><b style="color:#fff;font-size:26px">=</b><div class="slot res" id="s3">?</div></div>
+    <div class="tiles" id="tl"></div><div class="book" id="bk"></div></div>`;
+  const tl=area.querySelector('#tl'), s1=area.querySelector('#s1'), s2=area.querySelector('#s2'), s3=area.querySelector('#s3'), bk=area.querySelector('#bk'), cd=area.querySelector('#cd');
+  function book(){ bk.innerHTML='📜 Discoveries: '+R.map(r=>have.includes(r[2])?`${T[r[2]][0]} ${T[r[2]][1]}`:'❔').join(' · '); }
+  function nextPair(){ return R.find(r=>!have.includes(r[2])&&have.includes(r[0])&&have.includes(r[1])); }
+  function draw(){
+    tl.innerHTML=''; const np=nextPair();
+    have.forEach(k=>{ const b=document.createElement('button'); b.className='tile'+(sel===k?' sel':''); b.innerHTML=`<span>${T[k][0]}</span>${T[k][1]}`;
+      if(!big()&&idle>6&&np&&(k===np[0]||k===np[1])) b.classList.add('glow');
+      b.onclick=()=>pick(k,b); tl.appendChild(b); });
+    book();
+  }
+  function pick(k,b){
+    if(!G.on||G.paused) return; idle=0;
+    if(k===L.decoy){ flashBad(b); b.classList.add('shake'); s3.textContent='❌'; fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,L.decoyMsg,'#ffd2c4'); beep(150,.15); sel=null; s1.textContent=''; setTimeout(draw,400); return; }
+    if(!sel){ sel=k; s1.textContent=T[k][0]; s2.textContent=''; s3.textContent='?'; draw(); return; }
+    if(sel===k){ sel=null; s1.textContent=''; draw(); return; }
+    s2.textContent=T[k][0];
+    const r=R.find(r=>(r[0]===sel&&r[1]===k)||(r[0]===k&&r[1]===sel));
+    if(r&&!have.includes(r[2])){
+      have.push(r[2]); found++; s3.textContent=T[r[2]][0]; beep(600+found*80,.15);
+      fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,'New: '+T[r[2]][1]+'!');
+      if(r[2]===L.final) cd.classList.add('lit');
+      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },900);
+      progress(i,found,goal,st);
+    } else {
+      s3.textContent=r?'✅':'❌'; const bench=area.querySelector('.bench'); flashBad(bench); bench.classList.remove('shake'); void bench.offsetWidth; bench.classList.add('shake');
+      fx(area,innerWidth/2,bench.getBoundingClientRect().top,r?'Already found that one':'Hmm, try another pair','#ffd2c4'); beep(220,.1);
+      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },700);
+    }
+  }
+  every(1000,()=>{ idle++; if(idle===7) draw(); });
+  draw(); setScore(0,goal);
+}
+
+/* ══════ SUNDAY: BUILD-UP (sing, shout, rejoice) ══════ */
+function joySVG(f){ // f = 0..1 how full of joy Zion is
+  const n=Math.round(f*18), em=['🎶','✨','💛','🎵','🌟','🎶'];
+  let notes=''; for(let k=0;k<n;k++){ const x=20+(k*53)%260, y=20+((k*37)%60); notes+=`<text x="${x}" y="${y}" font-size="18">${em[k%em.length]}</text>`; }
+  return `<svg class="house" viewBox="0 0 300 190">
+   <path d="M0 190 Q150 110 300 190 Z" fill="#c9e7a8"/>
+   ${notes}
+   <rect x="70" y="110" width="160" height="60" fill="#f4e2c0" stroke="#b8925a" stroke-width="3"/>
+   ${[0,1,2,3,4].map(k=>`<rect x="${70+k*34}" y="98" width="22" height="16" fill="#f4e2c0" stroke="#b8925a" stroke-width="3"/>`).join('')}
+   <rect x="134" y="134" width="32" height="36" rx="16" fill="#8a6d47"/>
+   ${f>=1?'<circle cx="150" cy="80" r="80" fill="#fff6b0" opacity=".35"/>':''}
+   <text x="150" y="92" text-anchor="middle" font-size="${16+22*f}" opacity="${.3+.7*f}">⭐</text></svg>`;
+}
+function gBuild(i){
+  const L=LEVELS[i], area=setupGame(i), goal=goalFor(i,1.4), st={};
+  const ups=L.upgrades.map(u=>({...u,bought:false}));
+  area.innerHTML=`<div class="buildwrap"><div id="bh">${joySVG(0)}</div>
+    <div class="word-counter" id="bc">0</div><div class="word-label">songs of praise</div><div class="word-label" id="bw"></div>
+    <button class="tap-btn" id="bt">${L.tapItem}</button><div class="upgrades-col" id="bu"></div></div>`;
+  const bw=area.querySelector('#bw'), bh=area.querySelector('#bh'), bc=area.querySelector('#bc'), bt=area.querySelector('#bt'), bu=area.querySelector('#bu');
+  let count=0, wallet=0, rate=0, lastStage=-1;
+  const btns=ups.map(u=>{ const b=document.createElement('button'); b.className='upg-btn'; b.innerHTML=`<span>${u.name}</span><span>🎶${u.cost}</span>`;
+    b.onclick=()=>{ if(u.bought) return; if(wallet<u.cost){ flashBad(b); fx(area,innerWidth/2,b.getBoundingClientRect().top,'Need more 🎶','#ffd2c4'); return; }
+      wallet-=u.cost; u.bought=true; rate+=u.rate; b.innerHTML=`<span>${u.name}</span><span>✅</span>`; upd(); };
+    bu.appendChild(b); return b; });
+  function upd(){
+    bc.textContent=Math.floor(count); bw.textContent='🎶 '+Math.floor(wallet)+' to spend on ways to rejoice';
+    const stage=Math.floor(Math.min(1,count/goal)*20); if(stage!==lastStage){ lastStage=stage; bh.innerHTML=joySVG(Math.min(1,count/goal)); }
+    ups.forEach((u,k)=>{ btns[k].classList.toggle('unlocked',!u.bought&&wallet>=u.cost); });
+    progress(i,count,goal,st);
+  }
+  bt.onclick=()=>{ if(!G.on||G.paused) return; count++; wallet++; beep(440+Math.random()*300,.06);
+    const r=bt.getBoundingClientRect(); fx(area,r.left+r.width/2+(Math.random()-.5)*60,r.top,'🎶'); upd(); };
+  loop(dt=>{ if(rate>0){ count+=rate*dt; wallet+=rate*dt; upd(); } });
+  setScore(0,goal);
+}
+
+/* ═══════════ SERVICE WORKER ═══════════ */
+renderHome();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js').catch(()=>{})); }
+</script>
+</body>
+</html>
