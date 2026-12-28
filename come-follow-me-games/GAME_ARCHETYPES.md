@@ -111,6 +111,67 @@ letting it fall.
 question-and-answer), or when the week needs one very easy/short day.
 **Checkpoint spot:** first time the player reaches a target number of volleys.
 
+## 13. Rise (or fall) through the gaps (from Dropper 3D)
+**Shape:** Rows of walls with one gap scroll past; the player steers left and right to slip through
+each gap. Hitting a wall costs a life (Big Kids). Can run upward (rising) or downward (falling).
+**Good for:** prayers rising, incense or smoke going up, climbing toward heaven, falling safely,
+"strait and narrow" paths. Built for Wren week (Mon, `gRise`).
+**Checkpoint spot:** halfway through the gaps.
+
+## 14. Find the one in the crowd (from Critter Crowd)
+**Shape:** A crowd of characters wanders around; the player must spot and tap the one person who
+matches a clue (doing a gesture, carrying something). Each round adds more people.
+**Good for:** "the people waited for…", finding Zacharias, Zacchaeus in the crowd, the woman who
+touched His hem, a lost child in the temple, recognizing someone. Built for Wren week (Tue, `gCrowd`).
+**Checkpoint spot:** after half the rounds.
+
+## 15. Spot what's hidden (from Chameleon Hide & Seek)
+**Shape:** A busy scene full of look-alike decoys; find hidden story items one at a time, in order.
+Wrong taps shake (life lost in Big Kids). The scene reshuffles after each find.
+**Good for:** dreams and visions, night scenes, "seek and ye shall find," hidden treasure,
+pearls of great price, a lost coin. Built for Wren week (Sun, `gSpot`).
+**Checkpoint spot:** after half the items.
+
+## 16. Breakout / bounce to break (from Bounce Pit and Blade Mosaic)
+**Shape:** Bounce a ball (or spin a blade) to break a wall of blocks; power-ups drop.
+**Good for:** walls of Jericho, breaking chains or prisons (Paul and Silas, Peter freed),
+"cast down every high thing," clearing obstacles. Not built yet.
+**Checkpoint spot:** half the blocks broken.
+
+## 17. Climb up (from Only Up: Blip's Climb Home, Whisker Dash, Wanderleaf)
+**Shape:** A simple platformer: hop from ledge to ledge upward or across, collecting items,
+without falling.
+**Good for:** climbing a mountain (Sinai, the Mount of Transfiguration, the Sermon on the Mount),
+Zacchaeus up the tree, Jacob's ladder, "come up hither." Not built yet.
+**Checkpoint spot:** halfway up.
+
+## 18. Tunnel dodge (from Supernova Run and Hypernova 3D)
+**Shape:** Fly forward through a tunnel or sky, steering to dodge hazards and collect lights.
+**Good for:** journeys by sea or night (the storm on Galilee, Paul's shipwreck), "a light unto my
+path," following the star. Not built yet.
+**Checkpoint spot:** halfway along the tunnel.
+
+## 19. Grow the network (from Underglow)
+**Shape:** Tap to connect nodes into a growing network; each connection spreads light or growth to
+neighbors.
+**Good for:** the gospel spreading (Acts, missionary journeys), the vine and the branches,
+"one body, many members," the leaven, the mustard seed, families and generations. Not built yet.
+**Checkpoint spot:** half the nodes connected.
+
+## 20. Timing flip / slice (from Slice Flip 3D and Spark Burst)
+**Shape:** One-tap timing: flip or release at the right moment to land on targets; satisfying
+bursts on success.
+**Good for:** casting nets on the right side (John 21), sowing seed, "in the fulness of time,"
+precise obedience. Not built yet.
+**Checkpoint spot:** half the targets.
+
+## 21. Spell it out (built for Wren week)
+**Shape:** Letters float up; tap them in order to spell a word or name. Decoy letters spell a
+competing word.
+**Good for:** a naming story ("His name is John," "thou shalt call his name JESUS," Peter's new
+name), a key word from the reading. Built for Wren week (Fri, `gSpell`).
+**Checkpoint spot:** after half the words.
+
 ---
 
 ## How to use this each week
@@ -122,6 +183,16 @@ When planning the 7 days (CLAUDE.md step 2 / WEEKLY_PROMPT.md step 2), for each 
 4. Show the archetype choice in the planning table (add an "archetype" column) before building.
 5. If genuinely nothing fits a day, it's fine to fall back to the tap/catch engine for a 4th day —
    but try the match first; most CFM stories map cleanly onto at least one archetype here.
+6. **Rotate week to week (family feedback, Dec 27, 2026):** look at last week's game types first,
+   and use **at most 2** of them again this week. Prefer types that haven't been used for a while,
+   including the newer ones above (13–21). The log below says what each week used.
+
+## Recent weeks (update when you build a week)
+| Week | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|---|---|---|---|---|---|---|
+| Dec 14 Clover | rhythm runner | catch | talk it down | crafting | fetch adventure ⭐ | explore map | pop/turn hearts |
+| Dec 21 Lumi | rhythm runner | catch | fetch walk (shepherd) | pop/turn hearts | story map ⭐ | crafting | build-up clicker |
+| Dec 28 Wren | rise through gaps (13) | find in the crowd (14) | jump runner (8) ⭐ | two-paddle Pong (12) | spell it out (21) | lane defense (1) | spot what's hidden (15) |
 
 This list can grow: if K12sdfun gets new games, read their `docs/games/<name>.md` design spec
 (or the live `index.html` if no spec exists) and add a short entry here in the same format.

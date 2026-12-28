@@ -423,7 +423,7 @@ const EASY = new Set(['Luke 1:46','Luke 1:47','Luke 1:12','Luke 1:14','Luke 1:16
 /* ─────────────── LEVELS (Monday-first) ─────────────── */
 /* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
 const LEVELS = [
- /* 0 — Monday Dec 28: pop (tap/catch #1) — prayers at the time of incense */
+ /* 0 — Monday Dec 28: rise through the gaps (Dropper 3D) — prayers at the time of incense */
  { dn:'Monday', icon:'🙏', title:'Thy Prayer Is Heard', ref:'Luke 1:46–47; 1:6–14',
    sum:'A new year, and a new book of scripture: the New Testament! We start with a song, then meet an old priest and his wife who loved God. They had no child. While the priest burned incense in the temple and the people prayed outside, an angel came: "Fear not, Zacharias: for thy prayer is heard."',
    parts:[
@@ -441,15 +441,14 @@ const LEVELS = [
    askL:'The angel said, "Fear not, Zacharias: for thy prayer is heard." What is something you can pray about today?',
    askB:'Zacharias and his wife had waited a very long time. Why do you think Heavenly Father sometimes answers our prayers later than we hoped?',
    mid:{ q:'Where did the angel stand?', o:['On the right side of the altar of incense','Outside with the people','On the roof','By the door'], look:'Look again at Luke 1:11.' },
-   motion:'hearts', heart:'🙏', turned:'✨', bad:'😨', goal:16, darken:true,
-   left:'🏛️', leftLabel:'Altar of incense', right:'👥', rightLabel:'The people praying',
-   toLeft:'Thy prayer is heard!', toRight:'Joy and gladness!', badMsg:'Fear not!',
+   motion:'rise', player:'🙏', base:'🏛️', goal:14,
+   cheers:['Thy prayer is heard!','Up with the incense!','Joy and gladness!'], badMsg:'Fear not! Try again',
    bg:'linear-gradient(#f4d9a8,#e9c08a 55%,#b98a5a)',
-   hint:'Tap the 🙏 prayers as they rise, to send them up with the incense! Don\'t tap the 😨 fear.',
+   hint:'Slide to steer the 🙏 prayer up through the gaps in the temple pillars, rising with the incense!',
    win:'"Fear not, Zacharias: for thy prayer is heard." Joy and gladness! ✨',
    home:'What is one thing our family can pray about together this week, and then watch for His answer?' },
 
- /* 1 — Tuesday Dec 29: rhythm runner — Zacharias walks home, speechless */
+ /* 1 — Tuesday Dec 29: find in the crowd (Critter Crowd) — Zacharias beckons */
  { dn:'Tuesday', icon:'🤲', title:'Fulfilled in Their Season', ref:'Luke 1:15–25',
    sum:'The angel promised that the baby would be great and would turn many people to the Lord. But Zacharias wondered how it could happen, since he and his wife were old. The angel, Gabriel, told him he would not be able to speak until it came true. Zacharias walked out of the temple using only signs. Then Elisabeth found out she would have a baby!',
    parts:[
@@ -467,14 +466,14 @@ const LEVELS = [
    askL:'Zacharias couldn\'t talk, so he used his hands! Can you "say" something nice to your family with only signs?',
    askB:'Elisabeth waited many years. How can we stay faithful to God while we are waiting for a blessing?',
    mid:{ q:'Where did Zacharias go when his days of service were done?', o:['To his own house','To the hill country','To the sea','To another temple'], look:'Look again at Luke 1:23.' },
-   motion:'leap', note:'🤲', goal:16,
-   runner:'<span style="font-size:60px">🧓</span>', start:'🏛️', grow:'🏠', crowd:['🌿','🫒','🌾','🌿','🪨','🌱'], cheers:['He beckoned!','Fulfilled!','In their season!'],
+   motion:'crowd', target:'🧓', sign:'🤲', crowd:['👨','👩','🧔','👵','👦','👧','👨‍🦳','👱'], place:'🏛️', goal:5,
+   foundMsg:'He beckoned unto them!', wrongMsg:'Not him. Look for 🤲',
    bg:'linear-gradient(#cfe7ff,#f3e6cf 50%,#d8c29a 72%)',
-   hint:'Walk Zacharias home from the temple. Tap when a 🤲 sign reaches the gold circle!',
+   hint:'The people waited for Zacharias. Find him in the crowd: he\'s the one beckoning 🤲!',
    win:'"My words, which shall be fulfilled in their season." Zacharias made it home, and good news is coming! 🏠',
    home:'What is something our family is waiting for? How can we trust Heavenly Father while we wait?' },
 
- /* 2 — Wednesday Dec 30 ⭐: carry adventure — Gabriel brings the message to Nazareth */
+ /* 2 — Wednesday Dec 30 ⭐: jump runner (Rooftop Flow) — Gabriel races to Nazareth */
  { dn:'Wednesday', icon:'👼', title:'With God Nothing Shall Be Impossible', ref:'Luke 1:26–38', star:true,
    sum:'The angel Gabriel was sent from God to a city named Nazareth, to a young woman named Mary. He told her she would have a son and call His name JESUS, the Son of the Highest. Mary asked how this could be. The angel answered, "With God nothing shall be impossible." Mary said, "Be it unto me according to thy word."',
    parts:[
@@ -492,15 +491,14 @@ const LEVELS = [
    askL:'The angel said, "With God nothing shall be impossible." What is something hard that Heavenly Father can help you with?',
    askB:'Mary didn\'t know how everything would work out, but she said "be it unto me according to thy word." What would it look like for you to trust God that way?',
    mid:{ q:'What did Mary say to the angel?', o:['Behold the handmaid of the Lord; be it unto me according to thy word','I am too afraid','Go away','Tell Elisabeth first'], look:'Look again at Luke 1:38.' },
-   motion:'carry', goal:3, walker:'👼', homeIcon:'🏠', homeLabel:'Mary in Nazareth', shadow:'🌫️',
-   gifts:['He shall be great','The Son of the Highest','The throne of his father David','Of his kingdom there shall be no end','With God nothing shall be impossible','Fear not, Mary'],
-   pickMsg:'A message from God!', shadowMsg:'Fear not!', emptyMsg:'Find a ✨ message first!',
+   motion:'runner', walker:'👼', goalIcon:'🏠', goalLabel:'Nazareth', obstacles:['🌫️','🪨'], goal:12,
+   cheers:['Highly favoured!','Fear not, Mary!','Nothing impossible!'], badMsg:'Fear not!',
    bg:'linear-gradient(#cfe0ff,#f2f6ff 30%)', field:'linear-gradient(#c9e6a0,#9bc86e)',
-   hint:'Tap to fly Gabriel 👼. Pick up each ✨ message from God and bring it to Mary\'s 🏠 in Nazareth. Stay out of the 🌫️ troubled clouds!',
+   hint:'Tap to jump! Help Gabriel 👼 race to Nazareth 🏠: collect ✨ messages and jump over 🌫️ 🪨.',
    win:'"For with God nothing shall be impossible." The message reached Mary in Nazareth! ✨',
    home:'Mary said yes to Heavenly Father\'s plan. What is one way each of us can say yes to Him this week?' },
 
- /* 3 — Thursday Dec 31: build-up — Mary's song */
+ /* 3 — Thursday Dec 31: two-paddle (Pong) — Mary and Elisabeth */
  { dn:'Thursday', icon:'🎶', title:'My Soul Doth Magnify the Lord', ref:'Luke 1:39–56',
    sum:'Mary hurried to the hill country to visit Elisabeth. When Elisabeth heard Mary\'s greeting, the baby inside her leaped for joy, and she was filled with the Holy Ghost. Then Mary sang a song of praise: "My soul doth magnify the Lord… he that is mighty hath done to me great things."',
    parts:[
@@ -518,13 +516,10 @@ const LEVELS = [
    askL:'Mary sang a happy song to praise God! What great things has Heavenly Father done for you?',
    askB:'Mary called herself a "handmaiden" of "low estate," yet God chose her for something huge. What does that teach us about how God sees us?',
    mid:{ q:'"And his mercy is on them that fear him…"', o:['From generation to generation','For one day','Only on kings','Never'], look:'Look again at Luke 1:50.' },
-   motion:'build', tapItem:'🎶', goal:40,
-   upgrades:[
-    {name:'🎵 My soul doth magnify the Lord', cost:8, rate:1.5},
-    {name:'💛 My spirit hath rejoiced', cost:18, rate:3},
-    {name:'✨ Holy is his name', cost:28, rate:6}],
+   motion:'pong', left:'👩', right:'👵', ball:'🎶', goal:16,
+   cheerL:'Blessed art thou!', cheerR:'The babe leaped for joy!', missMsg:'Oops! Keep the salutation going',
    bg:'linear-gradient(#7a4fa8,#b06a9a 55%,#e09a6a)',
-   hint:'Tap the 🎶 to sing Mary\'s song of praise! Unlock more lines of her song as you go.',
+   hint:'Slide up and down to keep Mary\'s 🎶 salutation bouncing between Mary 👩 and Elisabeth 👵!',
    win:'"For he that is mighty hath done to me great things; and holy is his name." What a song! 🎶',
    home:'Tonight is New Year\'s Eve. What "great things" did Heavenly Father do for our family this year?' },
 
@@ -552,7 +547,7 @@ const LEVELS = [
    win:'"His name is John." And his mouth was opened… and he spake, and praised God! ✍️',
    home:'It\'s a new year! What is one way our family wants to praise God and keep our promises this year?' },
 
- /* 5 — Saturday Jan 2: catch (tap/catch #3) — the dayspring from on high */
+ /* 5 — Saturday Jan 2: lane defense (Sprout Siege) — the dayspring from on high */
  { dn:'Saturday', icon:'☀️', title:'The Dayspring from on High', ref:'Luke 1:67–80',
    sum:'Now that he could speak, Zacharias was filled with the Holy Ghost and prophesied. He praised God for keeping His promises. Then he spoke to his baby son: "Thou, child, shalt be called the prophet of the Highest," who would prepare the way for the Lord. The Lord would come like the dayspring (the sunrise) to give light to people sitting in darkness.',
    parts:[
@@ -570,14 +565,14 @@ const LEVELS = [
    askL:'The dayspring is the sunrise! How is Jesus like the sun coming up in the morning?',
    askB:'John\'s whole job was to "prepare his ways" for the Savior. How can we help prepare others to come to Jesus?',
    mid:{ q:'What would the dayspring give to them that sit in darkness?', o:['Light','Gold','Bread','Water'], look:'Look again at Luke 1:79.' },
-   motion:'catch', alt:['☀️','✨','👣'], bad:'🌑', basket:'🪔', goal:16,
-   side:'🏘️', sideTop:'☀️',
+   motion:'lane', tower:'🪔', foe:'🌑', homeIcon:'🏘️', goal:12,
+   cheers:['Light!','The dayspring!','The way of peace!'], badMsg:'The darkness got through!',
    bg:'linear-gradient(#2a2350,#6a4a8a 45%,#f0a85a)',
-   hint:'Slide the 🪔 lamp to catch the ☀️ ✨ light of the dayspring and 👣 steps into the way of peace. Dodge the 🌑 darkness!',
+   hint:'Tap a lane to place a 🪔 lamp. Its ✨ light pushes back the 🌑 darkness before it reaches the 🏘️ homes!',
    win:'"The dayspring from on high hath visited us, to give light to them that sit in darkness." ☀️',
    home:'How can our family "guide our feet into the way of peace" this week?' },
 
- /* 6 — Sunday Jan 3: crafting — Joseph's dream */
+ /* 6 — Sunday Jan 3: spot what's hidden (Chameleon Hide & Seek) — Joseph's dream */
  { dn:'Sunday', icon:'💤', title:'He Shall Save His People', ref:'Matthew 1:1, 18–25',
    sum:'Matthew begins with "the book of the generation of Jesus Christ." Joseph was a just man. When he learned Mary was going to have a baby, he didn\'t know what to do. Then an angel came to him in a dream: "Fear not… thou shalt call his name JESUS: for he shall save his people from their sins." Joseph woke up and did just what the angel said.',
    parts:[
@@ -595,13 +590,16 @@ const LEVELS = [
    askL:'Joseph woke up and did what the angel told him! What is something Heavenly Father wants you to do?',
    askB:'Joseph had a plan, but God had a different one. When have you changed your plans to follow what the Lord wanted?',
    mid:{ q:'What did Joseph do when he was raised from sleep?', o:['Did as the angel of the Lord had bidden him','Went back to sleep','Ran away','Told no one'], look:'Look again at Matthew 1:24.' },
-   motion:'craft', goal:4,
-   items:{joseph:['🧔','Joseph, a just man'],dream:['💤','A dream'],angel:['👼','The angel of the Lord'],prophet:['📜','Words of the prophet'],son:['👶','A son'],privily:['🤫','Put her away privily'],
-     fearnot:['💛','"Fear not"'],obey:['🤝','Joseph did as bidden'],emm:['✨','Emmanuel: God with us'],jesus:['⭐','His name: JESUS']},
-   recipes:[['angel','dream','fearnot'],['fearnot','joseph','obey'],['prophet','son','emm'],['obey','emm','jesus']],
-   start:['joseph','dream','angel','prophet','son','privily'], decoy:'privily', decoyMsg:'Fear not to take unto thee Mary thy wife!', final:'jesus', glow:'⭐',
+   motion:'spot',
+   targets:[
+    {em:'👼',name:'the angel of the Lord',say:'"Joseph, thou son of David, fear not…"'},
+    {em:'💤',name:'Joseph\'s dream',say:'"The angel of the Lord appeared unto him in a dream."'},
+    {em:'📜',name:'the words of the prophet',say:'"…fulfilled which was spoken of the Lord by the prophet."'},
+    {em:'👶',name:'a son',say:'"She shall bring forth a son, and thou shalt call his name JESUS."'},
+    {em:'✨',name:'Emmanuel, God with us',say:'"They shall call his name Emmanuel, which being interpreted is, God with us."'}],
+   decoys:['⭐','⭐','⭐','🌟','⭐','🫒','🌳','🪨','🌾','⭐','💫'],
    bg:'linear-gradient(#1d2450,#3a3a78 55%,#7a6aa8)',
-   hint:'Tap two things to put them together! Start with the 👼 angel and the 💤 dream. Can you find ⭐ the name JESUS?',
+   hint:'Search the starry night! Find each hidden piece of Joseph\'s dream.',
    win:'"He called his name JESUS." He shall save his people from their sins! ⭐',
    home:'Jesus is "Emmanuel, God with us." How can we remember that God is with us this week?' }
 ];
@@ -754,7 +752,7 @@ function every(ms,fn){ const t=setInterval(()=>{ if(G.on&&!G.paused) fn(); },ms)
 function loop(fn){ let last=performance.now(); const step=ts=>{ if(!G.on) return; const dt=Math.min(.05,(ts-last)/1000); last=ts; if(!G.paused) fn(dt); G.raf=requestAnimationFrame(step); }; G.raf=requestAnimationFrame(step); }
 function startGame(i){
   cur=i; const m=LEVELS[i].motion;
-  ({leap:gLeap,catch:gCatch,carry:gCarry,hearts:gHearts,spell:gSpell,craft:gCraft,build:gBuild})[m](i);
+  ({rise:gRise,crowd:gCrowd,runner:gRunner,pong:gPong,spell:gSpell,lane:gLane,spot:gSpot})[m](i);
 }
 /* opts: {timer:bool, lives:bool} */
 function setupGame(i,opts={}){
@@ -831,228 +829,197 @@ let AC=null; function beep(f=660,d=.09){ try{ AC=AC||new (window.AudioContext||w
   o.frequency.value=f; o.type='triangle'; g.gain.value=.08; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d); }catch(e){} }
 
 
-/* ══════ TUESDAY: RHYTHM RUNNER (Zacharias walks home, speechless) ══════ */
-function gLeap(i){
-  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
-  const W=innerWidth, H=innerHeight, roadTop=H*0.7;
-  area.innerHTML=`<div class="stage">
-    <div class="sunrise" id="rsun" style="left:${W*0.8}px;top:${roadTop-40}px;filter:none">${L.grow}</div>
-    <div class="road" style="background:linear-gradient(#cdb487,#a88b5e)"></div><div class="roadline" id="rline" style="background:repeating-linear-gradient(90deg,#ffffff55 0 22px,transparent 22px 60px)"></div>
-    <div class="barn" id="barn" style="left:4px;top:${roadTop-62}px">${L.start}</div>
-    <div class="runner" id="runner">${L.runner}</div>
-    <div class="zone" id="zone"></div></div>`;
-  const stage=area.firstChild, sun=area.querySelector('#rsun'), runner=area.querySelector('#runner'), zone=area.querySelector('#zone'), line=area.querySelector('#rline'), barn=area.querySelector('#barn');
-  const rx=W*0.08, zx=Math.max(rx+170,W*0.46), zy=roadTop-60;
-  runner.style.left=rx+'px'; runner.style.top=(roadTop-70)+'px';
-  zone.style.left=zx+'px'; zone.style.top=zy+'px';
-  const crowd=[]; for(let k=0;k<7;k++){ const c=document.createElement('div'); c.className='crowd'; c.textContent=L.crowd[k%L.crowd.length];
-    c.style.top=(roadTop+H*0.17)+'px'; stage.appendChild(c); crowd.push({el:c,x:k*(W/6)}); }
-  let score=0, notes=[], off=0, bx=4;
-  const speed=big()?W*0.42:W*0.3;
-  setScore(0,goal);
-  every(big()?620:860,()=>{ if(Math.random()<.2) return;
-    const n=document.createElement('div'); n.className='note'; n.textContent=L.note; stage.appendChild(n);
-    notes.push({el:n,x:W+30,y:zy,hit:false}); });
-  loop(dt=>{
-    off=(off+speed*dt)%60; line.style.backgroundPosition=(-off)+'px 0';
-    bx-=speed*0.6*dt; if(bx>-90) barn.style.left=bx+'px';
-    crowd.forEach(c=>{ c.x-=speed*0.6*dt; if(c.x<-40) c.x+=W+80; c.el.style.left=c.x+'px'; });
-    notes=notes.filter(n=>{ n.x-=speed*dt; n.el.style.left=n.x+'px'; n.el.style.top=n.y+'px';
-      if(n.x<zx-60){ n.el.style.opacity='.35'; }
-      if(n.x<zx-70&&!n.missed){ n.missed=true; if(big()){ zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); loseLife(); } }
-      if(n.x<-40){ n.el.remove(); return false; } return true; });
-    const f=Math.min(1,score/goal); sun.style.fontSize=(70+110*f)+'px'; sun.style.top=(roadTop-40-60*f)+'px';
-  });
-  stage.addEventListener('pointerdown',()=>{
-    if(!G.on||G.paused) return;
-    let best=null; notes.forEach(n=>{ if(!n.missed&&Math.abs(n.x-zx)<52&&(!best||Math.abs(n.x-zx)<Math.abs(best.x-zx))) best=n; });
-    if(best){
-      best.el.remove(); notes=notes.filter(n=>n!==best); score++; beep(520+score*12);
-      zone.classList.add('hit'); setTimeout(()=>zone.classList.remove('hit'),180);
-      runner.classList.add('hop'); setTimeout(()=>runner.classList.remove('hop'),130);
-      fx(stage,zx,zy-60,L.cheers[score%L.cheers.length]);
-      progress(i,score,goal,st);
-    } else { zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); fx(stage,zx,zy-60,'Wait for the '+L.note,'#ffd2c4'); beep(180,.12); }
-  });
-}
 
-/* ══════ SATURDAY: CATCH (the light of the dayspring) ══════ */
-function gCatch(i){
+/* ══════ MONDAY: RISE THROUGH THE GAPS (from Dropper 3D, flipped: prayers rise with the incense) ══════ */
+function gRise(i){
   const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
-  const W=innerWidth, H=innerHeight;
-  area.innerHTML=`<div class="stage"><div style="position:absolute;left:14px;bottom:10px;text-align:center;line-height:1" id="ch"><div id="cst" style="font-size:20px;transition:all .3s;filter:drop-shadow(0 0 10px #ffe066)">${L.sideTop}</div><div style="font-size:64px">${L.side}</div></div>
-    <div class="bask" id="bk">${L.basket}</div></div>`;
-  const stage=area.firstChild, bk=area.querySelector('#bk'), cst=area.querySelector('#cst');
-  let bx=W/2, score=0, drops=[];
-  bk.style.left=bx+'px';
-  const move=e=>{ if(!G.on) return; bx=Math.max(40,Math.min(W-40,e.clientX)); bk.style.left=bx+'px'; };
+  const W=innerWidth, H=innerHeight, py=H*0.78;
+  area.innerHTML=`<div class="stage"><div style="position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#c9a86b,#a8875a);z-index:1"></div>
+    <div style="position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:40px;z-index:2">${L.base}</div>
+    <div class="walker" id="pr" style="z-index:6"><span style="font-size:46px">${L.player}</span></div></div>`;
+  const stage=area.firstChild, pr=area.querySelector('#pr');
+  let px=W/2, score=0, rows=[], hurt=0;
+  const gapW=big()?W*0.34:W*0.44, speed=big()?150:105;
+  const move=e=>{ if(!G.on||G.paused) return; px=Math.max(24,Math.min(W-24,e.clientX)); };
   stage.addEventListener('pointermove',move); stage.addEventListener('pointerdown',move);
-  every(big()?560:780,()=>{
-    const bad=Math.random()<(big()?.3:.22);
-    const el=document.createElement('div'); el.className='drop'; el.textContent=bad?L.bad:L.alt[Math.floor(Math.random()*L.alt.length)];
-    stage.appendChild(el); drops.push({el,x:30+Math.random()*(W-60),y:60,v:(big()?170:115)+Math.random()*60,bad}); });
-  loop(dt=>{
-    drops=drops.filter(d=>{ d.y+=d.v*dt; d.el.style.left=d.x+'px'; d.el.style.top=d.y+'px';
-      if(d.y>H-70&&d.y<H-20&&Math.abs(d.x-bx)<52){
-        d.el.remove();
-        if(d.bad){ flashBad(bk); bk.classList.remove('shake'); void bk.offsetWidth; bk.classList.add('shake'); fx(stage,bx,H-110,'Oops! Darkness','#ffd2c4'); beep(150,.15); loseLife(); }
-        else { score++; beep(700); fx(stage,bx,H-110,'+1 '+d.el.textContent); cst.style.fontSize=(20+50*Math.min(1,score/goal))+'px'; progress(i,score,goal,st); }
-        return false; }
-      if(d.y>H+40){ d.el.remove(); return false; } return true; });
-  });
-  setScore(0,goal);
-}
-
-/* ══════ MONDAY: PRAYERS RISE (tap the prayers, not the fear) ══════ */
-function gHearts(i){
-  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
-  const W=innerWidth, H=innerHeight;
-  area.innerHTML=`<div class="stage">
-    <div id="dk" style="position:absolute;inset:0;background:#05030f;opacity:.55;pointer-events:none;transition:opacity .4s"></div>
-    <div class="fam" id="fa" style="left:12px">${L.left}<small>${L.leftLabel}</small></div>
-    <div class="fam" id="fc" style="right:12px">${L.right}<small>${L.rightLabel}</small></div></div>`;
-  const stage=area.firstChild, fa=area.querySelector('#fa'), fc=area.querySelector('#fc'), dk=area.querySelector('#dk');
-  let score=0, items=[];
-  function bump(el){ el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),200); }
-  every(big()?650:900,()=>{
-    const bad=Math.random()<(big()?.25:.18), toLeft=Math.random()<.5;
-    const el=document.createElement('div'); el.className='heart'; el.textContent=bad?L.bad:L.heart; stage.appendChild(el);
-    const it={el,bad,toLeft,x:60+Math.random()*(W-120),y:bad?70:H-130,vx:(Math.random()-.5)*40,vy:bad?(big()?120:85):-(big()?95:65)-Math.random()*30,t:Math.random()*6,done:false};
-    items.push(it);
-    el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused||it.done) return; it.done=true;
-      if(it.bad){ flashBad(el); el.classList.add('shake'); fx(stage,it.x,it.y-40,L.badMsg,'#ffd2c4'); beep(150,.15); setTimeout(()=>el.remove(),350); loseLife(); }
-      else { el.textContent=L.turned; score++; beep(620+score*15);
-        const to=it.toLeft?fa:fc, r=to.getBoundingClientRect(); fx(stage,it.x,it.y-30,it.toLeft?L.toLeft:L.toRight);
-        el.style.left=(r.left+r.width/2)+'px'; el.style.top=(r.top+10)+'px'; setTimeout(()=>{ el.remove(); bump(to); },700);
-        if(L.darken) dk.style.opacity=String(.55*(1-Math.min(1,score/goal)));
-        progress(i,score,goal,st); }
-    });
-  });
-  loop(dt=>{
-    items=items.filter(it=>{ if(it.done) return false; it.t+=dt; it.x+=it.vx*dt+Math.sin(it.t*2)*0.6; it.y+=it.vy*dt;
-      it.el.style.left=it.x+'px'; it.el.style.top=it.y+'px';
-      if(it.y<40||it.y>H+30||it.x<-40||it.x>W+40){ it.el.remove(); return false; } return true; });
-  });
-  setScore(0,goal);
-}
-
-/* ══════ SUNDAY: CRAFTING (Joseph's dream) ══════ */
-function gCraft(i){
-  const L=LEVELS[i], area=setupGame(i), goal=L.goal, st={};
-  const T=L.items, R=L.recipes;
-  let have=L.start.slice(), sel=null, found=0, idle=0;
-  area.innerHTML=`<div class="craftwrap"><div class="candle" id="cd">${L.glow}</div>
-    <div class="bench"><div class="slot" id="s1"></div><b style="color:#fff;font-size:26px">+</b><div class="slot" id="s2"></div><b style="color:#fff;font-size:26px">=</b><div class="slot res" id="s3">?</div></div>
-    <div class="tiles" id="tl"></div><div class="book" id="bk"></div></div>`;
-  const tl=area.querySelector('#tl'), s1=area.querySelector('#s1'), s2=area.querySelector('#s2'), s3=area.querySelector('#s3'), bk=area.querySelector('#bk'), cd=area.querySelector('#cd');
-  function book(){ bk.innerHTML='📜 Discoveries: '+R.map(r=>have.includes(r[2])?`${T[r[2]][0]} ${T[r[2]][1]}`:'❔').join(' · '); }
-  function nextPair(){ return R.find(r=>!have.includes(r[2])&&have.includes(r[0])&&have.includes(r[1])); }
-  function draw(){
-    tl.innerHTML=''; const np=nextPair();
-    have.forEach(k=>{ const b=document.createElement('button'); b.className='tile'+(sel===k?' sel':''); b.innerHTML=`<span>${T[k][0]}</span>${T[k][1]}`;
-      if(!big()&&idle>6&&np&&(k===np[0]||k===np[1])) b.classList.add('glow');
-      b.onclick=()=>pick(k,b); tl.appendChild(b); });
-    book();
-  }
-  function pick(k,b){
-    if(!G.on||G.paused) return; idle=0;
-    if(k===L.decoy){ flashBad(b); b.classList.add('shake'); s3.textContent='❌'; fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,L.decoyMsg,'#ffd2c4'); beep(150,.15); sel=null; s1.textContent=''; setTimeout(draw,400); return; }
-    if(!sel){ sel=k; s1.textContent=T[k][0]; s2.textContent=''; s3.textContent='?'; draw(); return; }
-    if(sel===k){ sel=null; s1.textContent=''; draw(); return; }
-    s2.textContent=T[k][0];
-    const r=R.find(r=>(r[0]===sel&&r[1]===k)||(r[0]===k&&r[1]===sel));
-    if(r&&!have.includes(r[2])){
-      have.push(r[2]); found++; s3.textContent=T[r[2]][0]; beep(600+found*80,.15);
-      fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,'New: '+T[r[2]][1]+'!');
-      if(r[2]===L.final) cd.classList.add('lit');
-      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },900);
-      progress(i,found,goal,st);
-    } else {
-      s3.textContent=r?'✅':'❌'; const bench=area.querySelector('.bench'); flashBad(bench); bench.classList.remove('shake'); void bench.offsetWidth; bench.classList.add('shake');
-      fx(area,innerWidth/2,bench.getBoundingClientRect().top,r?'Already found that one':'Hmm, try another pair','#ffd2c4'); beep(220,.1);
-      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },700);
-    }
-  }
-  every(1000,()=>{ idle++; if(idle===7) draw(); });
-  draw(); setScore(0,goal);
-}
-
-/* ══════ THURSDAY: BUILD-UP (Mary's song) ══════ */
-function joySVG(f){ // f = 0..1 how full of joy Zion is
-  const n=Math.round(f*18), em=['🎶','✨','💛','🎵','🌟','🎶'];
-  let notes=''; for(let k=0;k<n;k++){ const x=20+(k*53)%260, y=20+((k*37)%60); notes+=`<text x="${x}" y="${y}" font-size="18">${em[k%em.length]}</text>`; }
-  return `<svg class="house" viewBox="0 0 300 190">
-   <path d="M0 190 Q150 110 300 190 Z" fill="#c9e7a8"/>
-   ${notes}
-   <rect x="70" y="110" width="160" height="60" fill="#f4e2c0" stroke="#b8925a" stroke-width="3"/>
-   ${[0,1,2,3,4].map(k=>`<rect x="${70+k*34}" y="98" width="22" height="16" fill="#f4e2c0" stroke="#b8925a" stroke-width="3"/>`).join('')}
-   <rect x="134" y="134" width="32" height="36" rx="16" fill="#8a6d47"/>
-   ${f>=1?'<circle cx="150" cy="80" r="80" fill="#fff6b0" opacity=".35"/>':''}
-   <text x="150" y="92" text-anchor="middle" font-size="${16+22*f}" opacity="${.3+.7*f}">⭐</text></svg>`;
-}
-function gBuild(i){
-  const L=LEVELS[i], area=setupGame(i), goal=goalFor(i,1.4), st={};
-  const ups=L.upgrades.map(u=>({...u,bought:false}));
-  area.innerHTML=`<div class="buildwrap"><div id="bh">${joySVG(0)}</div>
-    <div class="word-counter" id="bc">0</div><div class="word-label">songs of praise</div><div class="word-label" id="bw"></div>
-    <button class="tap-btn" id="bt">${L.tapItem}</button><div class="upgrades-col" id="bu"></div></div>`;
-  const bw=area.querySelector('#bw'), bh=area.querySelector('#bh'), bc=area.querySelector('#bc'), bt=area.querySelector('#bt'), bu=area.querySelector('#bu');
-  let count=0, wallet=0, rate=0, lastStage=-1;
-  const btns=ups.map(u=>{ const b=document.createElement('button'); b.className='upg-btn'; b.innerHTML=`<span>${u.name}</span><span>🎶${u.cost}</span>`;
-    b.onclick=()=>{ if(u.bought) return; if(wallet<u.cost){ flashBad(b); fx(area,innerWidth/2,b.getBoundingClientRect().top,'Need more 🎶','#ffd2c4'); return; }
-      wallet-=u.cost; u.bought=true; rate+=u.rate; b.innerHTML=`<span>${u.name}</span><span>✅</span>`; upd(); };
-    bu.appendChild(b); return b; });
-  function upd(){
-    bc.textContent=Math.floor(count); bw.textContent='🎶 '+Math.floor(wallet)+' to spend on ways to rejoice';
-    const stage=Math.floor(Math.min(1,count/goal)*20); if(stage!==lastStage){ lastStage=stage; bh.innerHTML=joySVG(Math.min(1,count/goal)); }
-    ups.forEach((u,k)=>{ btns[k].classList.toggle('unlocked',!u.bought&&wallet>=u.cost); });
-    progress(i,count,goal,st);
-  }
-  bt.onclick=()=>{ if(!G.on||G.paused) return; count++; wallet++; beep(440+Math.random()*300,.06);
-    const r=bt.getBoundingClientRect(); fx(area,r.left+r.width/2+(Math.random()-.5)*60,r.top,'🎶'); upd(); };
-  loop(dt=>{ if(rate>0){ count+=rate*dt; wallet+=rate*dt; upd(); } });
-  setScore(0,goal);
-}
-
-
-/* ══════ ⭐ WEDNESDAY: CARRY ADVENTURE (Gabriel brings God's messages to Mary in Nazareth) ══════ */
-function gCarry(i){
-  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i,1.6), st={};
-  const W=innerWidth, H=innerHeight, top=H*0.3;
-  area.innerHTML=`<div class="stage">
-    <div class="field" style="top:30%;background:${L.field}"></div>
-    ${[0,1,2,3,4,5,6].map(k=>`<div style="position:absolute;font-size:38px;left:${10+((k*137)%(W-60))}px;top:${top+60+((k*211)%(H-top-160))}px;z-index:2;pointer-events:none">${['🌳','🫒','🪨','🌾','🫒','🌿','🌳'][k]}</div>`).join('')}
-    <div class="store" id="fold" style="left:10px;right:auto;top:auto;bottom:14px;width:110px">${L.homeIcon}<small>${L.homeLabel}</small></div>
-    <div class="walker" id="me"><span style="font-size:58px">${L.walker}</span><span class="tithe" style="left:44px;top:-6px">✨</span></div>
-    <div class="bagpill" id="bag" style="left:auto;right:10px;bottom:auto;top:${top+8}px;max-width:62%"></div></div>`;
-  const stage=area.firstChild, me=area.querySelector('#me'), fold=area.querySelector('#fold'), bag=area.querySelector('#bag');
-  let x=W*0.5, y=H*0.75, tx=x, ty=y, carrying=null, home=0, item=null, shadows=[], hurt=0, gi=0;
-  const gifts=shuffle(L.gifts);
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  function label(){ bag.textContent=carrying?`✨ "${carrying}": bring it to Mary!`:`Messages delivered: ${home}/${goal}`; }
-  function newItem(){ const el=document.createElement('div'); el.className='sheaf'; el.style.zIndex=3; el.style.fontSize='40px'; el.style.filter='drop-shadow(0 0 10px #ffe066)'; el.textContent='✨';
-    stage.appendChild(el); const far=x<W/2; item={el,x:far?rnd(W*0.6,W-40):rnd(40,W*0.4),y:rnd(top+70,H-70)}; el.style.left=item.x+'px'; el.style.top=item.y+'px'; }
-  function place(){ me.style.left=x+'px'; me.style.top=y+'px'; me.classList.toggle('has',!!carrying); }
-  newItem(); place(); label(); setScore(0,goal);
-  stage.addEventListener('pointerdown',e=>{ if(!G.on||G.paused) return;
-    if(e.target.closest('#fold')&&!carrying){ flashBad(fold); fold.classList.remove('shake'); void fold.offsetWidth; fold.classList.add('shake');
-      const r=fold.getBoundingClientRect(); fx(stage,r.left+r.width/2+20,r.top-10,L.emptyMsg,'#ffd2c4'); beep(170,.12); }
-    tx=Math.max(30,Math.min(W-30,e.clientX)); ty=Math.max(top+30,Math.min(H-20,e.clientY)); });
-  every(big()?1800:2800,()=>{ if(shadows.length>=(big()?3:2)) return;
-    const el=document.createElement('div'); el.className='bug'; el.style.fontSize='54px'; el.style.opacity='.85'; el.textContent=L.shadow; stage.appendChild(el);
-    const fl=Math.random()<.5; shadows.push({el,x:fl?-30:W+30,y:rnd(top+50,H-70),vx:(fl?1:-1)*rnd(40,70)*(big()?1.4:1),t:0}); });
+  every(big()?1500:2000,()=>{
+    const gx=20+Math.random()*(W-gapW-40), y=70;
+    const a=document.createElement('div'), b=document.createElement('div');
+    [a,b].forEach(el=>{ el.className='riserow'; el.style.cssText='position:absolute;height:26px;border-radius:8px;background:repeating-linear-gradient(90deg,#f4ecdc 0 18px,#e2d4b4 18px 22px);border:3px solid #b8a27a;z-index:3'; stage.appendChild(el); });
+    a.style.left='0px'; a.style.width=gx+'px'; b.style.left=(gx+gapW)+'px'; b.style.width=(W-gx-gapW)+'px';
+    rows.push({a,b,gx,y,done:false}); });
   loop(dt=>{
     if(hurt>0) hurt-=dt;
-    const dx=tx-x, dy=ty-y, d=Math.hypot(dx,dy), sp=big()?300:250;
-    if(d>4){ x+=dx/d*Math.min(d,sp*dt); y+=dy/d*Math.min(d,sp*dt); }
-    place();
-    if(!carrying&&item&&Math.hypot(item.x-x,item.y-(y-30))<56){ carrying=gifts[gi++%gifts.length]; item.el.remove(); item=null; beep(880,.2); fx(stage,x,y-110,L.pickMsg); label(); }
-    const r=fold.getBoundingClientRect();
-    if(carrying&&x<r.right+40&&y>r.top-30){ fx(stage,r.left+r.width/2+50,r.top-14,`"${carrying}"`); carrying=null; home++; beep(990,.25); label(); progress(i,home,goal,st); if(home<goal) newItem(); }
-    shadows=shadows.filter(s=>{ s.t+=dt; s.x+=s.vx*dt; s.el.style.left=s.x+'px'; s.el.style.top=(s.y+Math.sin(s.t*2)*10)+'px';
-      if(hurt<=0&&Math.hypot(s.x-x,s.y-(y-30))<42){ hurt=1.2; flashBad(me); fx(stage,x,y-110,L.shadowMsg,'#ffd2c4'); beep(150,.15); loseLife(); }
-      if(s.x<-60||s.x>W+60){ s.el.remove(); return false; } return true; });
+    pr.style.left=px+'px'; pr.style.top=(py+20)+'px';
+    rows=rows.filter(r=>{ r.y+=speed*dt; r.a.style.top=r.y+'px'; r.b.style.top=r.y+'px';
+      if(!r.done&&r.y+26>=py-30&&r.y<=py){
+        r.done=true;
+        if(px>r.gx+14&&px<r.gx+gapW-14){ score++; beep(560+score*14); fx(stage,px,py-60,L.cheers[score%L.cheers.length]); progress(i,score,goal,st); }
+        else { flashBad(pr); pr.classList.remove('shake'); void pr.offsetWidth; pr.classList.add('shake'); fx(stage,px,py-60,L.badMsg,'#ffd2c4'); beep(150,.15); loseLife(); }
+      }
+      if(r.y>H){ r.a.remove(); r.b.remove(); return false; } return true; });
   });
+  setScore(0,goal);
+}
+
+/* ══════ TUESDAY: FIND HIM IN THE CROWD (from Critter Crowd) ══════ */
+function gCrowd(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i,1.6), st={};
+  const W=innerWidth, H=innerHeight, top=150;
+  area.innerHTML=`<div class="stage"><div style="position:absolute;right:10px;top:${top-44}px;font-size:40px;z-index:2">${L.place}</div></div>`;
+  const stage=area.firstChild;
+  let found=0, people=[];
+  function round(){
+    people.forEach(p=>p.el.remove()); people=[];
+    const n=(big()?10:7)+found*2;
+    const ti=Math.floor(Math.random()*n);
+    for(let k=0;k<n;k++){
+      const el=document.createElement('div'); const isT=k===ti;
+      el.style.cssText='position:absolute;transform:translate(-50%,-50%);font-size:44px;cursor:pointer;z-index:4;line-height:1;text-align:center;padding:4px';
+      el.innerHTML=isT?`${L.target}<span style="font-size:24px;display:inline-block;animation:bob .6s infinite">${L.sign}</span>`:L.crowd[Math.floor(Math.random()*L.crowd.length)];
+      const p={el,isT,x:40+Math.random()*(W-80),y:top+30+Math.random()*(H-top-90),vx:(Math.random()-.5)*(big()?90:60),vy:(Math.random()-.5)*(big()?90:60)};
+      el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused) return;
+        if(p.isT){ if(p.done) return; p.done=true; found++; beep(820,.18); fx(stage,p.x,p.y-40,L.foundMsg); progress(i,found,goal,st); if(found<goal) setTimeout(()=>{ if(G.on) round(); },500); }
+        else { flashBad(el); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); fx(stage,p.x,p.y-40,L.wrongMsg,'#ffd2c4'); beep(160,.14); loseLife(); }
+      });
+      stage.appendChild(el); people.push(p);
+    }
+  }
+  loop(dt=>{ people.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt;
+      if(p.x<30||p.x>W-30) p.vx*=-1; if(p.y<top+20||p.y>H-40) p.vy*=-1;
+      p.el.style.left=p.x+'px'; p.el.style.top=p.y+'px'; }); });
+  round(); setScore(0,goal);
+}
+
+/* ══════ ⭐ WEDNESDAY: JUMP RUNNER (from Rooftop Flow): Gabriel races to Nazareth ══════ */
+function gRunner(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i,1.3), st={};
+  const W=innerWidth, H=innerHeight, ground=H*0.74, rx=W*0.2;
+  area.innerHTML=`<div class="stage">
+    <div style="position:absolute;left:0;right:0;top:${ground}px;bottom:0;background:linear-gradient(#9bc86e,#6fae4a);border-top:5px solid #5e9a3c"></div>
+    <div id="town" style="position:absolute;top:${ground-70}px;font-size:60px;z-index:2">${L.goalIcon}<div style="font-size:12px;font-weight:900;color:#3b2f4a;text-align:center">${L.goalLabel}</div></div>
+    <div class="walker" id="me" style="z-index:6"><span style="font-size:56px">${L.walker}</span></div>
+    <div class="bagpill" id="combo" style="left:auto;right:10px;bottom:auto;top:110px">Combo 0</div></div>`;
+  const stage=area.firstChild, me=area.querySelector('#me'), town=area.querySelector('#town'), cb=area.querySelector('#combo');
+  let y=0, vy=0, score=0, combo=0, things=[], hurt=0;
+  const speed=big()?W*0.36:W*0.28, g=1700, jumpV=-760;
+  stage.addEventListener('pointerdown',()=>{ if(!G.on||G.paused) return; if(y>=0){ vy=jumpV; beep(500,.05); } });
+  let lastBad=0;
+  every(big()?1050:1250,()=>{
+    const now=performance.now(); let bad=Math.random()<.4&&now-lastBad>1900; if(bad) lastBad=now;
+    const el=document.createElement('div'); el.style.cssText='position:absolute;transform:translate(-50%,-50%);z-index:4;font-size:'+(bad?44:36)+'px';
+    if(!bad) el.style.filter='drop-shadow(0 0 8px #ffe066)';
+    el.textContent=bad?L.obstacles[Math.floor(Math.random()*L.obstacles.length)]:'✨';
+    stage.appendChild(el); things.push({el,bad,x:W+30,y:bad?ground-22:ground-45-Math.random()*75,hit:false}); });
+  loop(dt=>{
+    if(hurt>0) hurt-=dt;
+    vy+=g*dt; y=Math.min(0,y+vy*dt); if(y>=0) vy=0;
+    me.style.left=rx+'px'; me.style.top=(ground+y)+'px';
+    const f=Math.min(1,score/goal); town.style.left=(W*1.05-(W*0.35)*f)+'px';
+    things=things.filter(t=>{ t.x-=speed*dt; t.el.style.left=t.x+'px'; t.el.style.top=t.y+'px';
+      const dx=Math.abs(t.x-rx), dy=Math.abs(t.y-(ground+y-30));
+      if(!t.hit&&dx<(t.bad?26:36)&&dy<(t.bad?32:48)&&(!t.bad||t.x>rx-8)){ t.hit=true;
+        if(t.bad){ if(hurt<=0){ hurt=1; combo=0; cb.textContent='Combo 0'; flashBad(me); fx(stage,rx,ground+y-110,L.badMsg,'#ffd2c4'); beep(150,.15); loseLife(); } }
+        else { t.el.remove(); score++; combo++; cb.textContent='Combo '+combo+(combo>=3?' 🔥':''); beep(700+combo*30,.08); fx(stage,rx,ground+y-110,combo>=3?L.cheers[combo%L.cheers.length]:'+1 ✨'); progress(i,score,goal,st); return false; } }
+      if(t.x<-40){ t.el.remove(); return false; } return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ THURSDAY: KEEP IT GOING (from Pong): the greeting goes back and forth ══════ */
+function gPong(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight, top=120, bot=H-20, ph=big()?110:150;
+  area.innerHTML=`<div class="stage">
+    <div id="pl" style="position:absolute;left:8px;width:70px;height:${ph}px;border-radius:18px;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:40px;z-index:4">${L.left}</div>
+    <div id="pr2" style="position:absolute;right:8px;width:70px;height:${ph}px;border-radius:18px;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:40px;z-index:4">${L.right}</div>
+    <div id="ball" style="position:absolute;font-size:38px;transform:translate(-50%,-50%);z-index:5">${L.ball}</div></div>`;
+  const stage=area.firstChild, pl=area.querySelector('#pl'), pr=area.querySelector('#pr2'), ball=area.querySelector('#ball');
+  let py=(top+bot)/2, score=0, bx=W/2, by=(top+bot)/2, vx=0, vy=0, wait=0;
+  const sp0=big()?330:240;
+  function serve(dir){ bx=W/2; by=top+60+Math.random()*(bot-top-120); const a=(Math.random()-.5)*0.9; vx=dir*sp0*Math.cos(a); vy=sp0*Math.sin(a); wait=0.6; }
+  const move=e=>{ if(!G.on||G.paused) return; py=Math.max(top+ph/2,Math.min(bot-ph/2,e.clientY)); };
+  stage.addEventListener('pointermove',move); stage.addEventListener('pointerdown',move);
+  serve(1);
+  loop(dt=>{
+    pl.style.top=(py-ph/2)+'px'; pr.style.top=(py-ph/2)+'px';
+    if(wait>0){ wait-=dt; } else {
+      bx+=vx*dt; by+=vy*dt;
+      if(by<top+20){ by=top+20; vy=Math.abs(vy); } if(by>bot-20){ by=bot-20; vy=-Math.abs(vy); }
+      const hitL=vx<0&&bx<90&&bx>40, hitR=vx>0&&bx>W-90&&bx<W-40;
+      if(hitL||hitR){
+        if(Math.abs(by-py)<ph/2+14){ vx=-vx*1.04; vy+=(by-py)*2; score++; beep(600+score*12,.07);
+          fx(stage,W/2,by-40,hitR?L.cheerR:L.cheerL); progress(i,score,goal,st); bx=hitL?91:W-91; }
+      }
+      if(bx<10||bx>W-10){ const side=bx<10?pl:pr; flashBad(side); side.classList.remove('shake'); void side.offsetWidth; side.classList.add('shake');
+        fx(stage,W/2,H/2,L.missMsg,'#ffd2c4'); beep(150,.15); loseLife(); serve(bx<10?1:-1); }
+    }
+    ball.style.left=bx+'px'; ball.style.top=by+'px';
+  });
+  setScore(0,goal);
+}
+
+/* ══════ SATURDAY: LANE DEFENSE (from Sprout Siege): lamps push back the darkness ══════ */
+function gLane(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight, top=150, lanes=3, lh=(H-top-30)/lanes;
+  area.innerHTML=`<div class="stage">${[...Array(lanes)].map((_,k)=>`<div class="lane" data-k="${k}" style="position:absolute;left:0;right:0;top:${top+k*lh}px;height:${lh-6}px;background:rgba(255,255,255,${k%2?.08:.14});border-top:2px dashed rgba(255,255,255,.25);z-index:1"><div style="position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:34px">${L.homeIcon}</div></div>`).join('')}
+    <div class="bagpill" id="cool" style="left:auto;right:10px;bottom:auto;top:108px"></div></div>`;
+  const stage=area.firstChild, cool=area.querySelector('#cool');
+  let score=0, lamps=[], foes=[], rays=[], charge=1;
+  const laneY=k=>top+k*lh+lh/2-3;
+  function label(){ cool.textContent=charge>=1?`${L.tower} ready: tap a lane`:`${L.tower} filling… ${Math.round(charge*100)}%`; }
+  stage.addEventListener('pointerdown',e=>{ if(!G.on||G.paused) return;
+    const k=Math.floor((e.clientY-top)/lh); if(k<0||k>=lanes) return;
+    const inLane=lamps.filter(l=>l.k===k);
+    if(charge<1||inLane.length>=2){ fx(stage,e.clientX,e.clientY-30,inLane.length>=2?'This lane is full':'Wait for the lamp to fill','#ffd2c4'); beep(170,.1); cool.classList.remove('shake'); void cool.offsetWidth; cool.classList.add('shake'); return; }
+    charge=0; const x=70+inLane.length*56; const el=document.createElement('div');
+    el.style.cssText=`position:absolute;left:${x}px;top:${laneY(k)}px;transform:translate(-50%,-50%);font-size:40px;z-index:4;filter:drop-shadow(0 0 10px #ffe066)`; el.textContent=L.tower;
+    stage.appendChild(el); lamps.push({el,k,x,t:0}); beep(660,.1); label(); });
+  every(big()?1500:2100,()=>{ const k=Math.floor(Math.random()*lanes); const el=document.createElement('div');
+    el.style.cssText='position:absolute;transform:translate(-50%,-50%);font-size:42px;z-index:3'; el.textContent=L.foe; stage.appendChild(el);
+    foes.push({el,k,x:W+30,hp:big()?3:2,v:(big()?42:30)+Math.random()*12}); });
+  loop(dt=>{
+    if(charge<1){ charge=Math.min(1,charge+dt/(big()?2.2:1.6)); label(); }
+    lamps.forEach(l=>{ l.t+=dt; if(l.t>1.1){ l.t=0; const r=document.createElement('div'); r.style.cssText='position:absolute;transform:translate(-50%,-50%);font-size:22px;z-index:4'; r.textContent='✨'; stage.appendChild(r); rays.push({el:r,k:l.k,x:l.x+20}); } });
+    rays=rays.filter(r=>{ r.x+=260*dt; r.el.style.left=r.x+'px'; r.el.style.top=laneY(r.k)+'px';
+      const f=foes.find(f=>!f.dead&&f.k===r.k&&Math.abs(f.x-r.x)<26);
+      if(f){ r.el.remove(); f.hp--; f.el.style.opacity=String(.35+.65*f.hp/(big()?3:2));
+        if(f.hp<=0){ f.dead=true; f.el.remove(); score++; beep(760,.1); fx(stage,f.x,laneY(f.k)-30,L.cheers[score%L.cheers.length]); progress(i,score,goal,st); }
+        return false; }
+      if(r.x>W+20){ r.el.remove(); return false; } return true; });
+    foes=foes.filter(f=>{ if(f.dead) return false; f.x-=f.v*dt; f.el.style.left=f.x+'px'; f.el.style.top=laneY(f.k)+'px';
+      if(f.x<40){ f.el.remove(); const ln=stage.querySelector(`.lane[data-k="${f.k}"]`); flashBad(ln); fx(stage,60,laneY(f.k)-30,L.badMsg,'#ffd2c4'); beep(150,.15); loseLife(); return false; }
+      return true; });
+  });
+  label(); setScore(0,goal);
+}
+
+/* ══════ SUNDAY: SPOT WHAT'S HIDDEN (from Chameleon Hide & Seek): pieces of Joseph's dream ══════ */
+function gSpot(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=L.targets.length, st={};
+  const W=innerWidth, H=innerHeight, top=140, hint=document.getElementById('hint'); G.keepHint=true;
+  let found=0;
+  function round(){
+    if(!G.on) return;
+    const t=L.targets[found]; hint.textContent=`Find: ${t.em} ${t.name}`; hint.style.opacity='1';
+    area.innerHTML=''; const stage=document.createElement('div'); stage.className='stage'; area.appendChild(stage);
+    stage.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#2d2a50,#1e1b3a)"></div><div style="position:absolute;left:12px;bottom:12px;font-size:52px">🏠</div><div style="position:absolute;right:16px;top:${top}px;font-size:34px">🌙</div>`);
+    const n=big()?34:24, cols=6, rowsN=Math.ceil(n/cols), cw=(W-30)/cols, rh=(H-top-120)/rowsN, ti=Math.floor(Math.random()*n);
+    for(let k=0;k<n;k++){
+      const isT=k===ti, el=document.createElement('div');
+      const x=15+(k%cols)*cw+cw/2+(Math.random()-.5)*cw*0.5, y=top+40+Math.floor(k/cols)*rh+(Math.random()-.5)*rh*0.5;
+      el.style.cssText=`position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${(Math.random()-.5)*30}deg);font-size:${big()?24:30}px;cursor:pointer;padding:6px;opacity:${isT?.8:.85}`;
+      el.textContent=isT?t.em:L.decoys[Math.floor(Math.random()*L.decoys.length)];
+      el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused) return;
+        if(isT){ if(el.dataset.done) return; el.dataset.done='1'; el.style.opacity='1'; el.style.fontSize='54px'; el.style.filter='drop-shadow(0 0 14px #ffe066)'; found++; beep(820,.18);
+          hint.textContent=t.say; progress(i,found,goal,st); if(found<goal) setTimeout(round,1800); }
+        else { flashBad(el); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); fx(stage,x,y-30,'Not that one','#ffd2c4'); beep(160,.14); loseLife(); }
+      });
+      stage.appendChild(el);
+    }
+  }
+  round(); setScore(0,goal);
 }
 
 /* ══════ FRIDAY: SPELL THE NAME ("His name is John") ══════ */
