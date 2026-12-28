@@ -466,10 +466,10 @@ const LEVELS = [
    askL:'Zacharias couldn\'t talk, so he used his hands! Can you "say" something nice to your family with only signs?',
    askB:'Elisabeth waited many years. How can we stay faithful to God while we are waiting for a blessing?',
    mid:{ q:'Where did Zacharias go when his days of service were done?', o:['To his own house','To the hill country','To the sea','To another temple'], look:'Look again at Luke 1:23.' },
-   motion:'crowd', target:'🧓', sign:'🤲', crowd:['👨','👩','🧔','👵','👦','👧','👨‍🦳','👱'], place:'🏛️', goal:5,
-   foundMsg:'He beckoned unto them!', wrongMsg:'Not him. Look for 🤲',
+   motion:'crowd', target:'🧓', sign:'🤲', crowd:['👴','👨‍🦳','🧔','👵','👨','👩'], decoySigns:['👐','🙌','👋','✋','👏'], place:'🏛️', goal:6,
+   foundMsg:'He beckoned unto them!', wrongMsg:'Not him! Watch for 🤲',
    bg:'linear-gradient(#cfe7ff,#f3e6cf 50%,#d8c29a 72%)',
-   hint:'The people waited for Zacharias. Find him in the crowd: he\'s the one beckoning 🤲!',
+   hint:'The people waited for Zacharias. Watch the crowd: when hands pop up, Zacharias is the one beckoning 🤲. Others wave other ways!',
    win:'"My words, which shall be fulfilled in their season." Zacharias made it home, and good news is coming! 🏠',
    home:'What is something our family is waiting for? How can we trust Heavenly Father while we wait?' },
 
@@ -868,18 +868,22 @@ function gCrowd(i){
   const W=innerWidth, H=innerHeight, top=150;
   area.innerHTML=`<div class="stage"><div style="position:absolute;right:10px;top:${top-44}px;font-size:40px;z-index:2">${L.place}</div></div>`;
   const stage=area.firstChild;
-  let found=0, people=[];
+  let found=0, people=[], busy=false;
+  /* Everyone looks alike, and hands only show in short flashes: Zacharias flashes 🤲,
+     the others flash look-alike gestures. Watch closely, then tap him. */
+  const show=big()?0.75:1.3, gap=big()?[2.2,3.6]:[1.6,2.8];
   function round(){
-    people.forEach(p=>p.el.remove()); people=[];
-    const n=(big()?10:7)+found*2;
-    const ti=Math.floor(Math.random()*n);
+    people.forEach(p=>p.el.remove()); people=[]; busy=false;
+    const n=Math.min((big()?14:10)+found*(big()?3:2), big()?36:28);
+    const ti=Math.floor(Math.random()*n), sp=(big()?110:75)+found*6;
     for(let k=0;k<n;k++){
       const el=document.createElement('div'); const isT=k===ti;
-      el.style.cssText='position:absolute;transform:translate(-50%,-50%);font-size:44px;cursor:pointer;z-index:4;line-height:1;text-align:center;padding:4px';
-      el.innerHTML=isT?`${L.target}<span style="font-size:24px;display:inline-block;animation:bob .6s infinite">${L.sign}</span>`:L.crowd[Math.floor(Math.random()*L.crowd.length)];
-      const p={el,isT,x:40+Math.random()*(W-80),y:top+30+Math.random()*(H-top-90),vx:(Math.random()-.5)*(big()?90:60),vy:(Math.random()-.5)*(big()?90:60)};
-      el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused) return;
-        if(p.isT){ if(p.done) return; p.done=true; found++; beep(820,.18); fx(stage,p.x,p.y-40,L.foundMsg); progress(i,found,goal,st); if(found<goal) setTimeout(()=>{ if(G.on) round(); },500); }
+      const face=isT?L.target:(Math.random()<.45?L.target:L.crowd[Math.floor(Math.random()*L.crowd.length)]);
+      el.style.cssText='position:absolute;transform:translate(-50%,-50%);font-size:40px;cursor:pointer;z-index:4;line-height:1;text-align:center;padding:4px;white-space:nowrap';
+      el.innerHTML=`${face}<span class="hand" style="font-size:24px;display:inline-block;width:26px;visibility:hidden">${isT?L.sign:L.decoySigns[Math.floor(Math.random()*L.decoySigns.length)]}</span>`;
+      const p={el,isT,hand:el.querySelector('.hand'),t:-(gap[0]+Math.random()*(gap[1]-gap[0])),x:40+Math.random()*(W-80),y:top+30+Math.random()*(H-top-90),vx:(Math.random()-.5)*2*sp,vy:(Math.random()-.5)*2*sp};
+      el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused||busy) return;
+        if(p.isT){ busy=true; found++; p.hand.style.visibility='visible'; beep(820,.18); fx(stage,p.x,p.y-40,L.foundMsg); progress(i,found,goal,st); if(found<goal) setTimeout(()=>{ if(G.on) round(); },600); }
         else { flashBad(el); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); fx(stage,p.x,p.y-40,L.wrongMsg,'#ffd2c4'); beep(160,.14); loseLife(); }
       });
       stage.appendChild(el); people.push(p);
@@ -887,6 +891,8 @@ function gCrowd(i){
   }
   loop(dt=>{ people.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt;
       if(p.x<30||p.x>W-30) p.vx*=-1; if(p.y<top+20||p.y>H-40) p.vy*=-1;
+      if(Math.random()<dt*0.6){ p.vx+=(Math.random()-.5)*60; p.vy+=(Math.random()-.5)*60; }
+      p.t+=dt; if(p.t>=0){ p.hand.style.visibility='visible'; if(p.t>show){ p.hand.style.visibility='hidden'; p.t=-(gap[0]+Math.random()*(gap[1]-gap[0])); } }
       p.el.style.left=p.x+'px'; p.el.style.top=p.y+'px'; }); });
   round(); setScore(0,goal);
 }
