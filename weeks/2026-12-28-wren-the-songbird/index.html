@@ -431,7 +431,7 @@ const LEVELS = [
       wh:[{w:'soul',d:'the spirit inside you'},{w:'magnify',d:'make bigger; show how great something is'},{w:'rejoiced',d:'was full of joy'},{w:'Saviour',d:'the one who saves us'}],
       q:'What does my soul do, in verse 46?', o:['Magnify the Lord','Sleep','Worry','Hide'], look:'Look again at verse 46.' },
     { ch:'Luke 1', a:6, b:10,
-      wh:[{w:'righteous',d:'good and doing what is right'},{w:'ordinances',d:'sacred ceremonies from God'},{w:'blameless',d:'without doing wrong'},{w:'barren',d:'not able to have children'},{w:'stricken in years',d:'very old'},{w:'executed the priest\'s office',d:'did his work as a priest'},{w:'lot',d:'job chosen by drawing lots'},{w:'incense',d:'sweet-smelling smoke offered to God'},{w:'multitude',d:'a big crowd'}],
+      wh:[{w:'righteous',d:'good and doing what is right'},{w:'ordinances',d:'sacred ceremonies from God'},{w:'blameless',d:'without doing wrong'},{w:'barren',d:'not able to have children'},{w:'stricken in years',d:'very old'},{w:'executed the priest’s office',d:'did his work as a priest'},{w:'lot',d:'job chosen by drawing lots'},{w:'incense',d:'sweet-smelling smoke offered to God'},{w:'multitude',d:'a big crowd'}],
       q:'What was his lot when he went into the temple?', o:['To burn incense','To sing a song','To sweep the floor','To count the people'], look:'Look again at verse 9.' },
     { ch:'Luke 1', a:11, b:14,
       wh:[{w:'altar',d:'a sacred table in the temple'},{w:'troubled',d:'worried and upset'},{w:'gladness',d:'happiness'}],
@@ -441,7 +441,7 @@ const LEVELS = [
    askL:'The angel said, "Fear not, Zacharias: for thy prayer is heard." What is something you can pray about today?',
    askB:'Zacharias and his wife had waited a very long time. Why do you think Heavenly Father sometimes answers our prayers later than we hoped?',
    mid:{ q:'Where did the angel stand?', o:['On the right side of the altar of incense','Outside with the people','On the roof','By the door'], look:'Look again at Luke 1:11.' },
-   motion:'hearts', heart:'🙏', turned:'✨', bad:'😨', goal:16,
+   motion:'hearts', heart:'🙏', turned:'✨', bad:'😨', goal:16, darken:true,
    left:'🏛️', leftLabel:'Altar of incense', right:'👥', rightLabel:'The people praying',
    toLeft:'Thy prayer is heard!', toRight:'Joy and gladness!', badMsg:'Fear not!',
    bg:'linear-gradient(#f4d9a8,#e9c08a 55%,#b98a5a)',
@@ -494,7 +494,7 @@ const LEVELS = [
    mid:{ q:'What did Mary say to the angel?', o:['Behold the handmaid of the Lord; be it unto me according to thy word','I am too afraid','Go away','Tell Elisabeth first'], look:'Look again at Luke 1:38.' },
    motion:'carry', goal:3, walker:'👼', homeIcon:'🏠', homeLabel:'Mary in Nazareth', shadow:'🌫️',
    gifts:['He shall be great','The Son of the Highest','The throne of his father David','Of his kingdom there shall be no end','With God nothing shall be impossible','Fear not, Mary'],
-   pickMsg:'A message from God!', homeMsg:'Hail, thou that art highly favoured!', shadowMsg:'Fear not!', emptyMsg:'Find a ✨ message first!',
+   pickMsg:'A message from God!', shadowMsg:'Fear not!', emptyMsg:'Find a ✨ message first!',
    bg:'linear-gradient(#cfe0ff,#f2f6ff 30%)', field:'linear-gradient(#c9e6a0,#9bc86e)',
    hint:'Tap to fly Gabriel 👼. Pick up each ✨ message from God and bring it to Mary\'s 🏠 in Nazareth. Stay out of the 🌫️ troubled clouds!',
    win:'"For with God nothing shall be impossible." The message reached Mary in Nazareth! ✨',
@@ -502,7 +502,7 @@ const LEVELS = [
 
  /* 3 — Thursday Dec 31: build-up — Mary's song */
  { dn:'Thursday', icon:'🎶', title:'My Soul Doth Magnify the Lord', ref:'Luke 1:39–56',
-   sum:'Mary hurried to the hill country to visit her cousin Elisabeth. When Elisabeth heard Mary\'s greeting, the baby inside her leaped for joy, and she was filled with the Holy Ghost. Then Mary sang a song of praise: "My soul doth magnify the Lord… he that is mighty hath done to me great things."',
+   sum:'Mary hurried to the hill country to visit Elisabeth. When Elisabeth heard Mary\'s greeting, the baby inside her leaped for joy, and she was filled with the Holy Ghost. Then Mary sang a song of praise: "My soul doth magnify the Lord… he that is mighty hath done to me great things."',
    parts:[
     { ch:'Luke 1', a:39, b:45,
       wh:[{w:'haste',d:'hurry'},{w:'saluted',d:'greeted'},{w:'leaped',d:'jumped'},{w:'whence',d:'why, how'},{w:'performance',d:'coming true'}],
@@ -549,7 +549,7 @@ const LEVELS = [
    motion:'spell', word:'JOHN', decoyLetters:'ZACHARIS', goal:4,
    bg:'linear-gradient(#e9d6b0,#d8b98a 55%,#b9905a)',
    hint:'Write the name on the ✍️ writing table! Tap the letters J-O-H-N in order. The other letters spell a different name.',
-   win:'"His name is John." And his mouth was opened, and he spake, and praised God! ✍️',
+   win:'"His name is John." And his mouth was opened… and he spake, and praised God! ✍️',
    home:'It\'s a new year! What is one way our family wants to praise God and keep our promises this year?' },
 
  /* 5 — Saturday Jan 2: catch (tap/catch #3) — the dayspring from on high */
@@ -1021,7 +1021,7 @@ function gCarry(i){
   const W=innerWidth, H=innerHeight, top=H*0.3;
   area.innerHTML=`<div class="stage">
     <div class="field" style="top:30%;background:${L.field}"></div>
-    ${[0,1,2,3,4,5,6].map(k=>`<div style="position:absolute;font-size:38px;left:${10+((k*137)%(W-60))}px;top:${top+60+((k*211)%(H-top-160))}px;z-index:2;pointer-events:none">${['🌳','🫒','🪨','🏡','🫒','🌿','🌳'][k]}</div>`).join('')}
+    ${[0,1,2,3,4,5,6].map(k=>`<div style="position:absolute;font-size:38px;left:${10+((k*137)%(W-60))}px;top:${top+60+((k*211)%(H-top-160))}px;z-index:2;pointer-events:none">${['🌳','🫒','🪨','🌾','🫒','🌿','🌳'][k]}</div>`).join('')}
     <div class="store" id="fold" style="left:10px;right:auto;top:auto;bottom:14px;width:110px">${L.homeIcon}<small>${L.homeLabel}</small></div>
     <div class="walker" id="me"><span style="font-size:58px">${L.walker}</span><span class="tithe" style="left:44px;top:-6px">✨</span></div>
     <div class="bagpill" id="bag" style="left:auto;right:10px;bottom:auto;top:${top+8}px;max-width:62%"></div></div>`;
