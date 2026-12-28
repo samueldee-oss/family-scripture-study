@@ -15,7 +15,7 @@ week's friend to play that week's game.
 | 🫏 Dusty the Colt — Haggai & Zechariah (Dec 7–13, 2026) | [`weeks/2026-12-07-dusty-the-colt/index.html`](weeks/2026-12-07-dusty-the-colt/index.html) | https://claude.ai/artifact/4vQwgixsJ9pb42q3pVxf3W |
 | 🐄 Clover the Calf — Malachi (Dec 14–20, 2026) | [`weeks/2026-12-14-clover-the-calf/index.html`](weeks/2026-12-14-clover-the-calf/index.html) | (live) |
 | 🐑 Lumi the Lamb — Christmas (Dec 21–27, 2026) | [`weeks/2026-12-21-lumi-the-lamb/index.html`](weeks/2026-12-21-lumi-the-lamb/index.html) | (live) |
-| 🐦 Wren the Songbird — Matthew 1; Luke 1 (Dec 28, 2026–Jan 3, 2027; first New Testament week) | [`weeks/2026-12-28-wren-the-songbird/index.html`](weeks/2026-12-28-wren-the-songbird/index.html) | (preview) |
+| 🐦 Wren the Songbird — Matthew 1; Luke 1 (Dec 28, 2026–Jan 3, 2027; first New Testament week) | [`weeks/2026-12-28-wren-the-songbird/index.html`](weeks/2026-12-28-wren-the-songbird/index.html) | (live) |
 
 ## Home Screen app
 - `manifest.webmanifest`: app name, colours, icons.
