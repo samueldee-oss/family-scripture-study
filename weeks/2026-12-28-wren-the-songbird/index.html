@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#6ec6f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wren the Songbird">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<title>Wren the Songbird — Dec 28, 2026–Jan 3, 2027</title>
+<meta name="color-scheme" content="light dark">
+<style id="dmStyle">
+  #dmToggle{position:fixed;top:10px;right:10px;z-index:50;display:flex;align-items:center;gap:6px;background:#fff;color:#3b2f4a;padding:6px 12px;border-radius:999px;font:800 13px "Nunito","Trebuchet MS",system-ui,sans-serif;box-shadow:0 2px 0 #c5e4f9;cursor:pointer;user-select:none}
+  #dmToggle input{width:18px;height:18px;margin:0;accent-color:#7c9cff;cursor:pointer}
+  body:has(#game.on) #dmToggle{display:none}
+  html.dark{color-scheme:dark;--ink:#ece6f5;--card:#2a2438;--sh:#15111d}
+  html.dark,html.dark body{background:#1b1726}
+  html.dark #dmToggle{background:#2a2438;color:#ece6f5;box-shadow:0 2px 0 #15111d}
+  html.dark .panel,html.dark .modes,html.dark .back,html.dark .ghost,html.dark .jl,html.dark .wk,html.dark .trailbtn,html.dark #hint{background:#2a2438;color:#ece6f5}
+  html.dark .trailbtn{box-shadow:0 2px 0 #15111d}
+  html.dark .part{border-color:#3e3552}
+  html.dark .part.done,html.dark .vtarget.full{background:#1f3328;border-color:#3f8a5f}
+  html.dark .scripture{background:#241f31;border-left-color:#a8884f;color:#f1ecf8}
+  html.dark .vs.easy,html.dark .legend b{color:#a9a4ff}
+  html.dark .vs sup{color:#e0b46a}
+  html.dark .words{background:#232a40;color:#dfe5ff}
+  html.dark .gl,html.dark .redo button,html.dark .chip{background:#2f3757;color:#c8d2ff;box-shadow:0 2px 0 #1a1f33}
+  html.dark .redo .rp,html.dark .tag.l{background:#4a2c22;color:#ffc2a8;box-shadow:0 2px 0 #2b1912}
+  html.dark .tag.b{background:#2b335a;color:#c3ceff}
+  html.dark .opt{background:#2f2840;border-color:#4a3f60;color:#ece6f5}
+  html.dark .opt.no,html.dark .chip.no{background:#55282a;border-color:#c0645a}
+  html.dark .opt.yes{background:#1f3d2c;border-color:#4caf7a}
+  html.dark .look{color:#ffab8a}
+  html.dark .step{color:#d8b07e}
+  html.dark .lesson{background:linear-gradient(90deg,#4a3f1e,#4a2d24);color:#fff3dc}
+  html.dark .vtarget{border-color:#6b5a45}
+  html.dark .play:disabled{background:#4a4150;box-shadow:0 5px 0 #2e2833;color:#a99fb3}
+  html.dark .wk.now::after,html.dark .day.today::after{color:#3b2f4a}
+  html.dark a{color:inherit}
+  html.dark .panel[style*="fffdf7"]{background:#2f2840!important;border-left-color:#a8884f!important;color:#f1ecf8}
+</style>
+<script>
+(function(){
+  var K='scripture-trail-dark', on=false;
+  try{ on=localStorage.getItem(K)==='1'; }catch(e){}
+  if(on) document.documentElement.classList.add('dark');
+  function setDark(v){ document.documentElement.classList.toggle('dark',v);
+    try{ localStorage.setItem(K,v?'1':'0'); }catch(e){}
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=v?'#1b1726':'#6ec6f5'; }
+  document.addEventListener('DOMContentLoaded',function(){
+    var l=document.createElement('label'); l.id='dmToggle';
+    l.innerHTML='<input type="checkbox" id="dmBox"> 🌙 Dark mode';
+    document.body.appendChild(l);
+    var b=l.querySelector('input'); b.checked=on; setDark(on);
+    b.addEventListener('change',function(){ setDark(b.checked); });
+  });
+})();
+</script>
+<style>
+  :root{--ink:#3b2f4a;--card:#fff;--accent:#ff8a65;--accent2:#0096c7;--gold:#ffc94d;--ok:#4caf7a;--r:22px;--sh:#b8e4f9}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e8f4fd}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  .screen{display:none;min-height:100%;padding:18px 16px 32px;max-width:720px;margin:0 auto}
+  .screen.on{display:block}
+  .trailbtn{display:inline-block;background:#fff;padding:7px 14px;border-radius:999px;font-weight:800;text-decoration:none;color:#3b2f4a;box-shadow:0 2px 0 var(--sh);font-size:14px}
+  h1{font-size:30px;margin:6px 0 2px}
+  h2{font-size:24px;margin:4px 0 8px}
+  .hero{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .pip{font-size:64px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+  .modes{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;width:max-content;box-shadow:0 2px 0 var(--sh);margin:6px 0 16px}
+  .modes button{padding:8px 16px;border-radius:999px;background:transparent;font-weight:700}
+  .modes button.sel{background:var(--accent2);color:#fff}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .day{background:var(--card);border-radius:var(--r);padding:14px;text-align:left;box-shadow:0 4px 0 var(--sh);position:relative}
+  .day{cursor:pointer}.day:active{transform:translateY(3px)}
+  .day.today.done::after{bottom:auto;top:34px}
+  .redo{display:flex;gap:6px;margin-top:10px}
+  .redo button{flex:1;padding:7px 4px;border-radius:10px;font-weight:800;font-size:13px;background:#eef1ff;color:#3d4fb8;box-shadow:0 2px 0 #c9d3ff}
+  .redo .rp{background:#ffe7dc;color:#b04a24;box-shadow:0 2px 0 #ffc6ad}
+  .day.locked{opacity:.5}
+  .day .dn{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+  .day .ic{font-size:36px;margin:4px 0}
+  .day .t{font-weight:800;font-size:16px;line-height:1.2}
+  .day .ref{font-size:12.5px;opacity:.7;margin-top:4px}
+  .day .badges{position:absolute;top:10px;right:12px;font-size:16px}
+  .day.today{outline:4px solid var(--gold)}
+  .day.today::after{content:"Today";position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:800;background:var(--gold);padding:2px 8px;border-radius:99px}
+  .back{background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 2px 0 var(--sh)}
+  .panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 4px 0 var(--sh);margin-top:14px}
+  .panel h3{margin:0 0 8px;font-size:18px}
+  .panel.lock{opacity:.55}
+  .step{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#a0784d}
+  .part{border:2px solid #f3e6d6;border-radius:16px;padding:12px;margin-top:10px}
+  .part.done{border-color:#bfe6cf;background:#f3fbf6}
+  .part.wait{opacity:.45}
+  .part .pr{font-weight:800;font-size:17px}
+  .scripture{margin-top:10px;background:#fffdf7;border-left:5px solid #e7c98f;border-radius:10px;padding:6px 14px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.6}
+  .vs{margin:8px 0}.vs.easy{color:#3f37c9;font-weight:700}.legend{font-size:13.5px;margin-top:6px}.legend b{color:#3f37c9}.vs sup{font-family:inherit;font-weight:700;color:#b07a2a;font-size:12px}
+  .words{margin-top:8px;font-size:14px;background:#f2f6ff;border-radius:10px;padding:8px 10px;line-height:1.45}
+  .gl{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#eef1ff;color:#3d4fb8;text-decoration:none;font-weight:700;font-size:14px}
+  .btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:14px;background:var(--accent2);color:#fff;font-weight:800;box-shadow:0 3px 0 #005f8a}
+  .q{margin-top:10px;font-weight:800;font-size:16.5px}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{background:#fff7ee;border:2px solid #f0dcc6;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700}
+  .opt.no{background:#ffe5e0;border-color:#ff9f8a;animation:shake .4s}
+  .opt.yes{background:#dcf5e6;border-color:var(--ok)}
+  .opt:disabled{opacity:.6}
+  .look{font-size:14px;color:#b04a24;font-weight:700;margin-top:6px}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lesson{font-size:20px;font-weight:900;background:linear-gradient(90deg,#c4f0ff,#d2f0ff);padding:12px 14px;border-radius:14px}
+  .vtarget{min-height:56px;border:2px dashed #d9c3a6;border-radius:14px;padding:10px;margin-top:10px;font-family:Georgia,serif;font-size:18px;line-height:1.5}
+  .vtarget.full{border:2px solid var(--ok);background:#f3fbf6}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:#eef1ff;border-radius:12px;padding:8px 12px;font-family:Georgia,serif;font-size:16px;box-shadow:0 2px 0 #c9d3ff;cursor:pointer}
+  .chip.used{visibility:hidden}
+  .chip.no{background:#ffe5e0;animation:shake .4s;cursor:default}
+  .ask p{margin:6px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-right:6px}
+  .tag.l{background:#ffe2d6;color:#b04a24}.tag.b{background:#dfe6ff;color:#3346a8}
+  .play{display:block;width:100%;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--accent);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 #d9663f}
+  .play:disabled{background:#d6c8bb;box-shadow:0 5px 0 #bfae9e}
+  .journal{display:grid;gap:8px}
+  .jl{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 0 var(--sh);font-weight:700;font-size:15px}
+  .jl.no{opacity:.45}
+  .foot{font-size:12.5px;opacity:.6;margin-top:18px;text-align:center}
+  .tiny{background:none;text-decoration:underline;font-size:12.5px;opacity:.6}
+  /* game */
+  #game{padding:0;max-width:none;height:100vh;height:100dvh;position:relative;overflow:hidden;touch-action:none;user-select:none}
+  #bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:5}
+  #bar .pill,#quit{background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;font-weight:800;font-size:16px}
+  #prog{flex:1;height:14px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden;position:relative}
+  #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  #prog b{position:absolute;left:50%;top:-3px;font-size:14px;transform:translateX(-50%)}
+  #area{position:absolute;inset:0}
+  .it{position:absolute;font-size:46px;line-height:1;transform:translate(-50%,-50%);padding:8px;pointer-events:none}
+  .boom,.plus{position:absolute;transform:translate(-50%,-50%);pointer-events:none;animation:boom .7s ease-out forwards}
+  .boom{font-size:46px}.plus{font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+  @keyframes boom{to{transform:translate(-50%,-140%) scale(1.4);opacity:0}}
+  #hint{pointer-events:none;position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#fff;padding:10px 16px;border-radius:18px;font-weight:800;font-size:17px;text-align:center;max-width:88%;z-index:4;transition:opacity .6s}
+  #basket{position:absolute;bottom:18px;font-size:60px;transform:translateX(-50%);pointer-events:none;z-index:3;display:none}
+  #village{position:absolute;bottom:0;left:0;right:0;height:96px;display:none;z-index:2;background:linear-gradient(#5ec4ff,#0077b6);border-top:8px solid #005f8a;font-size:38px;text-align:center;padding-top:10px;letter-spacing:6px}
+  #village.hit{animation:shake .4s}
+  #wallpip{position:absolute;bottom:84px;left:12px;font-size:52px;z-index:3;display:none}
+  #river{position:absolute;left:0;right:0;top:30%;height:50%;background:linear-gradient(#7fd3ff,#3fa7e8);display:none;opacity:.85}
+  #check{position:absolute;inset:0;background:rgba(40,30,60,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  #check .panel{max-width:460px;width:100%}
+  .center{text-align:center}
+  .stars{font-size:54px;margin:8px 0}
+  .bigpip{font-size:96px;animation:bob 1.6s ease-in-out infinite}
+  .home q{display:block;font-size:20px;font-weight:800;margin:8px 0;quotes:none}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .row button{flex:1;padding:14px;border-radius:var(--r);font-weight:800;font-size:17px}
+  .ghost{background:#fff;box-shadow:0 4px 0 var(--sh)}
+  /* falling items */
+  .falling-item{position:absolute;font-size:2rem;cursor:pointer;z-index:3;user-select:none}
+  /* incremental */
+  .incr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px}
+  .word-counter{font-size:3rem;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .word-label{font-size:.8rem;color:rgba(255,255,255,.9);font-weight:700;text-align:center}
+  .progress-bar-wrap{width:100%;height:16px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+  .progress-bar-fill{height:100%;background:var(--gold);transition:width .2s;border-radius:99px}
+  .tap-btn{font-size:3.5rem;padding:16px;background:rgba(255,255,255,.95);border-radius:50%;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+  .tap-btn:active{transform:scale(.92)}
+  .upgrades-col{display:flex;flex-direction:column;gap:8px;width:100%}
+  .upg-btn{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.85rem;color:#fff;display:flex;justify-content:space-between;cursor:not-allowed;opacity:.6}
+  .upg-btn.unlocked{background:rgba(255,255,255,.85);color:#3b2f4a;border-color:#fff;cursor:pointer;opacity:1}
+  /* lane battle */
+  .lb-field{position:absolute;inset:0;display:flex;flex-direction:column}
+  .lb-lane{flex:1;position:relative;overflow:hidden;border-bottom:2px solid rgba(255,255,255,.2)}
+  .lb-line{position:absolute;top:0;bottom:0;width:5px;background:#ffd60a;z-index:3;transition:left .15s}
+  .lb-unit{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;z-index:2;user-select:none;pointer-events:none}
+  .lb-deploy-row{position:absolute;bottom:0;left:0;right:0;display:flex;gap:6px;padding:6px 8px;z-index:5;background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+  .lb-deploy-btn{flex:1;padding:8px 4px;border-radius:12px;font-size:1.2rem;font-weight:800;background:rgba(255,255,255,.88);color:#3b2f4a;border:0;cursor:pointer}
+  .lb-deploy-btn:active{transform:scale(.93)}
+  .lb-cd{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:#fff;pointer-events:none}
+  /* explore map */
+  .map-wrap{position:absolute;inset:0;display:flex;flex-direction:column}
+  .map-row{display:flex;flex:1;gap:4px;padding:4px}
+  .map-cell{flex:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.4rem;cursor:pointer;position:relative;transition:transform .15s}
+  .map-cell:active{transform:scale(.92)}
+  .map-cell.visited{opacity:.5}
+  .map-cell-label{font-size:.6rem;font-weight:800;color:#fff;opacity:.8;margin-top:2px}
+  .clue-pile{position:absolute;top:4px;right:4px;font-size:.9rem}
+  /* word-rule puzzle */
+  .puzzle-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:60px 10px 10px}
+  .rule-row{display:flex;gap:8px;align-items:center;justify-content:center}
+  .rule-block{min-width:70px;padding:10px 8px;border-radius:12px;font-weight:900;font-size:1rem;text-align:center;cursor:pointer;user-select:none;transition:transform .12s}
+  .rule-block:active{transform:scale(.92)}
+  .rule-block.noun{background:#fff4c2;border:3px solid #e6b800;color:#5a4200}
+  .rule-block.verb{background:#c2f0ff;border:3px solid #0096c7;color:#003f5a}
+  .rule-block.adj{background:#f4c2ff;border:3px solid #9b00cc;color:#3d0057}
+  .rule-block.fixed{cursor:default;opacity:.8}
+  .rule-block.selected{outline:3px solid #ff8a65;outline-offset:2px}
+  .puzzle-goal{font-size:.85rem;font-weight:800;color:#fff;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 12px;text-align:center}
+  .puzzle-world{width:100%;height:70px;border-radius:14px;overflow:hidden;position:relative;margin-top:4px}
+  /* ---- Dusty week additions ---- */
+  .mini svg,.q svg{vertical-align:-5px}
+  .hero .colt{width:84px;height:74px;animation:bob 2.4s ease-in-out infinite;flex:none}
+  .bigpip svg{width:110px;height:96px}
+  #game .stage{position:absolute;inset:0;overflow:hidden}
+  .fx{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:boom .8s ease-out forwards;z-index:9;white-space:nowrap}
+  .bad-flash{animation:redflash .45s}
+  @keyframes redflash{0%,100%{filter:none}40%{filter:drop-shadow(0 0 14px #ff2d2d) brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(6)}}
+  .shake{animation:shake .4s}
+  #fail{position:absolute;inset:0;background:rgba(40,30,60,.6);display:none;align-items:center;justify-content:center;z-index:12;padding:16px}
+  #fail .panel{max-width:420px;width:100%;text-align:center}
+  /* rhythm */
+  .road{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#e9cf9f,#d8b878)}
+  .roadline{position:absolute;left:0;right:0;bottom:14%;height:6px;background:repeating-linear-gradient(90deg,#fff7 0 30px,transparent 30px 70px)}
+  .zone{position:absolute;width:86px;height:86px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 4px #ffc94d;transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+  .zone.hit{box-shadow:0 0 0 10px #8ef0b4}
+  .zone.miss{border-color:#ff5a5a;box-shadow:0 0 0 10px #ff9f8a;animation:shake .35s}
+  .note{position:absolute;font-size:46px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  .crowd{position:absolute;font-size:30px;pointer-events:none}
+  .gate{position:absolute;right:4%;transform-origin:bottom right;pointer-events:none;transition:transform .4s}
+  .runner{position:absolute;z-index:6;pointer-events:none;transition:transform .12s}
+  .runner.hop{transform:translateY(-16px)}
+  .crown{position:absolute;font-size:30px;left:34px;top:-18px}
+  /* catch */
+  .bask{position:absolute;bottom:22px;font-size:64px;transform:translateX(-50%);z-index:6;pointer-events:none}
+  .drop{position:absolute;font-size:42px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+  /* clean */
+  .spot{position:absolute;font-size:40px;transform:translate(-50%,-50%);z-index:6;cursor:pointer;padding:6px;animation:pop .25s ease-out}
+  @keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}}
+  /* lane */
+  .lane{position:absolute;left:0;right:0;border-bottom:3px dashed rgba(255,255,255,.35);cursor:pointer}
+  .lane .ghost-fire{position:absolute;right:20%;top:50%;transform:translateY(-50%);font-size:30px;opacity:.28;filter:grayscale(1)}
+  .lane .fire{position:absolute;right:20%;top:50%;transform:translateY(-50%);font-size:46px;animation:flick .3s infinite alternate}
+  @keyframes flick{to{transform:translateY(-50%) scale(1.12)}}
+  .threat{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:38px;pointer-events:none}
+  .city{position:absolute;right:0;top:56px;bottom:0;width:15%;background:linear-gradient(#f0d9b0,#e2c08a);border-left:5px solid #c9a77a;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:34px;z-index:3}
+  /* build */
+  .buildwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 14px 12px;gap:10px}
+  .house{width:100%;max-width:340px;height:34vh;min-height:170px}
+  #ch .house{height:auto;min-height:0}
+  .log{position:absolute;font-size:36px;pointer-events:none;z-index:8;transition:all .55s ease-in}
+  /* craft */
+  .craftwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 12px 12px;gap:12px}
+  .bench{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);border-radius:20px;padding:12px 14px}
+  .slot{width:78px;height:78px;border-radius:18px;border:3px dashed rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}
+  .slot.res{border-style:solid;background:rgba(255,255,255,.15)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;width:100%;max-width:520px}
+  .tile{background:rgba(255,255,255,.92);color:#3b2f4a;border-radius:16px;padding:8px 4px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .tile span{font-size:34px;line-height:1.1}
+  .tile.sel{outline:4px solid #ffc94d}
+  .tile.glow{animation:glow 1s infinite alternate}
+  @keyframes glow{to{box-shadow:0 0 0 6px #ffe680,0 3px 0 rgba(0,0,0,.2)}}
+  .book{width:100%;max-width:520px;background:rgba(0,0,0,.22);color:#fff;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.6}
+  .candle{font-size:70px;filter:grayscale(.8) brightness(.8);transition:all .6s}
+  .candle.lit{filter:drop-shadow(0 0 18px #ffe066) drop-shadow(0 0 40px #ffcc00)}
+  /* map */
+  .cell{position:absolute;border-radius:18px;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:42px;color:#fff;transition:transform .15s}
+  .cell small{font-size:11px;font-weight:800;opacity:.85;margin-top:2px}
+  .cell:active{transform:scale(.94)}
+  .cell.good{background:rgba(76,175,122,.65);border-color:#8ef0b4}
+  .cell.no{background:rgba(210,60,60,.55);border-color:#ff9f8a;animation:shake .4s}
+  /* ---- Clover week additions ---- */
+  .hero .calf{width:84px;height:66px;animation:bob 2.4s ease-in-out infinite;flex:none}
+  .sunrise{position:absolute;font-size:84px;transform:translate(-50%,-50%);pointer-events:none;transition:top .4s,filter .4s;filter:drop-shadow(0 0 18px #ffe066)}
+  .barn{position:absolute;font-size:64px;pointer-events:none}
+  /* talk */
+  .talkwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 14px 14px;gap:10px}
+  .person{font-size:78px;line-height:1;transition:transform .6s,opacity .6s}
+  .person.turned{transform:translateX(60vw) rotate(10deg);opacity:0}
+  .bubble{background:#fff;color:#3b2f4a;border-radius:18px;padding:12px 16px;font-weight:800;font-size:18px;max-width:440px;text-align:center;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .bubble::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
+  .meter{display:flex;align-items:center;gap:8px;color:#fff;font-weight:900;font-size:15px;width:100%;max-width:440px}
+  .mbar{flex:1;height:16px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
+  .mbar i{display:block;height:100%;width:0;background:#8ef0b4;transition:width .3s}
+  .me{display:flex;align-items:flex-end;gap:4px;font-size:46px}
+  .talkwrap .opts{width:100%;max-width:440px}
+  .talkwrap .opt{background:rgba(255,255,255,.95);font-size:16px}
+  /* fetch */
+  .field{position:absolute;left:0;right:0;bottom:0;top:34%;background:linear-gradient(#9ed36f,#6fae4a);border-top:6px solid #5e9a3c}
+  .wins{position:absolute;top:62px;left:0;right:0;display:flex;justify-content:center;gap:16px;z-index:2}
+  .win{font-size:44px;transition:all .4s;filter:grayscale(.7) brightness(.85)}
+  .win.open{filter:drop-shadow(0 0 16px #fff6a0) drop-shadow(0 0 30px #ffe066);transform:scale(1.18)}
+  .store{position:absolute;right:10px;top:38%;width:96px;padding:6px 0;border-radius:16px;background:rgba(255,255,255,.55);text-align:center;font-size:52px;z-index:3;cursor:pointer}
+  .store small{display:block;font-size:11px;font-weight:900;color:#3b2f4a}
+  .sheaf{position:absolute;font-size:34px;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+  .bug{position:absolute;font-size:34px;transform:translate(-50%,-50%);pointer-events:none;z-index:4}
+  .bless{position:absolute;font-size:30px;transform:translate(-50%,-50%);pointer-events:none;z-index:5}
+  .walker{position:absolute;transform:translate(-50%,-80%);z-index:6;pointer-events:none}
+  .walker .tithe{position:absolute;left:30%;top:-16px;font-size:30px;filter:drop-shadow(0 0 8px #ffe066);display:none}
+  .walker.has .tithe{display:block;animation:bob 1s infinite}
+  .bagpill{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);border-radius:14px;padding:6px 12px;font-weight:900;font-size:15px;z-index:7}
+  .vines{position:absolute;left:0;right:110px;bottom:8px;display:flex;justify-content:space-around;font-size:30px;pointer-events:none;z-index:2;padding-left:150px}
+  /* hearts */
+  .fam{position:absolute;bottom:14px;font-size:46px;text-align:center;z-index:4;transition:transform .2s}
+  .fam small{display:block;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+  .fam.bump{transform:scale(1.15)}
+  .heart{position:absolute;font-size:44px;transform:translate(-50%,-50%);z-index:6;cursor:pointer;padding:8px;transition:left .7s ease-in,top .7s ease-in}
+</style>
+</head>
+<body>
+
+
+<section id="home" class="screen on">
+  <a class="trailbtn" href="../../">🏞️ All weeks</a>
+  <div class="hero">
+    <div class="calf" id="heroBird"></div>
+    <div><h1>Wren the Songbird</h1>
+      <p style="margin:0;opacity:.75">Read it. Learn it. Then play it. Welcome to the New Testament!</p></div>
+  </div>
+  <div class="panel" style="margin:0 0 14px;background:#fffdf7;border-left:5px solid #e7c98f">
+    <p style="margin:0 0 6px;font-weight:800;font-size:15px"><span class="mini"></span> Meet Wren</p>
+    <p style="margin:0;font-size:14px;line-height:1.55">Wren is a little songbird who loves to sing. This week's chapters don't name any animals, so Wren is named for a song instead: Mary's song in <strong>Luke 1:46</strong>, <em>"My soul doth magnify the Lord."</em> This week we start the New Testament, and Wren helps you hear the angel's good news to Zacharias, Mary and Joseph, and sing with Mary about the great things God does.</p>
+  </div>
+  <div class="modes" id="modes">
+    <button data-m="little">🐣 Little Kids</button>
+    <button data-m="big">🦅 Big Kids</button>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="panel">
+    <h3>📓 Wren's Journal</h3>
+    <p style="margin:0 0 10px;opacity:.75;font-size:14px">Collect each day's lesson by reading and building the key verse.</p>
+    <div class="journal" id="journal"></div>
+  </div>
+  <p class="foot">Come, Follow Me · Dec 28–Jan 3 · Matthew 1; Luke 1<br>
+    <button class="tiny" id="unlockAll">Parent: unlock all days</button> · <button class="tiny" id="reset">Reset progress</button></p>
+  <div id="confirmBox" class="panel" style="display:none"></div>
+</section>
+
+<section id="day" class="screen">
+  <button class="back" onclick="show('home')">← All days</button>
+  <h2 id="dTitle" style="margin-top:14px"></h2>
+  <p id="dSum" style="line-height:1.5;margin:4px 0 0"></p>
+  <div class="panel" id="readPanel">
+    <div class="step">Step 1</div>
+    <h3>📖 Read together</h3>
+    <div style="font-size:14px;opacity:.75">Today's reading, in a few parts. Read each part out loud (take turns!), then answer Wren's question to unlock the next part.</div>
+    <div id="parts"></div>
+  </div>
+  <div class="panel" id="lessonPanel">
+    <div class="step">Step 2</div>
+    <h3>💡 Today's lesson</h3>
+    <div id="lessonBody"></div>
+  </div>
+  <div class="panel" id="playPanel">
+    <div class="step">Step 3</div>
+    <h3>🎮 Play the level</h3>
+    <div style="font-size:14px;opacity:.75">There's a question checkpoint halfway through, so remember what you learned!</div>
+    <button class="play" id="playBtn">▶ Play Level</button>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div id="area"></div>
+  <div id="bar">
+    <button id="quit">✕</button>
+    <div id="prog"><i></i><b>❓</b></div>
+    <span class="pill" id="score">0/0</span>
+    <span class="pill" id="extra" style="display:none"></span>
+  </div>
+  <div id="hint"></div>
+  <div id="check"><div class="panel">
+    <div class="step">Wren's checkpoint</div>
+    <h3><span class="mini"></span> Wren asks…</h3>
+    <div class="q" id="cQ"></div><div class="opts" id="cO"></div><div class="look" id="cL"></div>
+  </div></div>
+  <div id="fail"><div class="panel">
+    <h3 id="fTitle">Almost!</h3>
+    <p id="fMsg" style="font-size:17px"></p>
+    <div class="row"><button class="ghost" onclick="show('home')">All days</button><button class="play" style="margin:0" id="fRetry">↻ Try again</button></div>
+  </div></div>
+</section>
+
+<section id="win" class="screen center">
+  <div class="bigpip" id="wIcon"></div>
+  <h2 id="wTitle"></h2>
+  <div class="stars" id="wStars"></div>
+  <div class="panel" id="wMsg" style="font-size:18px;line-height:1.5"></div>
+  <div class="panel" style="text-align:left"><div class="step">Today's lesson</div><div class="lesson" id="wLesson" style="margin-top:6px"></div></div>
+  <div class="panel home" style="text-align:left"><h3>🏡 Bring it home</h3><q id="wHome"></q></div>
+  <div class="row">
+    <button class="ghost" id="again">↻ Play again</button>
+    <button class="play" style="margin:0" onclick="show('home')">All days</button>
+  </div>
+</section>
+
+<script>
+/* Wren the songbird: an original drawing (no human face; just a dot eye). */
+const WREN = `<path d="M14 30 L3 22 L5 34 Z" fill="#8a5a3a" stroke="#6b4428" stroke-width="1.2" stroke-linejoin="round"/>
+ <ellipse cx="30" cy="31" rx="17" ry="12.5" fill="#b07a4c" stroke="#7a4e30" stroke-width="1.5"/>
+ <ellipse cx="33" cy="35" rx="11" ry="7.5" fill="#f3dcb6"/>
+ <path d="M20 26 Q30 20 38 30 Q28 33 20 26 Z" fill="#8a5a3a" stroke="#6b4428" stroke-width="1"/>
+ <path d="M22 27 L34 29 M23 29.5 L33 31" stroke="#c9996a" stroke-width="1"/>
+ <circle cx="45" cy="21" r="9.5" fill="#b07a4c" stroke="#7a4e30" stroke-width="1.5"/>
+ <path d="M39 18 Q45 15 51 18" stroke="#f3dcb6" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M53.5 21 L62 23 L53.5 25 Z" fill="#e8a33c" stroke="#b97a1e" stroke-width="1" stroke-linejoin="round"/>
+ <circle cx="48" cy="21.5" r="1.8" fill="#2b2233"/>
+ <path d="M27 43 L25 50 M35 43 L35 50" stroke="#7a4e30" stroke-width="2" stroke-linecap="round"/>
+ <path d="M22 50 H28 M32 50 H38" stroke="#7a4e30" stroke-width="2" stroke-linecap="round"/>
+ <text x="56" y="10" font-size="9" fill="#6b4ab8">♪</text>`;
+const wrenSVG = (w=84) => `<svg viewBox="0 0 66 52" width="${w}" height="${Math.round(w*52/66)}" xmlns="http://www.w3.org/2000/svg" aria-label="Wren the songbird">${WREN}</svg>`;
+document.getElementById('heroBird').innerHTML = wrenSVG(84);
+document.querySelectorAll('.mini').forEach(e=>e.innerHTML=wrenSVG(26));
+
+/* GL helper: builds a Gospel Library URL */
+const GL = c => {
+  const i=c.lastIndexOf(' '), bk=c.slice(0,i), ch=c.slice(i+1);
+  const P = { Matthew:'nt/matt', Luke:'nt/luke' };
+  return `https://www.churchofjesuschrist.org/study/scriptures/${P[bk]}/${ch}?lang=eng`;
+};
+
+/* KJV (public domain), pasted by script from the KJV JSON. TEXT['Book chapter'][verse] */
+const TEXT = {
+ "Luke 1":{6:"And they were both righteous before God, walking in all the commandments and ordinances of the Lord blameless.",7:"And they had no child, because that Elisabeth was barren, and they both were now well stricken in years.",8:"And it came to pass, that while he executed the priest’s office before God in the order of his course,",9:"According to the custom of the priest’s office, his lot was to burn incense when he went into the temple of the Lord.",10:"And the whole multitude of the people were praying without at the time of incense.",11:"And there appeared unto him an angel of the Lord standing on the right side of the altar of incense.",12:"And when Zacharias saw him, he was troubled, and fear fell upon him.",13:"But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.",14:"And thou shalt have joy and gladness; and many shall rejoice at his birth.",15:"For he shall be great in the sight of the Lord, and shall drink neither wine nor strong drink; and he shall be filled with the Holy Ghost, even from his mother’s womb.",16:"And many of the children of Israel shall he turn to the Lord their God.",17:"And he shall go before him in the spirit and power of Elias, to turn the hearts of the fathers to the children, and the disobedient to the wisdom of the just; to make ready a people prepared for the Lord.",18:"And Zacharias said unto the angel, Whereby shall I know this? for I am an old man, and my wife well stricken in years.",19:"And the angel answering said unto him, I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings.",20:"And, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words, which shall be fulfilled in their season.",21:"And the people waited for Zacharias, and marvelled that he tarried so long in the temple.",22:"And when he came out, he could not speak unto them: and they perceived that he had seen a vision in the temple: for he beckoned unto them, and remained speechless.",23:"And it came to pass, that, as soon as the days of his ministration were accomplished, he departed to his own house.",24:"And after those days his wife Elisabeth conceived, and hid herself five months, saying,",25:"Thus hath the Lord dealt with me in the days wherein he looked on me, to take away my reproach among men.",26:"And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth,",27:"To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.",28:"And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women.",29:"And when she saw him, she was troubled at his saying, and cast in her mind what manner of salutation this should be.",30:"And the angel said unto her, Fear not, Mary: for thou hast found favour with God.",31:"And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.",32:"He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:",33:"And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end.",34:"Then said Mary unto the angel, How shall this be, seeing I know not a man?",35:"And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.",36:"And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren.",37:"For with God nothing shall be impossible.",38:"And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her.",39:"And Mary arose in those days, and went into the hill country with haste, into a city of Juda;",40:"And entered into the house of Zacharias, and saluted Elisabeth.",41:"And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:",42:"And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb.",43:"And whence is this to me, that the mother of my Lord should come to me?",44:"For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy.",45:"And blessed is she that believed: for there shall be a performance of those things which were told her from the Lord.",46:"And Mary said, My soul doth magnify the Lord,",47:"And my spirit hath rejoiced in God my Saviour.",48:"For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed.",49:"For he that is mighty hath done to me great things; and holy is his name.",50:"And his mercy is on them that fear him from generation to generation.",51:"He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts.",52:"He hath put down the mighty from their seats, and exalted them of low degree.",53:"He hath filled the hungry with good things; and the rich he hath sent empty away.",54:"He hath holpen his servant Israel, in remembrance of his mercy;",55:"As he spake to our fathers, to Abraham, and to his seed for ever.",56:"And Mary abode with her about three months, and returned to her own house.",57:"Now Elisabeth’s full time came that she should be delivered; and she brought forth a son.",58:"And her neighbours and her cousins heard how the Lord had shewed great mercy upon her; and they rejoiced with her.",59:"And it came to pass, that on the eighth day they came to circumcise the child; and they called him Zacharias, after the name of his father.",60:"And his mother answered and said, Not so; but he shall be called John.",61:"And they said unto her, There is none of thy kindred that is called by this name.",62:"And they made signs to his father, how he would have him called.",63:"And he asked for a writing table, and wrote, saying, His name is John. And they marvelled all.",64:"And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God.",66:"And all they that heard them laid them up in their hearts, saying, What manner of child shall this be! And the hand of the Lord was with him.",67:"And his father Zacharias was filled with the Holy Ghost, and prophesied, saying,",68:"Blessed be the Lord God of Israel; for he hath visited and redeemed his people,",69:"And hath raised up an horn of salvation for us in the house of his servant David;",70:"As he spake by the mouth of his holy prophets, which have been since the world began:",71:"That we should be saved from our enemies, and from the hand of all that hate us;",72:"To perform the mercy promised to our fathers, and to remember his holy covenant;",73:"The oath which he sware to our father Abraham,",74:"That he would grant unto us, that we being delivered out of the hand of our enemies might serve him without fear,",75:"In holiness and righteousness before him, all the days of our life.",76:"And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;",77:"To give knowledge of salvation unto his people by the remission of their sins,",78:"Through the tender mercy of our God; whereby the dayspring from on high hath visited us,",79:"To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace.",80:"And the child grew, and waxed strong in spirit, and was in the deserts till the day of his shewing unto Israel."},
+ "Matthew 1":{1:"The book of the generation of Jesus Christ, the son of David, the son of Abraham.",18:"Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.",19:"Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily.",20:"But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.",21:"And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.",22:"Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet, saying,",23:"Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.",24:"Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:",25:"And knew her not till she had brought forth her firstborn son: and he called his name JESUS."}
+};
+
+/* Easy verses for little readers (rule updated Dec 20): any short verse made mostly of sight words. */
+const EASY = new Set(['Luke 1:46','Luke 1:47','Luke 1:12','Luke 1:14','Luke 1:16','Luke 1:24','Luke 1:26','Luke 1:30','Luke 1:31','Luke 1:33',
+  'Luke 1:34','Luke 1:37','Luke 1:40','Luke 1:43','Luke 1:44','Luke 1:49','Luke 1:50','Luke 1:53','Luke 1:56','Luke 1:58','Luke 1:60',
+  'Luke 1:61','Luke 1:62','Luke 1:63','Luke 1:64','Luke 1:68','Luke 1:70','Luke 1:71','Luke 1:73','Luke 1:75','Matthew 1:1','Matthew 1:21','Matthew 1:25']);
+
+/* ─────────────── LEVELS (Monday-first) ─────────────── */
+/* SELF-CHECK: LEVELS[0].dn === 'Monday' ✓  LEVELS[6].dn === 'Sunday' ✓ */
+const LEVELS = [
+ /* 0 — Monday Dec 28: pop (tap/catch #1) — prayers at the time of incense */
+ { dn:'Monday', icon:'🙏', title:'Thy Prayer Is Heard', ref:'Luke 1:46–47; 1:6–14',
+   sum:'A new year, and a new book of scripture: the New Testament! We start with a song, then meet an old priest and his wife who loved God. They had no child. While the priest burned incense in the temple and the people prayed outside, an angel came: "Fear not, Zacharias: for thy prayer is heard."',
+   parts:[
+    { ch:'Luke 1', a:46, b:47,
+      wh:[{w:'soul',d:'the spirit inside you'},{w:'magnify',d:'make bigger; show how great something is'},{w:'rejoiced',d:'was full of joy'},{w:'Saviour',d:'the one who saves us'}],
+      q:'What does my soul do, in verse 46?', o:['Magnify the Lord','Sleep','Worry','Hide'], look:'Look again at verse 46.' },
+    { ch:'Luke 1', a:6, b:10,
+      wh:[{w:'righteous',d:'good and doing what is right'},{w:'ordinances',d:'sacred ceremonies from God'},{w:'blameless',d:'without doing wrong'},{w:'barren',d:'not able to have children'},{w:'stricken in years',d:'very old'},{w:'executed the priest\'s office',d:'did his work as a priest'},{w:'lot',d:'job chosen by drawing lots'},{w:'incense',d:'sweet-smelling smoke offered to God'},{w:'multitude',d:'a big crowd'}],
+      q:'What was his lot when he went into the temple?', o:['To burn incense','To sing a song','To sweep the floor','To count the people'], look:'Look again at verse 9.' },
+    { ch:'Luke 1', a:11, b:14,
+      wh:[{w:'altar',d:'a sacred table in the temple'},{w:'troubled',d:'worried and upset'},{w:'gladness',d:'happiness'}],
+      q:'What did the angel tell Zacharias about his prayer?', o:['Thy prayer is heard','Pray again tomorrow','Thy prayer is too late','Stop praying'], look:'Look again at verse 13.' }],
+   lesson:'Heavenly Father hears my prayers, and He answers in His own time and way.', keyRef:'Luke 1:13',
+   key:['But the angel said unto him,','Fear not, Zacharias:','for thy prayer','is heard;'],
+   askL:'The angel said, "Fear not, Zacharias: for thy prayer is heard." What is something you can pray about today?',
+   askB:'Zacharias and his wife had waited a very long time. Why do you think Heavenly Father sometimes answers our prayers later than we hoped?',
+   mid:{ q:'Where did the angel stand?', o:['On the right side of the altar of incense','Outside with the people','On the roof','By the door'], look:'Look again at Luke 1:11.' },
+   motion:'hearts', heart:'🙏', turned:'✨', bad:'😨', goal:16,
+   left:'🏛️', leftLabel:'Altar of incense', right:'👥', rightLabel:'The people praying',
+   toLeft:'Thy prayer is heard!', toRight:'Joy and gladness!', badMsg:'Fear not!',
+   bg:'linear-gradient(#f4d9a8,#e9c08a 55%,#b98a5a)',
+   hint:'Tap the 🙏 prayers as they rise, to send them up with the incense! Don\'t tap the 😨 fear.',
+   win:'"Fear not, Zacharias: for thy prayer is heard." Joy and gladness! ✨',
+   home:'What is one thing our family can pray about together this week, and then watch for His answer?' },
+
+ /* 1 — Tuesday Dec 29: rhythm runner — Zacharias walks home, speechless */
+ { dn:'Tuesday', icon:'🤲', title:'Fulfilled in Their Season', ref:'Luke 1:15–25',
+   sum:'The angel promised that the baby would be great and would turn many people to the Lord. But Zacharias wondered how it could happen, since he and his wife were old. The angel, Gabriel, told him he would not be able to speak until it came true. Zacharias walked out of the temple using only signs. Then Elisabeth found out she would have a baby!',
+   parts:[
+    { ch:'Luke 1', a:15, b:17,
+      wh:[{w:'strong drink',d:'drinks like wine'},{w:'Holy Ghost',d:'the Spirit of God'},{w:'womb',d:'the place in a mother where a baby grows'},{w:'Elias',d:'the prophet Elijah'},{w:'disobedient',d:'people who don\'t obey'},{w:'make ready',d:'get ready'}],
+      q:'Whom shall he turn many of the children of Israel to?', o:['The Lord their God','The king','The temple','Their friends'], look:'Look again at verse 16.' },
+    { ch:'Luke 1', a:18, b:20,
+      wh:[{w:'Whereby',d:'how'},{w:'Gabriel',d:'the angel\'s name'},{w:'glad tidings',d:'happy news'},{w:'dumb',d:'not able to speak'},{w:'performed',d:'done, made to happen'},{w:'in their season',d:'at the right time'}],
+      q:'What was the angel\'s name?', o:['Gabriel','Zacharias','Elias','John'], look:'Look again at verse 19.' },
+    { ch:'Luke 1', a:21, b:25,
+      wh:[{w:'marvelled',d:'were amazed'},{w:'tarried',d:'stayed'},{w:'vision',d:'something God shows you'},{w:'beckoned',d:'waved with his hands'},{w:'ministration',d:'service'},{w:'conceived',d:'started to grow a baby'},{w:'reproach',d:'shame'}],
+      q:'How did Zacharias talk to the people when he came out?', o:['He beckoned unto them','He shouted','He sang','He wrote a book'], look:'Look again at verse 22.' }],
+   lesson:'God keeps His promises in His own time, so I can trust Him and stay faithful while I wait.', keyRef:'Luke 1:20',
+   key:['…my words,','which shall be fulfilled','in their season.'],
+   askL:'Zacharias couldn\'t talk, so he used his hands! Can you "say" something nice to your family with only signs?',
+   askB:'Elisabeth waited many years. How can we stay faithful to God while we are waiting for a blessing?',
+   mid:{ q:'Where did Zacharias go when his days of service were done?', o:['To his own house','To the hill country','To the sea','To another temple'], look:'Look again at Luke 1:23.' },
+   motion:'leap', note:'🤲', goal:16,
+   runner:'<span style="font-size:60px">🧓</span>', start:'🏛️', grow:'🏠', crowd:['🌿','🫒','🌾','🌿','🪨','🌱'], cheers:['He beckoned!','Fulfilled!','In their season!'],
+   bg:'linear-gradient(#cfe7ff,#f3e6cf 50%,#d8c29a 72%)',
+   hint:'Walk Zacharias home from the temple. Tap when a 🤲 sign reaches the gold circle!',
+   win:'"My words, which shall be fulfilled in their season." Zacharias made it home, and good news is coming! 🏠',
+   home:'What is something our family is waiting for? How can we trust Heavenly Father while we wait?' },
+
+ /* 2 — Wednesday Dec 30 ⭐: carry adventure — Gabriel brings the message to Nazareth */
+ { dn:'Wednesday', icon:'👼', title:'With God Nothing Shall Be Impossible', ref:'Luke 1:26–38', star:true,
+   sum:'The angel Gabriel was sent from God to a city named Nazareth, to a young woman named Mary. He told her she would have a son and call His name JESUS, the Son of the Highest. Mary asked how this could be. The angel answered, "With God nothing shall be impossible." Mary said, "Be it unto me according to thy word."',
+   parts:[
+    { ch:'Luke 1', a:26, b:29,
+      wh:[{w:'Galilee',d:'a land in the north of Israel'},{w:'espoused',d:'promised to be married'},{w:'Hail',d:'hello, with honor'},{w:'highly favoured',d:'greatly blessed'},{w:'cast in her mind',d:'thought about'},{w:'salutation',d:'greeting'}],
+      q:'What city was the angel Gabriel sent to?', o:['Nazareth','Jerusalem','Bethlehem','Egypt'], look:'Look again at verse 26.' },
+    { ch:'Luke 1', a:30, b:33,
+      wh:[{w:'favour',d:'love and blessing'},{w:'conceive',d:'start to grow a baby'},{w:'the Highest',d:'Heavenly Father'},{w:'throne',d:'a king\'s chair'},{w:'reign',d:'rule as king'}],
+      q:'What would Mary call her son?', o:['JESUS','John','David','Jacob'], look:'Look again at verse 31.' },
+    { ch:'Luke 1', a:34, b:38,
+      wh:[{w:'overshadow',d:'cover, come over'},{w:'cousin',d:'a relative'},{w:'handmaid',d:'a servant who helps'}],
+      q:'What did the angel say is impossible with God?', o:['Nothing','Many things','Only big things','Everything'], look:'Look again at verse 37.' }],
+   lesson:'With God nothing is impossible. Like Mary, I can trust Him and say, "Be it unto me according to thy word."', keyRef:'Luke 1:37',
+   key:['For','with God','nothing','shall be','impossible.'],
+   askL:'The angel said, "With God nothing shall be impossible." What is something hard that Heavenly Father can help you with?',
+   askB:'Mary didn\'t know how everything would work out, but she said "be it unto me according to thy word." What would it look like for you to trust God that way?',
+   mid:{ q:'What did Mary say to the angel?', o:['Behold the handmaid of the Lord; be it unto me according to thy word','I am too afraid','Go away','Tell Elisabeth first'], look:'Look again at Luke 1:38.' },
+   motion:'carry', goal:3, walker:'👼', homeIcon:'🏠', homeLabel:'Mary in Nazareth', shadow:'🌫️',
+   gifts:['He shall be great','The Son of the Highest','The throne of his father David','Of his kingdom there shall be no end','With God nothing shall be impossible','Fear not, Mary'],
+   pickMsg:'A message from God!', homeMsg:'Hail, thou that art highly favoured!', shadowMsg:'Fear not!', emptyMsg:'Find a ✨ message first!',
+   bg:'linear-gradient(#cfe0ff,#f2f6ff 30%)', field:'linear-gradient(#c9e6a0,#9bc86e)',
+   hint:'Tap to fly Gabriel 👼. Pick up each ✨ message from God and bring it to Mary\'s 🏠 in Nazareth. Stay out of the 🌫️ troubled clouds!',
+   win:'"For with God nothing shall be impossible." The message reached Mary in Nazareth! ✨',
+   home:'Mary said yes to Heavenly Father\'s plan. What is one way each of us can say yes to Him this week?' },
+
+ /* 3 — Thursday Dec 31: build-up — Mary's song */
+ { dn:'Thursday', icon:'🎶', title:'My Soul Doth Magnify the Lord', ref:'Luke 1:39–56',
+   sum:'Mary hurried to the hill country to visit her cousin Elisabeth. When Elisabeth heard Mary\'s greeting, the baby inside her leaped for joy, and she was filled with the Holy Ghost. Then Mary sang a song of praise: "My soul doth magnify the Lord… he that is mighty hath done to me great things."',
+   parts:[
+    { ch:'Luke 1', a:39, b:45,
+      wh:[{w:'haste',d:'hurry'},{w:'saluted',d:'greeted'},{w:'leaped',d:'jumped'},{w:'whence',d:'why, how'},{w:'performance',d:'coming true'}],
+      q:'What did the babe do when Elisabeth heard Mary\'s greeting?', o:['Leaped in her womb','Slept','Cried','Sang'], look:'Look again at verse 41.' },
+    { ch:'Luke 1', a:46, b:50,
+      wh:[{w:'magnify',d:'show how great something is'},{w:'regarded',d:'looked kindly on'},{w:'low estate',d:'humble, not rich or famous'},{w:'handmaiden',d:'a servant who helps'},{w:'generations',d:'people in the years to come'},{w:'mercy',d:'kindness and forgiveness'}],
+      q:'What has he that is mighty done for Mary?', o:['Great things','Nothing','Small things','Sad things'], look:'Look again at verse 49.' },
+    { ch:'Luke 1', a:51, b:56,
+      wh:[{w:'scattered the proud',d:'sent proud people away'},{w:'exalted',d:'lifted up'},{w:'low degree',d:'humble, not important'},{w:'holpen',d:'helped'},{w:'abode',d:'stayed'}],
+      q:'How long did Mary stay with Elisabeth?', o:['About three months','Three days','One year','One week'], look:'Look again at verse 56.' }],
+   lesson:'God can use me to help with His plan, and I can praise Him for the great things He does.', keyRef:'Luke 1:49',
+   key:['For he that is mighty','hath done to me','great things;','and holy','is his name.'],
+   askL:'Mary sang a happy song to praise God! What great things has Heavenly Father done for you?',
+   askB:'Mary called herself a "handmaiden" of "low estate," yet God chose her for something huge. What does that teach us about how God sees us?',
+   mid:{ q:'"And his mercy is on them that fear him…"', o:['From generation to generation','For one day','Only on kings','Never'], look:'Look again at Luke 1:50.' },
+   motion:'build', tapItem:'🎶', goal:40,
+   upgrades:[
+    {name:'🎵 My soul doth magnify the Lord', cost:8, rate:1.5},
+    {name:'💛 My spirit hath rejoiced', cost:18, rate:3},
+    {name:'✨ Holy is his name', cost:28, rate:6}],
+   bg:'linear-gradient(#7a4fa8,#b06a9a 55%,#e09a6a)',
+   hint:'Tap the 🎶 to sing Mary\'s song of praise! Unlock more lines of her song as you go.',
+   win:'"For he that is mighty hath done to me great things; and holy is his name." What a song! 🎶',
+   home:'Tonight is New Year\'s Eve. What "great things" did Heavenly Father do for our family this year?' },
+
+ /* 4 — Friday Jan 1: spell (tap/catch #2) — "His name is John" */
+ { dn:'Friday', icon:'✍️', title:'His Name Is John', ref:'Luke 1:57–64, 66',
+   sum:'Happy New Year! Elisabeth\'s baby was born, and all her neighbours rejoiced. Everyone wanted to name him Zacharias, after his father. But Elisabeth said, "Not so; but he shall be called John." Zacharias, who still couldn\'t speak, asked for a writing table and wrote, "His name is John." Right then, his mouth was opened and he praised God!',
+   parts:[
+    { ch:'Luke 1', a:57, b:60,
+      wh:[{w:'delivered',d:'had her baby'},{w:'neighbours',d:'people who live near you'},{w:'circumcise',d:'a special ceremony for baby boys under the law of Moses'}],
+      q:'What did his mother say he shall be called?', o:['John','Zacharias','Elias','Gabriel'], look:'Look again at verse 60.' },
+    { ch:'Luke 1', a:61, b:64,
+      wh:[{w:'kindred',d:'family'},{w:'signs',d:'hand motions'},{w:'writing table',d:'a small board to write on'},{w:'immediately',d:'right away'},{w:'loosed',d:'set free'}],
+      q:'What did Zacharias write?', o:['His name is John','His name is Zacharias','Praise God','I can speak'], look:'Look again at verse 63.' },
+    { ch:'Luke 1', a:66, b:66,
+      wh:[{w:'laid them up in their hearts',d:'kept thinking about them'},{w:'What manner of',d:'what kind of'}],
+      q:'What was with the child?', o:['The hand of the Lord','A great army','A writing table','A crown'], look:'Look again at verse 66.' }],
+   lesson:'Heavenly Father answers prayers in His own time and way, and keeping His word brings joy.', keyRef:'Luke 1:63',
+   key:['And he asked','for a writing table,','and wrote, saying,','His name is John.'],
+   askL:'When Zacharias obeyed and wrote "His name is John," he could talk again! How do you feel when you obey?',
+   askB:'Everyone expected the baby to be named Zacharias. Why do you think Zacharias and Elisabeth chose John, even when people questioned it?',
+   mid:{ q:'What happened right after Zacharias wrote the name?', o:['His mouth was opened, and he praised God','He fell asleep','The neighbours left','He forgot the name'], look:'Look again at Luke 1:64.' },
+   motion:'spell', word:'JOHN', decoyLetters:'ZACHARIS', goal:4,
+   bg:'linear-gradient(#e9d6b0,#d8b98a 55%,#b9905a)',
+   hint:'Write the name on the ✍️ writing table! Tap the letters J-O-H-N in order. The other letters spell a different name.',
+   win:'"His name is John." And his mouth was opened, and he spake, and praised God! ✍️',
+   home:'It\'s a new year! What is one way our family wants to praise God and keep our promises this year?' },
+
+ /* 5 — Saturday Jan 2: catch (tap/catch #3) — the dayspring from on high */
+ { dn:'Saturday', icon:'☀️', title:'The Dayspring from on High', ref:'Luke 1:67–80',
+   sum:'Now that he could speak, Zacharias was filled with the Holy Ghost and prophesied. He praised God for keeping His promises. Then he spoke to his baby son: "Thou, child, shalt be called the prophet of the Highest," who would prepare the way for the Lord. The Lord would come like the dayspring (the sunrise) to give light to people sitting in darkness.',
+   parts:[
+    { ch:'Luke 1', a:67, b:71,
+      wh:[{w:'prophesied',d:'spoke words from God'},{w:'visited',d:'came to help'},{w:'redeemed',d:'saved, bought back'},{w:'horn of salvation',d:'a strong Savior'}],
+      q:'Who was filled with the Holy Ghost and prophesied?', o:['Zacharias','The neighbours','Mary','The angel'], look:'Look again at verse 67.' },
+    { ch:'Luke 1', a:72, b:75,
+      wh:[{w:'covenant',d:'a sacred promise'},{w:'oath',d:'a solemn promise'},{w:'sware',d:'promised'},{w:'holiness',d:'being holy'}],
+      q:'To which father did God make an oath?', o:['Abraham','David','Zacharias','Israel'], look:'Look again at verse 73.' },
+    { ch:'Luke 1', a:76, b:80,
+      wh:[{w:'remission',d:'forgiveness'},{w:'tender mercy',d:'gentle, loving kindness'},{w:'dayspring',d:'sunrise, the dawn'},{w:'shadow of death',d:'a very dark, sad place'},{w:'waxed',d:'grew'},{w:'shewing',d:'showing'}],
+      q:'What would the child be called?', o:['The prophet of the Highest','The king of Israel','The high priest','The dayspring'], look:'Look again at verse 76.' }],
+   lesson:'John would prepare the way for Jesus, who brings light to everyone who sits in darkness.', keyRef:'Luke 1:76',
+   key:['And thou, child,','shalt be called','the prophet of the Highest:','for thou shalt go before','the face of the Lord','to prepare his ways;'],
+   askL:'The dayspring is the sunrise! How is Jesus like the sun coming up in the morning?',
+   askB:'John\'s whole job was to "prepare his ways" for the Savior. How can we help prepare others to come to Jesus?',
+   mid:{ q:'What would the dayspring give to them that sit in darkness?', o:['Light','Gold','Bread','Water'], look:'Look again at Luke 1:79.' },
+   motion:'catch', alt:['☀️','✨','👣'], bad:'🌑', basket:'🪔', goal:16,
+   side:'🏘️', sideTop:'☀️',
+   bg:'linear-gradient(#2a2350,#6a4a8a 45%,#f0a85a)',
+   hint:'Slide the 🪔 lamp to catch the ☀️ ✨ light of the dayspring and 👣 steps into the way of peace. Dodge the 🌑 darkness!',
+   win:'"The dayspring from on high hath visited us, to give light to them that sit in darkness." ☀️',
+   home:'How can our family "guide our feet into the way of peace" this week?' },
+
+ /* 6 — Sunday Jan 3: crafting — Joseph's dream */
+ { dn:'Sunday', icon:'💤', title:'He Shall Save His People', ref:'Matthew 1:1, 18–25',
+   sum:'Matthew begins with "the book of the generation of Jesus Christ." Joseph was a just man. When he learned Mary was going to have a baby, he didn\'t know what to do. Then an angel came to him in a dream: "Fear not… thou shalt call his name JESUS: for he shall save his people from their sins." Joseph woke up and did just what the angel said.',
+   parts:[
+    { ch:'Matthew 1', a:1, b:1,
+      wh:[{w:'generation',d:'family line'}],
+      q:'Whose book of the generation is this?', o:['Jesus Christ','Joseph','Abraham','Mary'], look:'Look again at verse 1.' },
+    { ch:'Matthew 1', a:18, b:21,
+      wh:[{w:'on this wise',d:'like this'},{w:'espoused',d:'promised to be married'},{w:'with child',d:'going to have a baby'},{w:'just',d:'good and fair'},{w:'publick example',d:'shamed in front of everyone'},{w:'minded',d:'planning'},{w:'privily',d:'quietly, in secret'}],
+      q:'How did the angel of the Lord come to Joseph?', o:['In a dream','At the temple','On a hill','In a letter'], look:'Look again at verse 20.' },
+    { ch:'Matthew 1', a:22, b:25,
+      wh:[{w:'fulfilled',d:'made to come true'},{w:'virgin',d:'a young woman not yet married'},{w:'Emmanuel',d:'a name for Jesus'},{w:'interpreted',d:'explained'},{w:'bidden',d:'told'},{w:'firstborn',d:'first child'}],
+      q:'What does Emmanuel mean?', o:['God with us','King of kings','Light of the world','Son of David'], look:'Look again at verse 23.' }],
+   lesson:'Like Joseph, I can accept the Lord\'s will and trust Him, even when I don\'t understand everything.', keyRef:'Matthew 1:21',
+   key:['And she shall bring forth a son,','and thou shalt call his name JESUS:','for he shall save his people','from their sins.'],
+   askL:'Joseph woke up and did what the angel told him! What is something Heavenly Father wants you to do?',
+   askB:'Joseph had a plan, but God had a different one. When have you changed your plans to follow what the Lord wanted?',
+   mid:{ q:'What did Joseph do when he was raised from sleep?', o:['Did as the angel of the Lord had bidden him','Went back to sleep','Ran away','Told no one'], look:'Look again at Matthew 1:24.' },
+   motion:'craft', goal:4,
+   items:{joseph:['🧔','Joseph, a just man'],dream:['💤','A dream'],angel:['👼','The angel of the Lord'],prophet:['📜','Words of the prophet'],son:['👶','A son'],privily:['🤫','Put her away privily'],
+     fearnot:['💛','"Fear not"'],obey:['🤝','Joseph did as bidden'],emm:['✨','Emmanuel: God with us'],jesus:['⭐','His name: JESUS']},
+   recipes:[['angel','dream','fearnot'],['fearnot','joseph','obey'],['prophet','son','emm'],['obey','emm','jesus']],
+   start:['joseph','dream','angel','prophet','son','privily'], decoy:'privily', decoyMsg:'Fear not to take unto thee Mary thy wife!', final:'jesus', glow:'⭐',
+   bg:'linear-gradient(#1d2450,#3a3a78 55%,#7a6aa8)',
+   hint:'Tap two things to put them together! Start with the 👼 angel and the 💤 dream. Can you find ⭐ the name JESUS?',
+   win:'"He called his name JESUS." He shall save his people from their sins! ⭐',
+   home:'Jesus is "Emmanuel, God with us." How can we remember that God is with us this week?' }
+];
+
+/* ═══════════ STATE ═══════════ */
+const KEY='wren-2026-12-28';
+let mode='little', P={};
+try{ P=JSON.parse(localStorage.getItem(KEY)||'{}'); mode=localStorage.getItem('pipMode')||'little'; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); localStorage.setItem('pipMode',mode); }catch(e){} }
+function dp(i){ return P[i]=P[i]||{read:0,verse:false,won:{}}; }
+function unlocked(i){ return P.all || i===0 || (P[i-1]&&P[i-1].verse); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ endGame(); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); if(id==='home') renderHome(); window.scrollTo(0,0); }
+
+/* Monday-first "Today": getDay() is Sunday-first (0=Sun), so shift it. */
+function todayIdx(){ return (new Date().getDay()+6)%7; }
+
+/* ═══════════ HOME ═══════════ */
+function renderHome(){
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));
+  const tod=todayIdx();
+  const grid=document.getElementById('days'); grid.innerHTML='';
+  LEVELS.forEach((L,i)=>{
+    const d=dp(i), lock=!unlocked(i), done=d.verse;
+    const b=document.createElement('div');
+    b.className='day'+(lock?' locked':'')+(i===tod?' today':'')+(done?' done':'');
+    const badges=(done?'📓':'')+(d.won&&d.won.little?'🐣':'')+(d.won&&d.won.big?'🦅':'');
+    b.innerHTML=`<div class="badges">${badges}</div>
+      <div class="dn">${L.dn}${L.star?' ⭐':''}</div><div class="ic">${L.icon}</div>
+      <div class="t">${L.title}</div><div class="ref">${L.ref}</div>`+
+      (done?`<div class="redo"><button class="rr">📖 Read</button><button class="rp">🎮 Play</button></div>`:'');
+    if(!lock) b.onclick=e=>{ if(e.target.closest('.redo')) return; openDay(i); };
+    if(done){
+      b.querySelector('.rr').onclick=()=>{ dp(i).read=0; save(); openDay(i); };
+      b.querySelector('.rp').onclick=()=>{ cur=i; startGame(i); };
+    }
+    grid.appendChild(b);
+  });
+  document.getElementById('journal').innerHTML=LEVELS.map((L,i)=>{
+    const d=dp(i); return `<div class="jl${d.verse?'':' no'}">${d.verse?'✅ ':'🔒 '}<b>${L.dn}:</b> ${L.lesson}</div>`;
+  }).join('');
+  document.getElementById('unlockAll').onclick=()=>confirmAction('unlockAll');
+  document.getElementById('reset').onclick=()=>confirmAction('reset');
+}
+function confirmAction(type){
+  const box=document.getElementById('confirmBox'); box.style.display='';
+  const cancel=`<button class="ghost" onclick="document.getElementById('confirmBox').style.display='none'">Cancel</button>`;
+  box.innerHTML = type==='unlockAll'
+    ? `<p><b>Unlock all days?</b> This lets everyone explore ahead.</p><div class="row" style="margin-top:10px">${cancel}
+       <button class="play" style="margin:0;padding:12px" onclick="P.all=true;save();renderHome();document.getElementById('confirmBox').style.display='none'">Unlock all</button></div>`
+    : `<p><b>Reset all progress?</b> This cannot be undone.</p><div class="row" style="margin-top:10px">${cancel}
+       <button class="play" style="margin:0;padding:12px;background:#e63946" onclick="P={};save();renderHome();document.getElementById('confirmBox').style.display='none'">Reset</button></div>`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.modes button').forEach(b=>{ b.onclick=()=>{ mode=b.dataset.m; save(); renderHome(); }; });
+
+/* ═══════════ DAY SCREEN ═══════════ */
+let cur=0;
+function openDay(i){
+  cur=i; const L=LEVELS[i], d=dp(i);
+  document.getElementById('dTitle').textContent=`${L.icon} ${L.title}`;
+  document.getElementById('dSum').textContent=L.sum;
+  renderParts(); renderLesson();
+  const pb=document.getElementById('playBtn'); pb.disabled=!d.verse; pb.onclick=()=>startGame(i);
+  show('day');
+}
+function renderParts(){
+  const L=LEVELS[cur], d=dp(cur);
+  const box=document.getElementById('parts'); box.innerHTML='';
+  L.parts.forEach((pt,k)=>{
+    const done=k<d.read, wait=k>d.read;
+    const div=document.createElement('div');
+    div.className='part'+(done?' done':'')+(wait?' wait':'');
+    const label=`${pt.ch}:${pt.a}${pt.b!==pt.a?'–'+pt.b:''}`;
+    let vh='', anyEasy=false;
+    for(let v=pt.a;v<=pt.b;v++){
+      const t=(TEXT[pt.ch]||{})[v]; if(!t) continue;
+      const easy=EASY.has(`${pt.ch}:${v}`); if(easy) anyEasy=true;
+      vh+=`<div class="vs${easy?' easy':''}"><sup>${v}</sup> ${t}</div>`;
+    }
+    div.innerHTML=`<div class="pr">${done?'✅ ':''}Part ${k+1}: ${label}</div>`+
+      (wait?`<p style="margin:6px 0 0;font-size:14px">🔒 Answer the question above to unlock.</p>`:
+      `<div class="scripture">${vh}</div>`+
+      (anyEasy?`<div class="legend">🐣 <b>Bold blue verses</b> are great for little readers!</div>`:'')+
+      `<div class="words">📚 <b>Word help:</b> ${pt.wh.map(e=>`<b>${e.w}</b> = ${e.d}`).join(' · ')}</div>
+      <a class="gl" href="${GL(pt.ch)}" target="_blank" rel="noopener">📖 ${pt.ch} in Gospel Library</a>`);
+    if(!done&&!wait){
+      const btn=document.createElement('button'); btn.className='btn'; btn.textContent='🙋 We read it out loud! Ask me';
+      btn.onclick=()=>{ btn.remove(); askQ(div,pt,()=>{ d.read=k+1; save(); renderParts(); renderLesson(); }); };
+      div.appendChild(btn);
+    }
+    box.appendChild(div);
+  });
+}
+function askQ(box,pt,onRight){
+  const q=document.createElement('div');
+  q.innerHTML=`<p class="q">${wrenSVG(26)} ${pt.q}</p><div class="opts"></div><div class="look"></div>`;
+  box.appendChild(q);
+  const opts=q.querySelector('.opts'), look=q.querySelector('.look');
+  function draw(){
+    opts.innerHTML='';
+    shuffle(pt.o).forEach(o=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(o===pt.o[0]){ b.classList.add('yes'); opts.querySelectorAll('.opt').forEach(x=>x.disabled=true); setTimeout(onRight,500); }
+        else { b.classList.add('no'); look.textContent='👀 '+pt.look+' (try again in a moment)';
+          opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          setTimeout(()=>{ look.textContent='👀 '+pt.look; draw(); },3000); }
+      };
+      opts.appendChild(b);
+    });
+  }
+  draw();
+}
+
+/* ═══════════ LESSON PANEL ═══════════ */
+function renderLesson(){
+  const L=LEVELS[cur], d=dp(cur), allRead=d.read>=L.parts.length;
+  document.getElementById('lessonPanel').classList.toggle('lock',!allRead);
+  const lb=document.getElementById('lessonBody');
+  if(!allRead){ lb.innerHTML='<p style="opacity:.6">Finish all the reading parts to unlock.</p>'; return; }
+  lb.innerHTML=`<div class="lesson">${L.lesson}</div>
+    <p style="font-weight:800;margin:14px 0 4px">Build the key verse (${L.keyRef}):</p>
+    <div class="vtarget" id="vtgt"></div><div class="chips" id="kchips"></div>
+    <p style="font-size:14px;opacity:.7;margin-top:6px">Tap the chips in the right order!</p>
+    <div class="ask" style="margin-top:14px"><b>💬 Talk about it</b>
+      <p><span class="tag l">LITTLE</span>${L.askL}</p>
+      <p><span class="tag b">BIG</span>${L.askB}</p>
+    </div>`;
+  const chips=document.getElementById('kchips'), tgt=document.getElementById('vtgt');
+  if(d.verse){ tgt.innerHTML=L.key.join(' ')+' <span style="color:var(--ok);font-weight:900">✅</span>'; tgt.classList.add('full'); document.getElementById('playBtn').disabled=false; return; }
+  let placed=0;
+  shuffle(L.key).forEach(w=>{ const c=document.createElement('button'); c.className='chip'; c.textContent=w; chips.appendChild(c); });
+  chips.onclick=e=>{
+    const c=e.target.closest('.chip'); if(!c||c.classList.contains('used')) return;
+    if(c.textContent===L.key[placed]){
+      c.classList.add('used'); placed++; tgt.textContent=L.key.slice(0,placed).join(' ');
+      if(placed===L.key.length){ tgt.classList.add('full'); tgt.innerHTML+=' <span style="color:var(--ok);font-weight:900">✅</span>';
+        d.verse=true; save(); document.getElementById('playBtn').disabled=false; }
+    } else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); setTimeout(()=>c.classList.remove('no'),450); }
+  };
+}
+
+/* ═══════════ GAME FRAMEWORK ═══════════ */
+const G={on:false,paused:false,timers:[],raf:0,lives:3,time:70};
+const big=()=>mode==='big';
+function endGame(){ G.on=false; G.timers.forEach(clearInterval); G.timers=[]; cancelAnimationFrame(G.raf);
+  const c=document.getElementById('check'); if(c) c.style.display='none'; const f=document.getElementById('fail'); if(f) f.style.display='none'; }
+function every(ms,fn){ const t=setInterval(()=>{ if(G.on&&!G.paused) fn(); },ms); G.timers.push(t); return t; }
+function loop(fn){ let last=performance.now(); const step=ts=>{ if(!G.on) return; const dt=Math.min(.05,(ts-last)/1000); last=ts; if(!G.paused) fn(dt); G.raf=requestAnimationFrame(step); }; G.raf=requestAnimationFrame(step); }
+function startGame(i){
+  cur=i; const m=LEVELS[i].motion;
+  ({leap:gLeap,catch:gCatch,carry:gCarry,hearts:gHearts,spell:gSpell,craft:gCraft,build:gBuild})[m](i);
+}
+/* opts: {timer:bool, lives:bool} */
+function setupGame(i,opts={}){
+  endGame();
+  const L=LEVELS[i], area=document.getElementById('area');
+  area.innerHTML=''; area.style.cssText=''; area.style.background=L.bg;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='game'));
+  G.on=true; G.paused=false; G.lives=3; G.time=70; G.opts=opts;
+  const h=document.getElementById('hint'); h.textContent=L.hint; h.style.opacity='1';
+  G.keepHint=false; setTimeout(()=>{ if(G.on&&!G.keepHint) h.style.opacity='0'; },4500);
+  document.getElementById('prog').querySelector('i').style.width='0%';
+  document.getElementById('prog').querySelector('b').textContent='❓';
+  document.getElementById('quit').onclick=()=>show('home');
+  document.getElementById('fRetry').onclick=()=>startGame(i);
+  updExtra();
+  if(big()&&opts.timer) every(1000,()=>{ G.time--; updExtra(); if(G.time<=0) fail('Time\'s up! Try again. You can do it!'); });
+  return area;
+}
+function updExtra(){
+  const x=document.getElementById('extra'), o=G.opts||{};
+  if(!big()||(!o.timer&&!o.lives)){ x.style.display='none'; return; }
+  x.style.display=''; x.textContent=(o.lives?'❤️'.repeat(Math.max(0,G.lives))+'🤍'.repeat(3-Math.max(0,G.lives))+' ':'')+(o.timer?'⏱'+G.time:'');
+}
+function loseLife(){ // Big Kids only lose hearts. Little Kids still see the red feedback, with no penalty.
+  if(!big()||!G.opts.lives) return;
+  G.lives--; updExtra(); const x=document.getElementById('extra'); x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake');
+  if(G.lives<=0) fail('Out of hearts! Try again. You can do it!');
+}
+function fail(msg){ G.on=false; G.timers.forEach(clearInterval); G.timers=[]; cancelAnimationFrame(G.raf);
+  document.getElementById('fMsg').textContent=msg; document.getElementById('fail').style.display='flex'; }
+function goalFor(i,mult=1.6){ const g=LEVELS[i].goal; return big()?Math.ceil(g*mult):g; }
+function setScore(s,g){ document.getElementById('score').textContent=`${Math.floor(s)}/${g}`;
+  document.getElementById('prog').querySelector('i').style.width=Math.min(100,s/g*100)+'%';
+  if(s>=g/2) document.getElementById('prog').querySelector('b').textContent='✅'; }
+function fx(parent,x,y,txt,color){ const e=document.createElement('div'); e.className='fx'; e.textContent=txt; if(color) e.style.color=color;
+  e.style.left=x+'px'; e.style.top=y+'px'; parent.appendChild(e); setTimeout(()=>e.remove(),800); }
+function flashBad(el){ el.classList.remove('bad-flash'); void el.offsetWidth; el.classList.add('bad-flash'); }
+/* progress helper: call each time the score changes. Pauses for the checkpoint at 50%, then wins at 100%. */
+function progress(i,s,g,st){
+  setScore(s,g);
+  if(!st.mid&&s>=g/2){ st.mid=true; checkpoint(i,()=>{}); }
+  if(s>=g&&!st.won){ st.won=true; setTimeout(()=>win(i),500); G.paused=true; }
+}
+function checkpoint(i,cb){
+  const L=LEVELS[i], m=L.mid; G.paused=true;
+  const c=document.getElementById('check'); c.style.display='flex';
+  document.getElementById('cQ').textContent=m.q; const cL=document.getElementById('cL'); cL.textContent='';
+  const cO=document.getElementById('cO');
+  function draw(){
+    cO.innerHTML='';
+    shuffle(m.o).forEach(o=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(o===m.o[0]){ b.classList.add('yes'); cO.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          setTimeout(()=>{ c.style.display='none'; G.paused=false; cb(); },600); }
+        else { b.classList.add('no'); cO.querySelectorAll('.opt').forEach(x=>x.disabled=true); cL.textContent='👀 '+m.look;
+          setTimeout(draw,3000); }
+      }; cO.appendChild(b); });
+  }
+  draw();
+}
+function win(i){
+  const L=LEVELS[i]; endGame();
+  const d=dp(i); d.won=d.won||{}; d.won[mode]=true; d.verse=true; save();
+  document.getElementById('wIcon').innerHTML=i===0?wrenSVG(110)+'<div style="font-size:40px;margin-top:-10px">🙏</div>':L.icon;
+  document.getElementById('wTitle').textContent=L.title;
+  document.getElementById('wStars').textContent=big()?'🦅 ⭐⭐⭐':'🐣 ⭐⭐⭐';
+  document.getElementById('wMsg').textContent=L.win;
+  document.getElementById('wLesson').textContent=L.lesson;
+  document.getElementById('wHome').textContent=L.home;
+  document.getElementById('again').onclick=()=>startGame(i);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='win')); window.scrollTo(0,0);
+}
+let AC=null; function beep(f=660,d=.09){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain();
+  o.frequency.value=f; o.type='triangle'; g.gain.value=.08; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d); }catch(e){} }
+
+
+/* ══════ TUESDAY: RHYTHM RUNNER (Zacharias walks home, speechless) ══════ */
+function gLeap(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight, roadTop=H*0.7;
+  area.innerHTML=`<div class="stage">
+    <div class="sunrise" id="rsun" style="left:${W*0.8}px;top:${roadTop-40}px;filter:none">${L.grow}</div>
+    <div class="road" style="background:linear-gradient(#cdb487,#a88b5e)"></div><div class="roadline" id="rline" style="background:repeating-linear-gradient(90deg,#ffffff55 0 22px,transparent 22px 60px)"></div>
+    <div class="barn" id="barn" style="left:4px;top:${roadTop-62}px">${L.start}</div>
+    <div class="runner" id="runner">${L.runner}</div>
+    <div class="zone" id="zone"></div></div>`;
+  const stage=area.firstChild, sun=area.querySelector('#rsun'), runner=area.querySelector('#runner'), zone=area.querySelector('#zone'), line=area.querySelector('#rline'), barn=area.querySelector('#barn');
+  const rx=W*0.08, zx=Math.max(rx+170,W*0.46), zy=roadTop-60;
+  runner.style.left=rx+'px'; runner.style.top=(roadTop-70)+'px';
+  zone.style.left=zx+'px'; zone.style.top=zy+'px';
+  const crowd=[]; for(let k=0;k<7;k++){ const c=document.createElement('div'); c.className='crowd'; c.textContent=L.crowd[k%L.crowd.length];
+    c.style.top=(roadTop+H*0.17)+'px'; stage.appendChild(c); crowd.push({el:c,x:k*(W/6)}); }
+  let score=0, notes=[], off=0, bx=4;
+  const speed=big()?W*0.42:W*0.3;
+  setScore(0,goal);
+  every(big()?620:860,()=>{ if(Math.random()<.2) return;
+    const n=document.createElement('div'); n.className='note'; n.textContent=L.note; stage.appendChild(n);
+    notes.push({el:n,x:W+30,y:zy,hit:false}); });
+  loop(dt=>{
+    off=(off+speed*dt)%60; line.style.backgroundPosition=(-off)+'px 0';
+    bx-=speed*0.6*dt; if(bx>-90) barn.style.left=bx+'px';
+    crowd.forEach(c=>{ c.x-=speed*0.6*dt; if(c.x<-40) c.x+=W+80; c.el.style.left=c.x+'px'; });
+    notes=notes.filter(n=>{ n.x-=speed*dt; n.el.style.left=n.x+'px'; n.el.style.top=n.y+'px';
+      if(n.x<zx-60){ n.el.style.opacity='.35'; }
+      if(n.x<zx-70&&!n.missed){ n.missed=true; if(big()){ zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); loseLife(); } }
+      if(n.x<-40){ n.el.remove(); return false; } return true; });
+    const f=Math.min(1,score/goal); sun.style.fontSize=(70+110*f)+'px'; sun.style.top=(roadTop-40-60*f)+'px';
+  });
+  stage.addEventListener('pointerdown',()=>{
+    if(!G.on||G.paused) return;
+    let best=null; notes.forEach(n=>{ if(!n.missed&&Math.abs(n.x-zx)<52&&(!best||Math.abs(n.x-zx)<Math.abs(best.x-zx))) best=n; });
+    if(best){
+      best.el.remove(); notes=notes.filter(n=>n!==best); score++; beep(520+score*12);
+      zone.classList.add('hit'); setTimeout(()=>zone.classList.remove('hit'),180);
+      runner.classList.add('hop'); setTimeout(()=>runner.classList.remove('hop'),130);
+      fx(stage,zx,zy-60,L.cheers[score%L.cheers.length]);
+      progress(i,score,goal,st);
+    } else { zone.classList.remove('miss'); void zone.offsetWidth; zone.classList.add('miss'); fx(stage,zx,zy-60,'Wait for the '+L.note,'#ffd2c4'); beep(180,.12); }
+  });
+}
+
+/* ══════ SATURDAY: CATCH (the light of the dayspring) ══════ */
+function gCatch(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight;
+  area.innerHTML=`<div class="stage"><div style="position:absolute;left:14px;bottom:10px;text-align:center;line-height:1" id="ch"><div id="cst" style="font-size:20px;transition:all .3s;filter:drop-shadow(0 0 10px #ffe066)">${L.sideTop}</div><div style="font-size:64px">${L.side}</div></div>
+    <div class="bask" id="bk">${L.basket}</div></div>`;
+  const stage=area.firstChild, bk=area.querySelector('#bk'), cst=area.querySelector('#cst');
+  let bx=W/2, score=0, drops=[];
+  bk.style.left=bx+'px';
+  const move=e=>{ if(!G.on) return; bx=Math.max(40,Math.min(W-40,e.clientX)); bk.style.left=bx+'px'; };
+  stage.addEventListener('pointermove',move); stage.addEventListener('pointerdown',move);
+  every(big()?560:780,()=>{
+    const bad=Math.random()<(big()?.3:.22);
+    const el=document.createElement('div'); el.className='drop'; el.textContent=bad?L.bad:L.alt[Math.floor(Math.random()*L.alt.length)];
+    stage.appendChild(el); drops.push({el,x:30+Math.random()*(W-60),y:60,v:(big()?170:115)+Math.random()*60,bad}); });
+  loop(dt=>{
+    drops=drops.filter(d=>{ d.y+=d.v*dt; d.el.style.left=d.x+'px'; d.el.style.top=d.y+'px';
+      if(d.y>H-70&&d.y<H-20&&Math.abs(d.x-bx)<52){
+        d.el.remove();
+        if(d.bad){ flashBad(bk); bk.classList.remove('shake'); void bk.offsetWidth; bk.classList.add('shake'); fx(stage,bx,H-110,'Oops! Darkness','#ffd2c4'); beep(150,.15); loseLife(); }
+        else { score++; beep(700); fx(stage,bx,H-110,'+1 '+d.el.textContent); cst.style.fontSize=(20+50*Math.min(1,score/goal))+'px'; progress(i,score,goal,st); }
+        return false; }
+      if(d.y>H+40){ d.el.remove(); return false; } return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ MONDAY: PRAYERS RISE (tap the prayers, not the fear) ══════ */
+function gHearts(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i), st={};
+  const W=innerWidth, H=innerHeight;
+  area.innerHTML=`<div class="stage">
+    <div id="dk" style="position:absolute;inset:0;background:#05030f;opacity:.55;pointer-events:none;transition:opacity .4s"></div>
+    <div class="fam" id="fa" style="left:12px">${L.left}<small>${L.leftLabel}</small></div>
+    <div class="fam" id="fc" style="right:12px">${L.right}<small>${L.rightLabel}</small></div></div>`;
+  const stage=area.firstChild, fa=area.querySelector('#fa'), fc=area.querySelector('#fc'), dk=area.querySelector('#dk');
+  let score=0, items=[];
+  function bump(el){ el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),200); }
+  every(big()?650:900,()=>{
+    const bad=Math.random()<(big()?.25:.18), toLeft=Math.random()<.5;
+    const el=document.createElement('div'); el.className='heart'; el.textContent=bad?L.bad:L.heart; stage.appendChild(el);
+    const it={el,bad,toLeft,x:60+Math.random()*(W-120),y:bad?70:H-130,vx:(Math.random()-.5)*40,vy:bad?(big()?120:85):-(big()?95:65)-Math.random()*30,t:Math.random()*6,done:false};
+    items.push(it);
+    el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused||it.done) return; it.done=true;
+      if(it.bad){ flashBad(el); el.classList.add('shake'); fx(stage,it.x,it.y-40,L.badMsg,'#ffd2c4'); beep(150,.15); setTimeout(()=>el.remove(),350); loseLife(); }
+      else { el.textContent=L.turned; score++; beep(620+score*15);
+        const to=it.toLeft?fa:fc, r=to.getBoundingClientRect(); fx(stage,it.x,it.y-30,it.toLeft?L.toLeft:L.toRight);
+        el.style.left=(r.left+r.width/2)+'px'; el.style.top=(r.top+10)+'px'; setTimeout(()=>{ el.remove(); bump(to); },700);
+        if(L.darken) dk.style.opacity=String(.55*(1-Math.min(1,score/goal)));
+        progress(i,score,goal,st); }
+    });
+  });
+  loop(dt=>{
+    items=items.filter(it=>{ if(it.done) return false; it.t+=dt; it.x+=it.vx*dt+Math.sin(it.t*2)*0.6; it.y+=it.vy*dt;
+      it.el.style.left=it.x+'px'; it.el.style.top=it.y+'px';
+      if(it.y<40||it.y>H+30||it.x<-40||it.x>W+40){ it.el.remove(); return false; } return true; });
+  });
+  setScore(0,goal);
+}
+
+/* ══════ SUNDAY: CRAFTING (Joseph's dream) ══════ */
+function gCraft(i){
+  const L=LEVELS[i], area=setupGame(i), goal=L.goal, st={};
+  const T=L.items, R=L.recipes;
+  let have=L.start.slice(), sel=null, found=0, idle=0;
+  area.innerHTML=`<div class="craftwrap"><div class="candle" id="cd">${L.glow}</div>
+    <div class="bench"><div class="slot" id="s1"></div><b style="color:#fff;font-size:26px">+</b><div class="slot" id="s2"></div><b style="color:#fff;font-size:26px">=</b><div class="slot res" id="s3">?</div></div>
+    <div class="tiles" id="tl"></div><div class="book" id="bk"></div></div>`;
+  const tl=area.querySelector('#tl'), s1=area.querySelector('#s1'), s2=area.querySelector('#s2'), s3=area.querySelector('#s3'), bk=area.querySelector('#bk'), cd=area.querySelector('#cd');
+  function book(){ bk.innerHTML='📜 Discoveries: '+R.map(r=>have.includes(r[2])?`${T[r[2]][0]} ${T[r[2]][1]}`:'❔').join(' · '); }
+  function nextPair(){ return R.find(r=>!have.includes(r[2])&&have.includes(r[0])&&have.includes(r[1])); }
+  function draw(){
+    tl.innerHTML=''; const np=nextPair();
+    have.forEach(k=>{ const b=document.createElement('button'); b.className='tile'+(sel===k?' sel':''); b.innerHTML=`<span>${T[k][0]}</span>${T[k][1]}`;
+      if(!big()&&idle>6&&np&&(k===np[0]||k===np[1])) b.classList.add('glow');
+      b.onclick=()=>pick(k,b); tl.appendChild(b); });
+    book();
+  }
+  function pick(k,b){
+    if(!G.on||G.paused) return; idle=0;
+    if(k===L.decoy){ flashBad(b); b.classList.add('shake'); s3.textContent='❌'; fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,L.decoyMsg,'#ffd2c4'); beep(150,.15); sel=null; s1.textContent=''; setTimeout(draw,400); return; }
+    if(!sel){ sel=k; s1.textContent=T[k][0]; s2.textContent=''; s3.textContent='?'; draw(); return; }
+    if(sel===k){ sel=null; s1.textContent=''; draw(); return; }
+    s2.textContent=T[k][0];
+    const r=R.find(r=>(r[0]===sel&&r[1]===k)||(r[0]===k&&r[1]===sel));
+    if(r&&!have.includes(r[2])){
+      have.push(r[2]); found++; s3.textContent=T[r[2]][0]; beep(600+found*80,.15);
+      fx(area,innerWidth/2,area.querySelector('.bench').getBoundingClientRect().top,'New: '+T[r[2]][1]+'!');
+      if(r[2]===L.final) cd.classList.add('lit');
+      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },900);
+      progress(i,found,goal,st);
+    } else {
+      s3.textContent=r?'✅':'❌'; const bench=area.querySelector('.bench'); flashBad(bench); bench.classList.remove('shake'); void bench.offsetWidth; bench.classList.add('shake');
+      fx(area,innerWidth/2,bench.getBoundingClientRect().top,r?'Already found that one':'Hmm, try another pair','#ffd2c4'); beep(220,.1);
+      sel=null; setTimeout(()=>{ if(G.on){ s1.textContent=''; s2.textContent=''; s3.textContent='?'; draw(); } },700);
+    }
+  }
+  every(1000,()=>{ idle++; if(idle===7) draw(); });
+  draw(); setScore(0,goal);
+}
+
+/* ══════ THURSDAY: BUILD-UP (Mary's song) ══════ */
+function joySVG(f){ // f = 0..1 how full of joy Zion is
+  const n=Math.round(f*18), em=['🎶','✨','💛','🎵','🌟','🎶'];
+  let notes=''; for(let k=0;k<n;k++){ const x=20+(k*53)%260, y=20+((k*37)%60); notes+=`<text x="${x}" y="${y}" font-size="18">${em[k%em.length]}</text>`; }
+  return `<svg class="house" viewBox="0 0 300 190">
+   <path d="M0 190 Q150 110 300 190 Z" fill="#c9e7a8"/>
+   ${notes}
+   <rect x="70" y="110" width="160" height="60" fill="#f4e2c0" stroke="#b8925a" stroke-width="3"/>
+   ${[0,1,2,3,4].map(k=>`<rect x="${70+k*34}" y="98" width="22" height="16" fill="#f4e2c0" stroke="#b8925a" stroke-width="3"/>`).join('')}
+   <rect x="134" y="134" width="32" height="36" rx="16" fill="#8a6d47"/>
+   ${f>=1?'<circle cx="150" cy="80" r="80" fill="#fff6b0" opacity=".35"/>':''}
+   <text x="150" y="92" text-anchor="middle" font-size="${16+22*f}" opacity="${.3+.7*f}">⭐</text></svg>`;
+}
+function gBuild(i){
+  const L=LEVELS[i], area=setupGame(i), goal=goalFor(i,1.4), st={};
+  const ups=L.upgrades.map(u=>({...u,bought:false}));
+  area.innerHTML=`<div class="buildwrap"><div id="bh">${joySVG(0)}</div>
+    <div class="word-counter" id="bc">0</div><div class="word-label">songs of praise</div><div class="word-label" id="bw"></div>
+    <button class="tap-btn" id="bt">${L.tapItem}</button><div class="upgrades-col" id="bu"></div></div>`;
+  const bw=area.querySelector('#bw'), bh=area.querySelector('#bh'), bc=area.querySelector('#bc'), bt=area.querySelector('#bt'), bu=area.querySelector('#bu');
+  let count=0, wallet=0, rate=0, lastStage=-1;
+  const btns=ups.map(u=>{ const b=document.createElement('button'); b.className='upg-btn'; b.innerHTML=`<span>${u.name}</span><span>🎶${u.cost}</span>`;
+    b.onclick=()=>{ if(u.bought) return; if(wallet<u.cost){ flashBad(b); fx(area,innerWidth/2,b.getBoundingClientRect().top,'Need more 🎶','#ffd2c4'); return; }
+      wallet-=u.cost; u.bought=true; rate+=u.rate; b.innerHTML=`<span>${u.name}</span><span>✅</span>`; upd(); };
+    bu.appendChild(b); return b; });
+  function upd(){
+    bc.textContent=Math.floor(count); bw.textContent='🎶 '+Math.floor(wallet)+' to spend on ways to rejoice';
+    const stage=Math.floor(Math.min(1,count/goal)*20); if(stage!==lastStage){ lastStage=stage; bh.innerHTML=joySVG(Math.min(1,count/goal)); }
+    ups.forEach((u,k)=>{ btns[k].classList.toggle('unlocked',!u.bought&&wallet>=u.cost); });
+    progress(i,count,goal,st);
+  }
+  bt.onclick=()=>{ if(!G.on||G.paused) return; count++; wallet++; beep(440+Math.random()*300,.06);
+    const r=bt.getBoundingClientRect(); fx(area,r.left+r.width/2+(Math.random()-.5)*60,r.top,'🎶'); upd(); };
+  loop(dt=>{ if(rate>0){ count+=rate*dt; wallet+=rate*dt; upd(); } });
+  setScore(0,goal);
+}
+
+
+/* ══════ ⭐ WEDNESDAY: CARRY ADVENTURE (Gabriel brings God's messages to Mary in Nazareth) ══════ */
+function gCarry(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i,1.6), st={};
+  const W=innerWidth, H=innerHeight, top=H*0.3;
+  area.innerHTML=`<div class="stage">
+    <div class="field" style="top:30%;background:${L.field}"></div>
+    ${[0,1,2,3,4,5,6].map(k=>`<div style="position:absolute;font-size:38px;left:${10+((k*137)%(W-60))}px;top:${top+60+((k*211)%(H-top-160))}px;z-index:2;pointer-events:none">${['🌳','🫒','🪨','🏡','🫒','🌿','🌳'][k]}</div>`).join('')}
+    <div class="store" id="fold" style="left:10px;right:auto;top:auto;bottom:14px;width:110px">${L.homeIcon}<small>${L.homeLabel}</small></div>
+    <div class="walker" id="me"><span style="font-size:58px">${L.walker}</span><span class="tithe" style="left:44px;top:-6px">✨</span></div>
+    <div class="bagpill" id="bag" style="left:auto;right:10px;bottom:auto;top:${top+8}px;max-width:62%"></div></div>`;
+  const stage=area.firstChild, me=area.querySelector('#me'), fold=area.querySelector('#fold'), bag=area.querySelector('#bag');
+  let x=W*0.5, y=H*0.75, tx=x, ty=y, carrying=null, home=0, item=null, shadows=[], hurt=0, gi=0;
+  const gifts=shuffle(L.gifts);
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function label(){ bag.textContent=carrying?`✨ "${carrying}": bring it to Mary!`:`Messages delivered: ${home}/${goal}`; }
+  function newItem(){ const el=document.createElement('div'); el.className='sheaf'; el.style.zIndex=3; el.style.fontSize='40px'; el.style.filter='drop-shadow(0 0 10px #ffe066)'; el.textContent='✨';
+    stage.appendChild(el); const far=x<W/2; item={el,x:far?rnd(W*0.6,W-40):rnd(40,W*0.4),y:rnd(top+70,H-70)}; el.style.left=item.x+'px'; el.style.top=item.y+'px'; }
+  function place(){ me.style.left=x+'px'; me.style.top=y+'px'; me.classList.toggle('has',!!carrying); }
+  newItem(); place(); label(); setScore(0,goal);
+  stage.addEventListener('pointerdown',e=>{ if(!G.on||G.paused) return;
+    if(e.target.closest('#fold')&&!carrying){ flashBad(fold); fold.classList.remove('shake'); void fold.offsetWidth; fold.classList.add('shake');
+      const r=fold.getBoundingClientRect(); fx(stage,r.left+r.width/2+20,r.top-10,L.emptyMsg,'#ffd2c4'); beep(170,.12); }
+    tx=Math.max(30,Math.min(W-30,e.clientX)); ty=Math.max(top+30,Math.min(H-20,e.clientY)); });
+  every(big()?1800:2800,()=>{ if(shadows.length>=(big()?3:2)) return;
+    const el=document.createElement('div'); el.className='bug'; el.style.fontSize='54px'; el.style.opacity='.85'; el.textContent=L.shadow; stage.appendChild(el);
+    const fl=Math.random()<.5; shadows.push({el,x:fl?-30:W+30,y:rnd(top+50,H-70),vx:(fl?1:-1)*rnd(40,70)*(big()?1.4:1),t:0}); });
+  loop(dt=>{
+    if(hurt>0) hurt-=dt;
+    const dx=tx-x, dy=ty-y, d=Math.hypot(dx,dy), sp=big()?300:250;
+    if(d>4){ x+=dx/d*Math.min(d,sp*dt); y+=dy/d*Math.min(d,sp*dt); }
+    place();
+    if(!carrying&&item&&Math.hypot(item.x-x,item.y-(y-30))<56){ carrying=gifts[gi++%gifts.length]; item.el.remove(); item=null; beep(880,.2); fx(stage,x,y-110,L.pickMsg); label(); }
+    const r=fold.getBoundingClientRect();
+    if(carrying&&x<r.right+40&&y>r.top-30){ fx(stage,r.left+r.width/2+50,r.top-14,`"${carrying}"`); carrying=null; home++; beep(990,.25); label(); progress(i,home,goal,st); if(home<goal) newItem(); }
+    shadows=shadows.filter(s=>{ s.t+=dt; s.x+=s.vx*dt; s.el.style.left=s.x+'px'; s.el.style.top=(s.y+Math.sin(s.t*2)*10)+'px';
+      if(hurt<=0&&Math.hypot(s.x-x,s.y-(y-30))<42){ hurt=1.2; flashBad(me); fx(stage,x,y-110,L.shadowMsg,'#ffd2c4'); beep(150,.15); loseLife(); }
+      if(s.x<-60||s.x>W+60){ s.el.remove(); return false; } return true; });
+  });
+}
+
+/* ══════ FRIDAY: SPELL THE NAME ("His name is John") ══════ */
+function gSpell(i){
+  const L=LEVELS[i], area=setupGame(i,{timer:true,lives:true}), goal=goalFor(i,1.5), st={};
+  const W=innerWidth, H=innerHeight, word=L.word;
+  area.innerHTML=`<div class="stage">
+    <div style="position:absolute;left:50%;top:120px;transform:translateX(-50%);background:#f6ead0;border:4px solid #8a6d47;border-radius:12px;padding:10px 18px;font-weight:900;font-size:22px;color:#3b2f4a;z-index:5;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.2)">✍️ His name is <span id="slate" style="letter-spacing:4px"></span></div>
+    <div style="position:absolute;left:12px;bottom:12px;font-size:44px;z-index:4">🧓</div>
+    <div style="position:absolute;right:12px;bottom:12px;font-size:44px;z-index:4">👵👶</div></div>`;
+  const stage=area.firstChild, slate=area.querySelector('#slate');
+  let score=0, pos=0, items=[];
+  function drawSlate(){ slate.innerHTML=word.split('').map((c,k)=>k<pos?`<span style="color:#2e7d32">${c}</span>`:'<span style="opacity:.35">_</span>').join(''); }
+  drawSlate(); setScore(0,goal);
+  every(big()?520:700,()=>{
+    const need=word[pos], useNeed=Math.random()<(big()?.4:.5);
+    const ch=useNeed?need:(Math.random()<.5?word[Math.floor(Math.random()*word.length)]:L.decoyLetters[Math.floor(Math.random()*L.decoyLetters.length)]);
+    const el=document.createElement('div'); el.className='heart'; el.style.fontSize='34px'; el.style.fontWeight='900';
+    el.style.background='#fff'; el.style.color='#3b2f4a'; el.style.borderRadius='14px'; el.style.width='54px'; el.style.height='54px'; el.style.display='grid'; el.style.placeItems='center'; el.style.padding='0';
+    el.style.boxShadow='0 3px 0 rgba(0,0,0,.25)'; el.textContent=ch; stage.appendChild(el);
+    const it={el,ch,x:40+Math.random()*(W-80),y:H-90,vy:-(big()?90:60)-Math.random()*30,t:Math.random()*6,done:false}; items.push(it);
+    el.addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!G.on||G.paused||it.done) return;
+      if(it.ch===word[pos]){ it.done=true; pos++; beep(600+pos*80,.1); el.style.background='#c8f0c8'; fx(stage,it.x,it.y-30,it.ch+'!');
+        setTimeout(()=>el.remove(),200); drawSlate();
+        if(pos>=word.length){ score++; pos=0; fx(stage,W/2,170,'"His name is John." He praised God!'); beep(990,.25); setTimeout(drawSlate,700); progress(i,score,goal,st); }
+      } else { flashBad(el); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); fx(stage,it.x,it.y-30,`Not ${it.ch}. Next is ${word[pos]}`,'#ffd2c4'); beep(150,.15); loseLife(); }
+    });
+  });
+  loop(dt=>{
+    items=items.filter(it=>{ if(it.done) return false; it.t+=dt; it.x+=Math.sin(it.t*2)*0.7; it.y+=it.vy*dt;
+      it.el.style.left=it.x+'px'; it.el.style.top=it.y+'px';
+      if(it.y<190){ it.el.remove(); return false; } return true; });
+  });
+}
+
+/* ═══════════ SERVICE WORKER ═══════════ */
+renderHome();
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js').catch(()=>{})); }
+</script>
+<script data-goatcounter="https://sharedgames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
